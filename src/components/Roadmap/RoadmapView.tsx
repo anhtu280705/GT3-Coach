@@ -1,0 +1,244 @@
+import React from 'react';
+import {
+  ArrowRight,
+  CheckCircle2,
+  Circle,
+  Clock,
+  RotateCcw,
+  ShieldCheck,
+  Target,
+  Timer,
+  AlertTriangle,
+  XCircle,
+} from 'lucide-react';
+import { useApp } from '../../context/AppContext';
+import { ROADMAP_DAYS } from '../../data/roadmapData';
+import { TOPICS } from '../../data/topicsData';
+import { EXAMS } from '../../data/examsData';
+
+export const RoadmapView: React.FC = () => {
+  const { state, toggleDayTask, toggleWholeDay, setCurrentTopic, setActiveTab, resetAllProgress } =
+    useApp();
+
+  const doneDays = ROADMAP_DAYS.filter((d) =>
+    d.tasks.every((_, i) => state.dayChecks[`${d.day}-${i}`])
+  ).length;
+  const doneTopics = Object.values(state.doneTopics).filter(Boolean).length;
+  const doneExams = Object.keys(state.doneExams).length;
+  const pct = Math.round((doneDays / ROADMAP_DAYS.length) * 100);
+
+  return (
+    <div className="space-y-6 ui-fade-in">
+      {/* Header + Stats */}
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-semibold text-[var(--text-primary)] tracking-tight">
+            Lộ trình 10 ngày mục tiêu điểm B
+          </h1>
+          <p className="text-sm text-[var(--text-secondary)] mt-1 max-w-2xl">
+            Bám sát đề cương Nhóm ngành 1 (MI1131). Tập trung chắc chắn 8.0–8.5 điểm cơ bản lặp lại qua các kỳ, chủ động bỏ qua 1.5–2 điểm phân loại.
+          </p>
+        </div>
+        <button
+          onClick={() => {
+            if (window.confirm('Đặt lại toàn bộ tiến độ học, XP và checkbox?')) {
+              resetAllProgress();
+            }
+          }}
+          className="ui-btn-secondary h-9 px-3 rounded-lg text-xs font-medium inline-flex items-center gap-1.5 self-start cursor-pointer"
+        >
+          <RotateCcw className="w-3.5 h-3.5" />
+          Đặt lại tiến độ
+        </button>
+      </div>
+
+      {/* Compact Metric Row */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div className="ui-card rounded-xl p-4">
+          <div className="text-xs text-[var(--text-muted)]">Ngày hoàn thành</div>
+          <div className="mt-1 flex items-baseline gap-2">
+            <span className="text-2xl font-semibold font-mono tabular-nums text-[var(--text-primary)]">
+              {doneDays}/10
+            </span>
+            <span className="text-xs font-mono text-[var(--accent)]">{pct}%</span>
+          </div>
+          <div className="mt-2.5 h-1 rounded-full bg-[var(--bg-raised)] overflow-hidden">
+            <div
+              className="h-full w-full bg-[var(--accent)] transition-transform duration-300 ease-[var(--ease-out)] origin-left"
+              style={{ transform: `scaleX(${pct / 100})` }}
+            />
+          </div>
+        </div>
+
+        <div className="ui-card rounded-xl p-4">
+          <div className="text-xs text-[var(--text-muted)]">Dạng đã nắm vững</div>
+          <div className="mt-1 text-2xl font-semibold font-mono tabular-nums text-[var(--text-primary)]">
+            {doneTopics}/{TOPICS.length}
+          </div>
+          <div className="mt-1 text-xs text-[var(--text-secondary)]">Đủ 3 chương MI1131</div>
+        </div>
+
+        <div className="ui-card rounded-xl p-4">
+          <div className="text-xs text-[var(--text-muted)]">Đề thi thử đã chấm</div>
+          <div className="mt-1 text-2xl font-semibold font-mono tabular-nums text-[var(--text-primary)]">
+            {doneExams}/{EXAMS.length}
+          </div>
+          <div className="mt-1 text-xs text-[var(--text-secondary)]">Đề thật 2021–2024</div>
+        </div>
+
+        <div className="ui-card rounded-xl p-4">
+          <div className="text-xs text-[var(--text-muted)]">Điểm kinh nghiệm</div>
+          <div className="mt-1 text-2xl font-semibold font-mono tabular-nums hue-amber hue-text">
+            {state.xp}
+          </div>
+          <div className="mt-1 text-xs text-[var(--text-secondary)]">Mục tiêu thi: 7.0 – 7.9</div>
+        </div>
+      </div>
+
+      {/* Strategy Row */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <div className="ui-card rounded-xl p-4 space-y-1.5 border-l-2 border-l-[var(--positive)]">
+          <div className="flex items-center gap-2 text-sm font-medium text-[var(--text-primary)]">
+            <ShieldCheck className="w-4 h-4 text-[var(--positive)]" />
+            Bắt buộc ăn trọn (8.0–8.5đ)
+          </div>
+          <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+            Chuỗi số dương &amp; đan dấu, miền hội tụ, PTVP cấp 1 &amp; cấp 2 hệ số hằng, Laplace thuận/ngược &amp; giải PTVP, khai triển Maclaurin cơ bản.
+          </p>
+        </div>
+
+        <div className="ui-card rounded-xl p-4 space-y-1.5 border-l-2 border-l-[var(--warning)]">
+          <div className="flex items-center gap-2 text-sm font-medium text-[var(--text-primary)]">
+            <Target className="w-4 h-4 text-[var(--warning)]" />
+            Ôn chắc để phòng hờ
+          </div>
+          <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+            PTVP toàn phần &amp; thừa số tích phân (NN1 rất hay thi), Liouville, Lagrange, Euler, chuỗi Fourier và hàm bậc thang Heaviside.
+          </p>
+        </div>
+
+        <div className="ui-card rounded-xl p-4 space-y-1.5 border-l-2 border-l-[var(--negative)]">
+          <div className="flex items-center gap-2 text-sm font-medium text-[var(--text-primary)]">
+            <XCircle className="w-4 h-4 text-[var(--negative)]" />
+            Chủ động bỏ qua (mục tiêu B)
+          </div>
+          <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+            Tính tổng chuỗi lũy thừa khó cuối đề, PTVP có hệ số chứa t (mục 4.11–4.12) và biện luận tham số để lim y(x) = 0.
+          </p>
+        </div>
+      </div>
+
+      {/* 10 Day Grid */}
+      <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
+        {ROADMAP_DAYS.map((d, idx) => {
+          const allDone = d.tasks.every((_, i) => state.dayChecks[`${d.day}-${i}`]);
+          const checkedCount = d.tasks.filter((_, i) => state.dayChecks[`${d.day}-${i}`]).length;
+          return (
+            <div
+              key={d.day}
+              style={{ ['--stagger-delay' as string]: `${Math.min(idx * 30, 240)}ms` }}
+              className={`ui-stagger ui-card rounded-xl p-5 flex flex-col justify-between transition-colors ${
+                allDone ? 'border-[color-mix(in_srgb,var(--positive)_40%,transparent)]' : ''
+              }`}
+            >
+              <div>
+                <div className="flex items-center justify-between gap-2 mb-2">
+                  <div className="flex items-center gap-2">
+                    <span
+                      className={`ui-chip font-mono ${
+                        allDone ? 'hue-green' : 'hue-blue'
+                      }`}
+                    >
+                      {allDone ? 'Xong' : `Ngày ${d.day}`}
+                    </span>
+                    <span className="text-xs text-[var(--text-muted)]">{d.phase}</span>
+                  </div>
+                  <span className="inline-flex items-center gap-1 text-xs font-mono text-[var(--text-muted)]">
+                    <Clock className="w-3.5 h-3.5" />
+                    {d.time}
+                  </span>
+                </div>
+
+                <h3 className="text-base font-medium text-[var(--text-primary)] mb-3">
+                  {d.title}
+                </h3>
+
+                <ul className="space-y-2 mb-3">
+                  {d.tasks.map((task, ti) => {
+                    const key = `${d.day}-${ti}`;
+                    const checked = !!state.dayChecks[key];
+                    return (
+                      <li key={key}>
+                        <label className="flex items-start gap-2.5 text-sm cursor-pointer group">
+                          <input
+                            type="checkbox"
+                            checked={checked}
+                            onChange={(e) => toggleDayTask(key, e.target.checked)}
+                            className="sr-only"
+                          />
+                          <span className="mt-0.5 shrink-0">
+                            {checked ? (
+                              <CheckCircle2 className="w-4 h-4 text-[var(--positive)]" />
+                            ) : (
+                              <Circle className="w-4 h-4 text-[var(--text-muted)] group-hover:text-[var(--accent)]" />
+                            )}
+                          </span>
+                          <span
+                            className={
+                              checked
+                                ? 'text-[var(--text-muted)] line-through'
+                                : 'text-[var(--text-secondary)]'
+                            }
+                          >
+                            {task}
+                          </span>
+                        </label>
+                      </li>
+                    );
+                  })}
+                </ul>
+
+                <div className="rounded-lg bg-[var(--warning-soft)] px-3 py-2 text-xs text-[var(--warning)] flex items-start gap-2 mb-4">
+                  <AlertTriangle className="w-3.5 h-3.5 shrink-0 mt-0.5" />
+                  <span>{d.note}</span>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[var(--border-hairline)]">
+                <div className="flex items-center gap-2">
+                  {d.day >= 9 ? (
+                    <button
+                      onClick={() => setActiveTab('exam')}
+                      className="ui-btn-primary h-8 px-3 rounded-lg text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer"
+                    >
+                      <Timer className="w-3.5 h-3.5" />
+                      Mở phòng thi thử
+                    </button>
+                  ) : (
+                    <button
+                      onClick={() => setCurrentTopic(d.topics[0])}
+                      className="ui-btn-primary h-8 px-3 rounded-lg text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer"
+                    >
+                      Học ngay
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </button>
+                  )}
+
+                  <button
+                    onClick={() => toggleWholeDay(d.day)}
+                    className="ui-btn-secondary h-8 px-3 rounded-lg text-xs font-medium cursor-pointer"
+                  >
+                    {allDone ? 'Bỏ đánh dấu' : 'Đánh dấu xong ngày'}
+                  </button>
+                </div>
+                <span className="text-xs font-mono tabular-nums text-[var(--text-muted)]">
+                  {checkedCount}/{d.tasks.length}
+                </span>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
