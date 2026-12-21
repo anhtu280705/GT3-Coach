@@ -335,7 +335,7 @@ export const AuthModal: React.FC = () => {
                 </button>
               </form>
               <p className="text-xs text-[var(--text-muted)] leading-relaxed">
-                Tiến độ học trên máy hiện tại (checkbox 10 ngày, dạng đã học, điểm đề thi thử, ghi nháp) sẽ tự động gộp và đồng bộ lên bảng `gt3_progress`.
+                Tiến độ học trên máy hiện tại (checkbox 10 ngày, dạng đã học, điểm đề thi thử, ghi nháp) sẽ tự động gộp và đồng bộ lên bảng <code className="px-1 py-0.5 rounded bg-[var(--bg-raised)] font-mono text-[0.9em]">gt3_progress</code>.
               </p>
             </div>
           )}
@@ -351,7 +351,7 @@ export const AuthModal: React.FC = () => {
 
               <div className="ui-raised rounded-xl p-3.5 space-y-2 text-xs text-[var(--text-secondary)]">
                 <div>
-                  <span className="font-medium text-[var(--text-primary)]">SQL tạo bảng `gt3_progress`:</span>{' '}
+                  <span className="font-medium text-[var(--text-primary)]">SQL tạo bảng <code className="font-mono">gt3_progress</code>:</span>{' '}
                   Dán vào SQL Editor trên Supabase rồi bấm Run (chỉ cần chạy 1 lần duy nhất):
                 </div>
                 <div className="relative">

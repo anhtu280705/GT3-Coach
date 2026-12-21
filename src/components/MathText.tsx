@@ -15,22 +15,16 @@ function escapeHtml(raw: string): string {
     .replace(/'/g, '&#39;');
 }
 
-function formatTextSegment(raw: string): string {
-  const escaped = escapeHtml(raw);
-  // Support **bold** and `code` and line breaks
-  return escaped
-    .replace(/\*\*(.+?)\*\*/g, '<strong class="font-medium text-[var(--text-primary)]">$1</strong>')
-    .replace(/`([^`]+)`/g, '<code class="px-1.5 py-0.5 rounded bg-[var(--bg-raised)] font-mono text-[0.9em]">$1</code>')
-    .replace(/\n/g, '<br/>');
-}
-
 /**
  * Renders strings containing $$display$$ and $inline$ LaTeX via KaTeX synchronously.
- * Zero flash, zero DOM race conditions, safe against XSS for plain text segments.
+ * Extracts math into placeholders FIRST so markdown (**bold**, `code`, \n) works
+ * seamlessly even when spanning across inline math expressions.
  */
 export function renderMathToHtml(input: string): string {
   if (!input) return '';
-  const parts: string[] = [];
+
+  const mathTokens: string[] = [];
+  let tokenized = '';
   let i = 0;
   const len = input.length;
 
@@ -40,17 +34,19 @@ export function renderMathToHtml(input: string): string {
       const end = input.indexOf('$$', i + 2);
       if (end !== -1) {
         const expr = input.slice(i + 2, end).trim();
+        let rendered: string;
         try {
-          parts.push(
-            katex.renderToString(expr, {
-              displayMode: true,
-              throwOnError: false,
-              strict: false,
-            })
-          );
+          rendered = katex.renderToString(expr, {
+            displayMode: true,
+            throwOnError: false,
+            strict: false,
+          });
         } catch {
-          parts.push(`<code>${escapeHtml(expr)}</code>`);
+          rendered = `<code>${escapeHtml(expr)}</code>`;
         }
+        const idx = mathTokens.length;
+        mathTokens.push(rendered);
+        tokenized += `\u0000MATH_${idx}\u0000`;
         i = end + 2;
         continue;
       }
@@ -72,38 +68,39 @@ export function renderMathToHtml(input: string): string {
       if (end < len && input[end] === '$') {
         const expr = input.slice(i + 1, end);
         if (expr.length > 0 && !expr.startsWith(' ') && !expr.endsWith(' ')) {
+          let rendered: string;
           try {
-            parts.push(
-              katex.renderToString(expr, {
-                displayMode: false,
-                throwOnError: false,
-                strict: false,
-              })
-            );
+            rendered = katex.renderToString(expr, {
+              displayMode: false,
+              throwOnError: false,
+              strict: false,
+            });
           } catch {
-            parts.push(`<code>${escapeHtml(expr)}</code>`);
+            rendered = `<code>${escapeHtml(expr)}</code>`;
           }
+          const idx = mathTokens.length;
+          mathTokens.push(rendered);
+          tokenized += `\u0000MATH_${idx}\u0000`;
           i = end + 1;
           continue;
         }
       }
     }
 
-    // Plain text until next $
-    const nextDollar = input.indexOf('$', i);
-    if (nextDollar === -1) {
-      parts.push(formatTextSegment(input.slice(i)));
-      break;
-    } else if (nextDollar === i) {
-      parts.push('$');
-      i++;
-    } else {
-      parts.push(formatTextSegment(input.slice(i, nextDollar)));
-      i = nextDollar;
-    }
+    tokenized += input[i];
+    i++;
   }
 
-  return parts.join('');
+  // Format escaped plain text (bold spans cleanly across math placeholders)
+  let html = escapeHtml(tokenized)
+    .replace(/\*\*(.+?)\*\*/g, '<strong class="font-medium text-[var(--text-primary)]">$1</strong>')
+    .replace(/`([^`]+)`/g, '<code class="px-1.5 py-0.5 rounded bg-[var(--bg-raised)] font-mono text-[0.9em]">$1</code>')
+    .replace(/\n/g, '<br/>');
+
+  // Restore rendered KaTeX HTML
+  html = html.replace(/\u0000MATH_(\d+)\u0000/g, (_, n: string) => mathTokens[Number(n)] ?? '');
+
+  return html;
 }
 
 export const MathText: React.FC<MathTextProps> = React.memo(({ text, className }) => {
