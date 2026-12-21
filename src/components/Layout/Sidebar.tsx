@@ -7,6 +7,8 @@ import {
   LogIn,
   Menu,
   Moon,
+  PanelLeftClose,
+  PanelLeftOpen,
   Sun,
   Timer,
   X,
@@ -16,6 +18,8 @@ import { useAuth } from '../../context/AuthContext';
 import { ROADMAP_DAYS } from '../../data/roadmapData';
 import { TOPICS } from '../../data/topicsData';
 import { TabId } from '../../types';
+
+const COLLAPSE_KEY = 'gt3_sidebar_collapsed';
 
 const NAV_ITEMS: { id: TabId; label: string; shortLabel: string; icon: React.ReactNode }[] = [
   {
@@ -48,6 +52,25 @@ export const Sidebar: React.FC = () => {
   const { state, activeTab, setActiveTab, toggleTheme } = useApp();
   const { user, syncStatus, setAuthModalOpen } = useAuth();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [collapsed, setCollapsed] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem(COLLAPSE_KEY) === '1';
+    } catch {
+      return false;
+    }
+  });
+
+  const toggleCollapsed = () => {
+    setCollapsed((prev) => {
+      const next = !prev;
+      try {
+        localStorage.setItem(COLLAPSE_KEY, next ? '1' : '0');
+      } catch {
+        // Ignore storage errors
+      }
+      return next;
+    });
+  };
 
   const isDark = state.theme === 'dark';
   const doneTopicsCount = Object.values(state.doneTopics).filter(Boolean).length;
@@ -61,62 +84,107 @@ export const Sidebar: React.FC = () => {
     setMobileOpen(false);
   };
 
-  const renderSidebarBody = () => (
-    <div className="flex flex-col h-full justify-between p-4">
-      <div className="space-y-5">
-        {/* Brand */}
-        <div className="flex items-center gap-3 px-2 pt-1">
-          <div className="w-8 h-8 rounded-lg bg-[var(--accent)] text-[var(--accent-text)] flex items-center justify-center font-serif text-lg shrink-0">
-            ∫
-          </div>
-          <div className="min-w-0">
-            <div className="font-semibold text-[var(--text-primary)] leading-tight text-base">
-              GT3 Coach
-            </div>
-            <div className="text-[11px] text-[var(--text-muted)] leading-tight">
-              HUST MI1131 · Mục tiêu B
-            </div>
-          </div>
-        </div>
-
-        {/* Grade B Progress Hero */}
-        <div className="ui-hero hue-accent rounded-xl p-3 space-y-2">
-          <div className="flex items-baseline justify-between gap-2">
-            <div className="flex items-baseline gap-1.5">
-              <span className="text-2xl font-semibold font-mono tabular-nums text-[var(--accent)] leading-none">
-                {doneTopicsCount}
-              </span>
-              <span className="text-xs text-[var(--text-secondary)]">
-                / {TOPICS.length} dạng
-              </span>
-            </div>
-            <span className="text-xs font-mono tabular-nums text-[var(--text-muted)]">
-              {progressPct}%
-            </span>
-          </div>
-
-          <div className="w-full h-1 rounded-full bg-[var(--bg-raised)] overflow-hidden">
+  const renderSidebarBody = (isCollapsed: boolean, showCollapseBtn: boolean) => (
+    <div
+      className={`flex flex-col h-full justify-between transition-[padding] duration-200 ease-[var(--ease-out)] ${
+        isCollapsed ? 'p-2.5 items-center' : 'p-4'
+      }`}
+    >
+      <div className={`space-y-5 ${isCollapsed ? 'w-full flex flex-col items-center' : ''}`}>
+        {/* Brand + Collapse Toggle */}
+        {isCollapsed ? (
+          <div className="flex flex-col items-center gap-2 pt-1">
             <div
-              className="h-full w-full bg-[var(--accent)] transition-transform duration-300 ease-[var(--ease-out)] origin-left"
-              style={{ transform: `scaleX(${progressPct / 100})` }}
-            />
+              title="GT3 Coach · HUST MI1131"
+              className="w-9 h-9 rounded-lg bg-[var(--accent)] text-[var(--accent-text)] flex items-center justify-center font-serif text-lg shrink-0"
+            >
+              ∫
+            </div>
+            {showCollapseBtn && (
+              <button
+                onClick={toggleCollapsed}
+                title="Mở rộng thanh bên"
+                aria-label="Mở rộng thanh bên"
+                className="w-9 h-8 rounded-lg text-[var(--text-muted)] hover:bg-[var(--bg-raised)] hover:text-[var(--text-primary)] inline-flex items-center justify-center transition-colors cursor-pointer"
+              >
+                <PanelLeftOpen className="w-4 h-4" />
+              </button>
+            )}
           </div>
+        ) : (
+          <div className="flex items-center justify-between gap-2 px-1 pt-1">
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="w-8 h-8 rounded-lg bg-[var(--accent)] text-[var(--accent-text)] flex items-center justify-center font-serif text-lg shrink-0">
+                ∫
+              </div>
+              <div className="min-w-0">
+                <div className="font-semibold text-[var(--text-primary)] leading-tight text-base truncate">
+                  GT3 Coach
+                </div>
+                <div className="text-[11px] text-[var(--text-muted)] leading-tight truncate">
+                  HUST MI1131 · Mục tiêu B
+                </div>
+              </div>
+            </div>
+            {showCollapseBtn && (
+              <button
+                onClick={toggleCollapsed}
+                title="Thu gọn thanh bên"
+                aria-label="Thu gọn thanh bên"
+                className="w-8 h-8 rounded-lg text-[var(--text-muted)] hover:bg-[var(--bg-raised)] hover:text-[var(--text-primary)] inline-flex items-center justify-center shrink-0 transition-colors cursor-pointer"
+              >
+                <PanelLeftClose className="w-4 h-4" />
+              </button>
+            )}
+          </div>
+        )}
 
-          <div className="flex items-center justify-between text-xs text-[var(--text-secondary)] pt-0.5 font-mono tabular-nums">
-            <span>{doneDaysCount}/10 ngày</span>
-            <span className="hue-amber hue-text font-medium">{state.xp} XP</span>
+        {/* Grade B Progress Hero (hidden when collapsed) */}
+        {!isCollapsed && (
+          <div className="ui-hero hue-accent rounded-xl p-3 space-y-2">
+            <div className="flex items-baseline justify-between gap-2">
+              <div className="flex items-baseline gap-1.5">
+                <span className="text-2xl font-semibold font-mono tabular-nums text-[var(--accent)] leading-none">
+                  {doneTopicsCount}
+                </span>
+                <span className="text-xs text-[var(--text-secondary)]">
+                  / {TOPICS.length} dạng
+                </span>
+              </div>
+              <span className="text-xs font-mono tabular-nums text-[var(--text-muted)]">
+                {progressPct}%
+              </span>
+            </div>
+
+            <div className="w-full h-1 rounded-full bg-[var(--bg-raised)] overflow-hidden">
+              <div
+                className="h-full w-full bg-[var(--accent)] transition-transform duration-300 ease-[var(--ease-out)] origin-left"
+                style={{ transform: `scaleX(${progressPct / 100})` }}
+              />
+            </div>
+
+            <div className="flex items-center justify-between text-xs text-[var(--text-secondary)] pt-0.5 font-mono tabular-nums">
+              <span>{doneDaysCount}/10 ngày</span>
+              <span className="hue-amber hue-text font-medium">{state.xp} XP</span>
+            </div>
           </div>
-        </div>
+        )}
 
         {/* Navigation */}
-        <nav className="space-y-1">
+        <nav className={`space-y-1 ${isCollapsed ? 'w-full flex flex-col items-center' : ''}`}>
           {NAV_ITEMS.map((item) => {
             const active = activeTab === item.id;
             return (
               <button
                 key={item.id}
                 onClick={() => handleSelect(item.id)}
-                className={`relative w-full h-9 flex items-center justify-between gap-3 px-3 rounded-lg text-sm font-medium transition-colors cursor-pointer ${
+                title={isCollapsed ? item.label : undefined}
+                aria-label={item.label}
+                className={`relative h-9 flex items-center rounded-lg text-sm font-medium transition-colors cursor-pointer ${
+                  isCollapsed
+                    ? 'w-10 justify-center px-0'
+                    : 'w-full justify-between gap-3 px-3'
+                } ${
                   active
                     ? 'bg-[var(--accent-soft)] text-[var(--accent)] border border-transparent'
                     : 'text-[var(--text-secondary)] hover:bg-[var(--bg-raised)] hover:text-[var(--text-primary)] border border-transparent'
@@ -129,9 +197,9 @@ export const Sidebar: React.FC = () => {
                   <span className={active ? 'text-[var(--accent)]' : 'text-[var(--text-muted)]'}>
                     {item.icon}
                   </span>
-                  <span className="truncate">{item.label}</span>
+                  {!isCollapsed && <span className="truncate">{item.label}</span>}
                 </span>
-                {item.id === 'exam' && (
+                {!isCollapsed && item.id === 'exam' && (
                   <span className="text-[11px] font-mono tabular-nums text-[var(--text-muted)]">
                     6 đề
                   </span>
@@ -143,13 +211,21 @@ export const Sidebar: React.FC = () => {
       </div>
 
       {/* Bottom utility toggles */}
-      <div className="pt-3 border-t border-[var(--border-hairline)] space-y-1">
+      <div
+        className={`pt-3 border-t border-[var(--border-hairline)] space-y-1 ${
+          isCollapsed ? 'w-full flex flex-col items-center' : ''
+        }`}
+      >
         <button
           onClick={() => {
             setAuthModalOpen(true);
             setMobileOpen(false);
           }}
-          className="w-full h-9 flex items-center justify-between px-3 rounded-lg text-sm text-[var(--text-secondary)] hover:bg-[var(--bg-raised)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+          title={user ? user.email ?? 'Đồng bộ Cloud' : 'Đăng nhập / Đồng bộ'}
+          aria-label="Tài khoản và đồng bộ"
+          className={`relative h-9 flex items-center rounded-lg text-sm text-[var(--text-secondary)] hover:bg-[var(--bg-raised)] hover:text-[var(--text-primary)] transition-colors cursor-pointer ${
+            isCollapsed ? 'w-10 justify-center px-0' : 'w-full justify-between px-3'
+          }`}
         >
           <span className="flex items-center gap-2.5 min-w-0">
             {user ? (
@@ -157,29 +233,48 @@ export const Sidebar: React.FC = () => {
             ) : (
               <LogIn className="w-4 h-4 text-[var(--text-muted)] shrink-0" />
             )}
-            <span className="truncate">
-              {user ? user.email?.split('@')[0] : 'Đăng nhập / Đồng bộ'}
-            </span>
-          </span>
-          <span className="flex items-center gap-1.5 text-xs font-mono text-[var(--text-muted)] shrink-0">
-            {user && (
-              <span
-                className={`w-1.5 h-1.5 rounded-full ${
-                  syncStatus === 'error'
-                    ? 'bg-[var(--negative)]'
-                    : syncStatus === 'syncing'
-                    ? 'bg-[var(--warning)]'
-                    : 'bg-[var(--positive)]'
-                }`}
-              />
+            {!isCollapsed && (
+              <span className="truncate">
+                {user ? user.email?.split('@')[0] : 'Đăng nhập / Đồng bộ'}
+              </span>
             )}
-            <span>{user ? (syncStatus === 'syncing' ? 'Sync' : 'Cloud') : 'Mở'}</span>
           </span>
+          {user && isCollapsed && (
+            <span
+              className={`absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full ${
+                syncStatus === 'error'
+                  ? 'bg-[var(--negative)]'
+                  : syncStatus === 'syncing'
+                  ? 'bg-[var(--warning)]'
+                  : 'bg-[var(--positive)]'
+              }`}
+            />
+          )}
+          {!isCollapsed && (
+            <span className="flex items-center gap-1.5 text-xs font-mono text-[var(--text-muted)] shrink-0">
+              {user && (
+                <span
+                  className={`w-1.5 h-1.5 rounded-full ${
+                    syncStatus === 'error'
+                      ? 'bg-[var(--negative)]'
+                      : syncStatus === 'syncing'
+                      ? 'bg-[var(--warning)]'
+                      : 'bg-[var(--positive)]'
+                  }`}
+                />
+              )}
+              <span>{user ? (syncStatus === 'syncing' ? 'Sync' : 'Cloud') : 'Mở'}</span>
+            </span>
+          )}
         </button>
 
         <button
           onClick={toggleTheme}
-          className="w-full h-9 flex items-center justify-between px-3 rounded-lg text-sm text-[var(--text-secondary)] hover:bg-[var(--bg-raised)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+          title={isDark ? 'Chuyển giao diện Sáng' : 'Chuyển giao diện Tối'}
+          aria-label="Đổi giao diện Sáng/Tối"
+          className={`h-9 flex items-center rounded-lg text-sm text-[var(--text-secondary)] hover:bg-[var(--bg-raised)] hover:text-[var(--text-primary)] transition-colors cursor-pointer ${
+            isCollapsed ? 'w-10 justify-center px-0' : 'w-full justify-between px-3'
+          }`}
         >
           <span className="flex items-center gap-2.5">
             {isDark ? (
@@ -187,11 +282,13 @@ export const Sidebar: React.FC = () => {
             ) : (
               <Moon className="w-4 h-4 text-[var(--text-muted)] shrink-0" />
             )}
-            <span>Giao diện</span>
+            {!isCollapsed && <span>Giao diện</span>}
           </span>
-          <span className="text-xs font-mono text-[var(--text-muted)]">
-            {isDark ? 'Tối' : 'Sáng'}
-          </span>
+          {!isCollapsed && (
+            <span className="text-xs font-mono text-[var(--text-muted)]">
+              {isDark ? 'Tối' : 'Sáng'}
+            </span>
+          )}
         </button>
       </div>
     </div>
@@ -200,8 +297,12 @@ export const Sidebar: React.FC = () => {
   return (
     <>
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:block relative z-20 w-64 shrink-0 border-r border-[var(--border-hairline)] bg-[var(--bg-sidebar)] sticky top-0 h-screen">
-        {renderSidebarBody()}
+      <aside
+        className={`hidden lg:block relative z-20 shrink-0 border-r border-[var(--border-hairline)] bg-[var(--bg-sidebar)] sticky top-0 h-screen transition-[width] duration-200 ease-[var(--ease-out)] ${
+          collapsed ? 'w-[64px]' : 'w-64'
+        }`}
+      >
+        {renderSidebarBody(collapsed, true)}
       </aside>
 
       {/* Mobile Top Header */}
@@ -254,7 +355,7 @@ export const Sidebar: React.FC = () => {
             className="relative w-64 max-w-[85vw] bg-[var(--bg-sidebar)] border-r border-[var(--border-hairline)] h-full z-50"
             style={{ boxShadow: 'var(--shadow-float)' }}
           >
-            {renderSidebarBody()}
+            {renderSidebarBody(false, false)}
           </div>
         </div>
       )}

@@ -31,8 +31,8 @@ const MainShell: React.FC = () => {
   return (
     <div className="min-h-screen flex flex-col lg:flex-row bg-[var(--bg-page)] text-[var(--text-primary)]">
       <Sidebar />
-      <main className="flex-1 min-w-0 px-4 py-5 sm:px-6 lg:px-8 lg:py-6 pb-24 lg:pb-10">
-        <div className="max-w-[1440px] mx-auto">
+      <main className="flex-1 min-w-0 px-4 py-5 sm:px-6 lg:px-7 lg:py-6 pb-24 lg:pb-10">
+        <div className={`mx-auto ${activeTab === 'learn' ? 'max-w-[1680px]' : 'max-w-[1440px]'}`}>
           {activeTab === 'roadmap' && <RoadmapView />}
           {activeTab === 'learn' && <LearnView />}
           {activeTab === 'exam' && <ExamView />}
