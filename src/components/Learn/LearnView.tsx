@@ -23,7 +23,7 @@ import { MathText } from '../MathText';
 const TOPIC_PANEL_KEY = 'gt3_learn_topics_open';
 
 export const LearnView: React.FC = () => {
-  const { state, setCurrentTopic, toggleTopicDone, markQuizCorrect, setActiveTab } = useApp();
+  const { state, setCurrentTopic, toggleTopicDone, toggleExerciseDone, markQuizCorrect, setActiveTab } = useApp();
   const [search, setSearch] = useState('');
   const [showTopicList, setShowTopicList] = useState<boolean>(() => {
     try {
@@ -407,7 +407,7 @@ export const LearnView: React.FC = () => {
 
           {/* RIGHT: Quizzes & Exercises */}
           {showPractice && (
-          <aside className="ui-card rounded-xl p-5 space-y-5 xl:sticky xl:top-6 ui-fade-in">
+          <aside className="ui-card rounded-xl p-5 space-y-5 xl:sticky xl:top-6 xl:max-h-[calc(100vh-48px)] xl:overflow-y-auto ui-fade-in">
             <div>
               <div className="flex items-center justify-between mb-3">
                 <h3 className="text-sm font-medium text-[var(--text-primary)]">
@@ -491,18 +491,46 @@ export const LearnView: React.FC = () => {
             </div>
 
             <div className="pt-4 border-t border-[var(--border-hairline)]">
-              <h3 className="text-sm font-medium text-[var(--text-primary)] mb-3">
-                Tự luyện ra giấy (đề cương &amp; đề thi)
-              </h3>
+              <div className="flex items-center justify-between gap-2 mb-3">
+                <h3 className="text-sm font-medium text-[var(--text-primary)]">
+                  Tự luyện ra giấy (Đề cương HUST)
+                </h3>
+                <span className="text-xs font-mono tabular-nums text-[var(--text-muted)]">
+                  {topic.exercises.filter((_, ei) => !!state.doneExercises?.[`${topic.id}-ex-${ei}`]).length}/{topic.exercises.length} bài
+                </span>
+              </div>
               <div className="space-y-2.5">
                 {topic.exercises.map((ex, ei) => {
-                  const key = `${topic.id}-${ei}`;
+                  const key = `${topic.id}-ex-${ei}`;
                   const hintOpen = !!openHints[key];
                   const solOpen = !!openSols[key];
+                  const exDone = !!state.doneExercises?.[key];
 
                   return (
-                    <div key={key} className="ui-raised rounded-xl p-3.5 space-y-2.5">
-                      <div className="text-xs font-medium text-[var(--accent)]">{ex.title}</div>
+                    <div
+                      key={key}
+                      className={`ui-raised rounded-xl p-3.5 space-y-2.5 border transition-colors ${
+                        exDone
+                          ? 'border-[color-mix(in_srgb,var(--positive)_45%,transparent)]'
+                          : 'border-transparent'
+                      }`}
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="text-xs font-medium text-[var(--accent)] leading-snug">
+                          <MathText text={ex.title} />
+                        </div>
+                        <button
+                          onClick={() => toggleExerciseDone(key)}
+                          className={`h-6 px-2 rounded-md text-[11px] font-medium inline-flex items-center gap-1 shrink-0 transition-colors cursor-pointer ${
+                            exDone
+                              ? 'bg-[var(--positive-soft)] text-[var(--positive)]'
+                              : 'ui-btn-secondary'
+                          }`}
+                        >
+                          <Check className="w-3 h-3" />
+                          {exDone ? 'Đã làm' : 'Đánh dấu xong'}
+                        </button>
+                      </div>
                       <div className="text-sm text-[var(--text-primary)] leading-relaxed">
                         <MathText text={ex.body} />
                       </div>

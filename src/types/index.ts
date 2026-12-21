@@ -7,6 +7,7 @@ export interface StudyState {
   theme: ThemeMode;
   dayChecks: Record<string, boolean>;
   doneTopics: Record<string, boolean>;
+  doneExercises: Record<string, boolean>;
   answeredQuiz: Record<string, boolean>;
   doneExams: Record<string, number>;
   examNotes: Record<string, string>;

@@ -20,7 +20,7 @@ export const TOPICS: Topic[] = [
       },
       {
         cue: 'Có giai thừa $n!$ hoặc lũy thừa $a^n$ nhân/chia',
-        action: 'Dùng **D\'Alembert** ($\\lim \\frac{a_{n+1}}{a_n}$).',
+        action: "Dùng **D'Alembert** ($\\lim \\frac{a_{n+1}}{a_n}$).",
       },
       {
         cue: 'Toàn bộ số hạng có mũ $n$ hoặc $n^2$, dạng $(\\dots)^n$',
@@ -131,16 +131,52 @@ export const TOPICS: Topic[] = [
     ],
     exercises: [
       {
-        title: 'Bài 1 · Đề CK 2023.2 NN1 Kíp 2',
-        body: 'Xét sự hội tụ của $\\sum_{n=1}^{\\infty} \\frac{(n+1)^2}{2^n + n}$.',
-        hint: "Đánh giá $a_n < \\frac{(n+1)^2}{2^n} = b_n$, rồi dùng D'Alembert cho $\\sum b_n$.",
-        sol: "Có $0 < a_n < \\frac{(n+1)^2}{2^n} = b_n$. Dùng D'Alembert: $\\lim \\frac{b_{n+1}}{b_n} = \\frac{1}{2} < 1 \\Rightarrow \\sum b_n$ HT. Theo TCSS 1, chuỗi ban đầu **hội tụ**.",
+        title: 'Đề cương I.2a-e · Tiêu chuẩn phân kỳ',
+        body: 'Xét sự hội tụ của $\\sum_{n=1}^{\\infty} \\frac{2n+3}{6n-1}$.',
+        hint: 'Tính $\\lim_{n\\to\\infty} a_n$ theo điều kiện cần.',
+        sol: '$\\lim_{n\\to\\infty} \\frac{2n+3}{6n-1} = \\frac{1}{3} \\ne 0$. Vi phạm điều kiện cần nên chuỗi **phân kỳ**.',
       },
       {
-        title: 'Bài 2 · Đề CK 2021.2',
-        body: 'Xét sự hội tụ của $\\sum_{n=1}^{\\infty} \\left(1 - \\frac{1}{n}\\right)^{n^2}$.',
-        hint: 'Biểu thức có mũ $n^2$, lấy căn bậc $n$ (tiêu chuẩn Cauchy).',
-        sol: '$\\lim_{n\\to\\infty} \\sqrt[n]{a_n} = \\lim \\left(1 - \\frac{1}{n}\\right)^n = e^{-1} = \\frac{1}{e} < 1$. Theo tiêu chuẩn Cauchy, chuỗi **hội tụ**.',
+        title: 'Đề cương I.2a-f · Tiêu chuẩn phân kỳ',
+        body: 'Xét sự hội tụ của $\\sum_{n=1}^{\\infty} \\left(\\frac{n+1}{n+2}\\right)^n$.',
+        hint: 'Đưa về dạng giới hạn cơ bản $\\left(1 - \\frac{1}{n+2}\\right)^n$.',
+        sol: '$\\lim_{n\\to\\infty} \\left(1 - \\frac{1}{n+2}\\right)^n = e^{-1} = \\frac{1}{e} \\ne 0$. Vi phạm điều kiện cần nên chuỗi **phân kỳ**.',
+      },
+      {
+        title: 'Đề cương I.2b-a · So sánh VCB',
+        body: 'Xét sự hội tụ của $\\sum_{n=1}^{\\infty} \\frac{\\sqrt{n^2+n+1}}{n^2\\sqrt{n}+2}$.',
+        hint: 'Giữ bậc cao nhất ở tử ($n$) và mẫu ($n^{5/2}$).',
+        sol: 'Chuỗi dương ($a_n > 0$). Khi $n \\to \\infty$: $a_n \\sim \\frac{n}{n^{5/2}} = \\frac{1}{n^{3/2}}$. Vì $\\sum \\frac{1}{n^{3/2}}$ HT ($\\alpha = 3/2 > 1$), theo TCSS 2 chuỗi **hội tụ**.',
+      },
+      {
+        title: 'Đề cương I.2b-e · So sánh VCB',
+        body: 'Xét sự hội tụ của $\\sum_{n=1}^{\\infty} \\ln\\left(1 + \\frac{1}{n}\\right)$.',
+        hint: 'Dùng VCB $\\ln(1+u) \\sim u$ khi $u = 1/n \\to 0$.',
+        sol: '$a_n > 0$ và $\\ln(1 + 1/n) \\sim \\frac{1}{n}$. Vì $\\sum \\frac{1}{n}$ PK ($\\alpha = 1$), theo TCSS 2 chuỗi **phân kỳ**.',
+      },
+      {
+        title: 'Đề cương I.2b-j · So sánh VCB',
+        body: 'Xét sự hội tụ của $\\sum_{n=1}^{\\infty} \\sqrt{n}\\left(1 - \\cos\\frac{2}{n}\\right)$.',
+        hint: 'Dùng VCB $1 - \\cos u \\sim \\frac{u^2}{2}$ với $u = \\frac{2}{n}$.',
+        sol: '$a_n > 0$ và $1 - \\cos\\frac{2}{n} \\sim \\frac{(2/n)^2}{2} = \\frac{2}{n^2}$. Suy ra $a_n \\sim \\frac{2\\sqrt{n}}{n^2} = \\frac{2}{n^{3/2}}$. Do $\\alpha = 3/2 > 1$, chuỗi **hội tụ**.',
+      },
+      {
+        title: "Đề cương I.2c-a · D'Alembert",
+        body: 'Xét sự hội tụ của $\\sum_{n=1}^{\\infty} \\frac{2019^n}{n!}$.',
+        hint: "Có $n!$ và $2019^n$, dùng D'Alembert.",
+        sol: "$a_n > 0$. Lập tỉ số: $D = \\lim_{n\\to\\infty} \\frac{a_{n+1}}{a_n} = \\lim \\frac{2019}{n+1} = 0 < 1$. Theo D'Alembert, chuỗi **hội tụ**.",
+      },
+      {
+        title: 'Đề cương I.2d-a · Cauchy',
+        body: 'Xét sự hội tụ của $\\sum_{n=1}^{\\infty} \\left(\\frac{3n+2}{3n+3}\\right)^{n^2}$.',
+        hint: 'Lấy căn bậc $n$ để hạ mũ $n^2$ xuống $n$.',
+        sol: '$a_n > 0$. $C = \\lim_{n\\to\\infty} \\sqrt[n]{a_n} = \\lim \\left(1 - \\frac{1}{3n+3}\\right)^n = e^{-1/3} < 1$. Theo Cauchy, chuỗi **hội tụ**.',
+      },
+      {
+        title: 'Đề cương I.2e-a · Tích phân',
+        body: 'Xét sự hội tụ của $\\sum_{n=2}^{\\infty} \\frac{1}{n\\ln^2 n}$.',
+        hint: 'Xét $f(x) = \\frac{1}{x\\ln^2 x}$ trên $[2; +\\infty)$, đặt $u = \\ln x$.',
+        sol: '$f(x)$ dương, liên tục, giảm trên $[2; +\\infty)$. Tính $\\int_2^{+\\infty} \\frac{dx}{x\\ln^2 x} = \\left[-\\frac{1}{\\ln x}\\right]_2^{+\\infty} = \\frac{1}{\\ln 2}$ (hữu hạn). Vậy chuỗi **hội tụ**.',
       },
     ],
   },
@@ -165,7 +201,7 @@ export const TOPICS: Topic[] = [
         action: 'Kiểm tra đủ 3 ý **Leibniz** ($b_n > 0$, giảm, $\\lim b_n = 0$). Đạt $\\Rightarrow$ **Bán hội tụ (BHT)**.',
       },
       {
-        cue: '$\\lim |a_n| \\ne 0$ (hoặc $L > 1$ trong D\'Alembert/Cauchy)',
+        cue: "$\\lim |a_n| \\ne 0$ (hoặc $L > 1$ trong D'Alembert/Cauchy)",
         action: 'Kết luận **phân kỳ** (không cần xét Leibniz nữa).',
       },
     ],
@@ -181,7 +217,7 @@ export const TOPICS: Topic[] = [
       {
         label: 'Tiêu chuẩn Leibniz (cho chuỗi đan dấu $\\sum (-1)^{n-1} b_n$)',
         content:
-          'Nếu thỏa đủ 3 điều kiện: (1) $b_n > 0$ với $n$ đủ lớn; (2) dãy $\\{b_n\\}$ **đơn điệu giảm** ($b_{n+1} < b_n$ hoặc $f\'(x) < 0$); (3) $\\lim_{n\\to\\infty} b_n = 0$ $\\Rightarrow$ chuỗi **hội tụ**.',
+          "Nếu thỏa đủ 3 điều kiện: (1) $b_n > 0$ với $n$ đủ lớn; (2) dãy $\\{b_n\\}$ **đơn điệu giảm** ($b_{n+1} < b_n$ hoặc $f'(x) < 0$); (3) $\\lim_{n\\to\\infty} b_n = 0$ $\\Rightarrow$ chuỗi **hội tụ**.",
       },
       {
         label: "D'Alembert / Cauchy mở rộng",
@@ -196,7 +232,7 @@ export const TOPICS: Topic[] = [
       'Thỏa Leibniz $\\Rightarrow$ **bán hội tụ**; nếu $\\lim b_n \\ne 0 \\Rightarrow$ **phân kỳ**.',
     ],
     traps:
-      'Quên chứng minh dãy $b_n$ **đơn điệu giảm** bị trừ 0.25–0.5đ. Nhớ đổi $\\cos(n\\pi) = (-1)^n$. Với biểu thức đơn giản như $\\frac{1}{n+2}$, có thể chứng minh giảm bằng $b_{n+1} < b_n$ cho nhanh; biểu thức phức tạp (có $\\ln, \\sqrt{}$) thì đặt hàm $f(x)$ và xét dấu $f\'(x) < 0$.',
+      "Quên chứng minh dãy $b_n$ **đơn điệu giảm** bị trừ 0.25–0.5đ. Nhớ đổi $\\cos(n\\pi) = (-1)^n$. Với biểu thức đơn giản như $\\frac{1}{n+2}$, có thể chứng minh giảm bằng $b_{n+1} < b_n$ cho nhanh; biểu thức phức tạp (có $\\ln, \\sqrt{}$) thì đặt hàm $f(x)$ và xét dấu $f'(x) < 0$.",
     examples: [
       {
         title: 'Ví dụ 1 · Hội tụ tuyệt đối (Đề CK 2023.2 NN1 Kíp 1)',
@@ -220,7 +256,7 @@ export const TOPICS: Topic[] = [
         conclusion: 'Chuỗi gốc hội tụ nhưng $\\sum |a_n|$ phân kỳ $\\Rightarrow$ chuỗi **bán hội tụ**.',
       },
     ],
-    skippedNote: 'Đã bỏ phần Phép nhân chuỗi (tích Cauchy) vì rất hiếm xuất hiện ở nhóm câu 6–7 điểm.',
+    skippedNote: 'Đã bỏ phần Phép nhân chuỗi (tích Cauchy) vì rất hiếm xuất hiện ở mức 7.0 điểm.',
     quizzes: [
       {
         q: 'Chuỗi $\\sum_{n=1}^{\\infty} \\frac{(-1)^{n-1}}{n^2 + 1}$ có tính chất gì?',
@@ -237,16 +273,40 @@ export const TOPICS: Topic[] = [
     ],
     exercises: [
       {
-        title: 'Bài 1 · Đề CK 2022.2 NN1',
-        body: 'Xét sự hội tụ của $\\sum_{n=1}^{\\infty} (-1)^{n-1} \\frac{\\ln(2n)}{\\sqrt{3n}}$.',
-        hint: "Xét $f(x) = \\frac{\\ln(2x)}{\\sqrt{3x}}$, tính $f'(x)$ để chứng minh giảm với $x \\ge 4$, dùng L'Hôpital tính $\\lim$.",
-        sol: "$f'(x) = \\frac{2-\\ln(2x)}{2\\sqrt{3}x^{3/2}} < 0$ khi $2x > e^2 \\approx 7.39$ ($n \\ge 4$). L'Hôpital: $\\lim \\frac{2/x}{3/(2\\sqrt{3x})} = 0$. Chuỗi **hội tụ** (và là **bán hội tụ** vì $\\frac{\\ln 2n}{\\sqrt{3n}} > \\frac{1}{\\sqrt{3n}}$).",
+        title: 'Đề cương I.2f-a · Chuỗi dấu bất kỳ',
+        body: 'Xét HTTĐ hay BHT của $\\sum_{n=1}^{\\infty} \\frac{\\cos n}{\\sqrt{n^3 + 1}}$.',
+        hint: 'Chặn $|\\cos n| \\le 1$ rồi so sánh với $\\sum \\frac{1}{n^{3/2}}$.',
+        sol: '$|a_n| = \\frac{|\\cos n|}{\\sqrt{n^3+1}} \\le \\frac{1}{\\sqrt{n^3}} = \\frac{1}{n^{3/2}}$. Vì $\\sum \\frac{1}{n^{3/2}}$ HT ($\\alpha = 3/2 > 1$), theo TCSS 1 $\\sum |a_n|$ HT $\\Rightarrow$ chuỗi **hội tụ tuyệt đối**.',
       },
       {
-        title: 'Bài 2 · Đề Thi thử 2024.2 NN2',
-        body: 'Xét HTTĐ hay BHT của $\\sum_{n=2}^{\\infty} \\frac{(-1)^n}{n + \\sin n}$.',
-        hint: 'Xét $\\sum |a_n|$ so sánh với $\\sum 1/n$; xét chuỗi gốc theo Leibniz.',
-        sol: '1) $|a_n| = \\frac{1}{n+\\sin n} \\sim \\frac{1}{n} \\Rightarrow \\sum |a_n|$ PK. 2) $b_n = \\frac{1}{n+\\sin n} > 0$, $\\lim b_n = 0$, giảm vì $n+1+\\sin(n+1) - (n+\\sin n) = 1 + 2\\cos(n+\\frac{1}{2})\\sin\\frac{1}{2} > 1 - 2\\sin\\frac{1}{2} > 0$. Vậy chuỗi **bán hội tụ**.',
+        title: 'Đề cương I.2f-c · Chuỗi đan dấu',
+        body: 'Xét HTTĐ hay BHT của $\\sum_{n=1}^{\\infty} \\frac{(-1)^n}{3^n + \\cos n}$.',
+        hint: 'Chặn mẫu dưới $3^n + \\cos n \\ge 3^n - 1 \\ge \\frac{1}{2}\\cdot 3^n$.',
+        sol: '$|a_n| = \\frac{1}{3^n+\\cos n} \\le \\frac{1}{3^n - 1} \\sim \\frac{1}{3^n}$. Vì $\\sum (1/3)^n$ HT ($q=1/3<1$), nên $\\sum |a_n|$ HT $\\Rightarrow$ chuỗi **hội tụ tuyệt đối**.',
+      },
+      {
+        title: 'Đề cương I.2f-d · Leibniz (Bán hội tụ)',
+        body: 'Xét HTTĐ hay BHT của $\\sum_{n=1}^{\\infty} \\frac{(-1)^n \\sqrt{n}}{n + 1}$.',
+        hint: 'Xét $|a_n| \\sim \\frac{1}{\\sqrt{n}}$; xét hàm $f(x) = \\frac{\\sqrt{x}}{x+1}$ để chứng minh giảm.',
+        sol: '1) $|a_n| \\sim \\frac{1}{n^{1/2}} \\Rightarrow \\sum |a_n|$ PK. 2) $b_n > 0$, $\\lim b_n = 0$, và $f\'(x) = \\frac{1-x}{2\\sqrt{x}(x+1)^2} < 0$ khi $x > 1$ nên $b_n$ giảm từ $n \\ge 2$. Theo Leibniz chuỗi gốc HT $\\Rightarrow$ **bán hội tụ**.',
+      },
+      {
+        title: 'Đề cương I.2f-e · Đổi $\\cos(n\\pi) = (-1)^n$',
+        body: 'Xét HTTĐ hay BHT của $\\sum_{n=1}^{\\infty} \\frac{n\\cos(n\\pi)}{2n^2 + 1}$.',
+        hint: 'Viết $\\cos(n\\pi) = (-1)^n$ rồi xét $|a_n| \\sim \\frac{1}{2n}$ và Leibniz.',
+        sol: '1) $|a_n| = \\frac{n}{2n^2+1} \\sim \\frac{1}{2n} \\Rightarrow \\sum |a_n|$ PK. 2) $f(x) = \\frac{x}{2x^2+1}$ có $f\'(x) = \\frac{1-2x^2}{(2x^2+1)^2} < 0$ ($x \\ge 1$), $\\lim b_n = 0 \\Rightarrow$ HT theo Leibniz. Kết luận: **bán hội tụ**.',
+      },
+      {
+        title: 'Đề cương I.2f-f · Leibniz (Bán hội tụ)',
+        body: 'Xét HTTĐ hay BHT của $\\sum_{n=1}^{\\infty} \\frac{(-1)^n(n - 1)}{n^2 + 1}$.',
+        hint: 'Xét $|a_n| \\sim \\frac{1}{n}$; chứng minh $f(x) = \\frac{x-1}{x^2+1}$ giảm với $x$ đủ lớn.',
+        sol: '1) $|a_n| \\sim \\frac{1}{n} \\Rightarrow \\sum |a_n|$ PK. 2) $b_n > 0$ ($n \\ge 2$), $\\lim b_n = 0$, $f\'(x) = \\frac{-x^2+2x+1}{(x^2+1)^2} < 0$ khi $x \\ge 3$ ($n \\ge 3$). Theo Leibniz chuỗi HT $\\Rightarrow$ **bán hội tụ**.',
+      },
+      {
+        title: "Đề cương I.2f-g · D'Alembert mở rộng",
+        body: 'Xét HTTĐ hay BHT của $\\sum_{n=1}^{\\infty} \\frac{(-1)^n n^3}{2^n - 1}$.',
+        hint: "Dùng D'Alembert mở rộng $\\lim \\left|\\frac{a_{n+1}}{a_n}\\right|$.",
+        sol: "$\\lim_{n\\to\\infty}\\left|\\frac{a_{n+1}}{a_n}\\right| = \\lim \\frac{(n+1)^3}{n^3}\\cdot\\frac{2^n-1}{2^{n+1}-1} = 1 \\cdot \\frac{1}{2} = \\frac{1}{2} < 1$. Theo D'Alembert mở rộng, chuỗi **hội tụ tuyệt đối**.",
       },
     ],
   },
@@ -266,7 +326,7 @@ export const TOPICS: Topic[] = [
         label: 'Bán kính hội tụ $R$ (sau khi đặt $y = g(x)$ đưa về $\\sum a_n y^n$)',
         content:
           '$$R = \\lim_{n\\to\\infty}\\left|\\frac{a_n}{a_{n+1}}\\right| \\quad \\text{hoặc} \\quad R = \\lim_{n\\to\\infty}\\frac{1}{\\sqrt[n]{|a_n|}}$$\n' +
-          '*(Mẹo nhớ: **$a_n$ ở TỬ, $a_{n+1}$ ở MẪU** để ra thẳng $R$, ngược với D\'Alembert!)*',
+          "*(Mẹo nhớ: **$a_n$ ở TỬ, $a_{n+1}$ ở MẪU** để ra thẳng $R$, ngược với D'Alembert!)*",
       },
       {
         label: 'Quy tắc kết luận theo $R$',
@@ -299,7 +359,7 @@ export const TOPICS: Topic[] = [
         conclusion: 'Miền hội tụ của chuỗi là $x \\in (0; 2]$.',
       },
     ],
-    skippedNote: 'Đã lược bỏ phát biểu hàn lâm Định lý Abel và toàn bộ bài Chuỗi hàm / Hội tụ đều (Cauchy, Dirichlet) vì không cần cho mục tiêu 6–7đ.',
+    skippedNote: 'Đã lược bỏ phát biểu hàn lâm Định lý Abel và toàn bộ bài Chuỗi hàm / Hội tụ đều (Cauchy, Dirichlet) vì thuộc mức 8.5–10đ.',
     quizzes: [
       {
         q: 'Bán kính hội tụ $R$ của $\\sum_{n=1}^{\\infty} \\frac{2^n}{n^2} x^n$ là:',
@@ -316,16 +376,40 @@ export const TOPICS: Topic[] = [
     ],
     exercises: [
       {
-        title: 'Bài 1 · Đề CK 2023.2 NN1 Kíp 2',
-        body: 'Tìm miền hội tụ $\\sum_{n=1}^{\\infty} \\left(\\frac{100-2n}{n+3}\\right)^n x^n$.',
-        hint: 'Dùng $R = \\lim \\frac{1}{\\sqrt[n]{|a_n|}}$, chú ý giới hạn $e^{-53}$ ở hai đầu mút.',
-        sol: '$R = \\lim \\left|\\frac{n+3}{100-2n}\\right| = \\frac{1}{2}$. Tại $x = -1/2$: $\\lim \\left(\\frac{2n-100}{2n+6}\\right)^n = e^{-53} \\ne 0$ (PK). Tại $x = 1/2$: giới hạn trị tuyệt đối bằng $e^{-53} \\ne 0$ (PK). Miền HT: $(-1/2; 1/2)$.',
+        title: 'Đề cương I.3h · Miền hội tụ',
+        body: 'Tìm miền hội tụ của $\\sum_{n=1}^{\\infty} \\frac{(x+2)^n}{n\\sqrt{n}}$.',
+        hint: 'Đặt $y = x+2$, $R = 1$. Chú ý $\\alpha = 3/2 > 1$ ở 2 đầu mút.',
+        sol: '$R = 1 \\Rightarrow y \\in (-1;1)$. Tại $y = \\pm 1$: $\\sum |u_n| = \\sum \\frac{1}{n^{3/2}}$ HT ($\\alpha = 3/2 > 1$) nên lấy cả 2 đầu mút. Vậy $y \\in [-1;1] \\iff x \\in [-3; -1]$.',
       },
       {
-        title: 'Bài 2 · Đề CK 2021.2',
-        body: 'Tìm miền hội tụ $\\sum_{n=1}^{\\infty} \\frac{(\\cos x)^n}{n}$.',
-        hint: 'Đặt $y = \\cos x$, xét $y = \\pm 1$, rồi giải $-1 \\le \\cos x < 1$.',
-        sol: '$R = 1$. Tại $y=1$: $\\sum 1/n$ PK. Tại $y=-1$: $\\sum (-1)^n/n$ HT (Leibniz). Vậy $-1 \\le \\cos x < 1 \\iff x \\ne k2\\pi$ ($k \\in \\mathbb{Z}$).',
+        title: 'Đề cương I.3k · Miền hội tụ',
+        body: 'Tìm miền hội tụ của $\\sum_{n=1}^{\\infty} \\frac{(x-1)^n}{2n\\sqrt{n}+1}$.',
+        hint: 'Đặt $y = x-1$, tìm $R = 1$ rồi xét $|u_n| \\sim \\frac{1}{2n^{3/2}}$.',
+        sol: '$R = 1$. Tại $y = \\pm 1$: $|u_n| = \\frac{1}{2n\\sqrt{n}+1} \\sim \\frac{1}{2n^{3/2}}$ HT nên cả hai đầu mút đều HTTĐ. Vậy $y \\in [-1;1] \\iff x \\in [0; 2]$.',
+      },
+      {
+        title: 'Đề cương I.3l · Miền hội tụ',
+        body: 'Tìm miền hội tụ của $\\sum_{n=1}^{\\infty} \\frac{n}{2n+1}(x-2)^n$.',
+        hint: 'Tại $y = \\pm 1$, kiểm tra điều kiện cần $\\lim |u_n| = 1/2 \\ne 0$.',
+        sol: 'Đặt $y = x-2$. $R = 1 \\Rightarrow y \\in (-1;1)$. Tại $y = \\pm 1$: $\\lim |u_n| = \\frac{1}{2} \\ne 0$ (PK). Vậy $y \\in (-1;1) \\iff x \\in (1; 3)$.',
+      },
+      {
+        title: 'Đề cương I.3n · Miền hội tụ (Đặt phân thức)',
+        body: 'Tìm miền hội tụ của $\\sum_{n=2}^{\\infty} \\frac{1+n}{n(n-1)}\\left(\\frac{2x+1}{1-x}\\right)^n$.',
+        hint: 'ĐKXĐ: $x \\ne 1$. Đặt $y = \\frac{2x+1}{1-x}$, $R = 1$, xét 2 đầu mút rồi giải $-1 \\le y < 1$.',
+        sol: 'ĐKXĐ: $x \\ne 1$. $R = 1$. Tại $y=1$: $u_n \\sim 1/n$ PK. Tại $y=-1$: Leibniz HT. Vậy $-1 \\le \\frac{2x+1}{1-x} < 1 \\iff \\frac{x+2}{1-x} \\ge 0$ và $\\frac{3x}{1-x} < 0 \\iff x \\in [-2; 0)$.',
+      },
+      {
+        title: 'Đề cương I.3q · Miền hội tụ',
+        body: 'Tìm miền hội tụ của $\\sum_{n=1}^{\\infty} \\frac{(-1)^n n}{\\sqrt{n^3+1}}(2x+1)^n$.',
+        hint: 'Đặt $y = 2x+1$, $R = 1$. Chú ý dấu $(-1)^n$ khi thay $y = \\pm 1$.',
+        sol: '$R = 1$. Tại $y=1$: chuỗi đan dấu HT (Leibniz). Tại $y=-1$: $\\sum \\frac{n}{\\sqrt{n^3+1}} \\sim \\sum \\frac{1}{\\sqrt{n}}$ PK. Vậy $-1 < 2x+1 \\le 1 \\iff x \\in (-1; 0]$.',
+      },
+      {
+        title: 'Đề cương I.3r · Miền hội tụ',
+        body: 'Tìm miền hội tụ của $\\sum_{n=1}^{\\infty} \\frac{x^n}{2^n + 3^n}$.',
+        hint: 'Dùng Cauchy $R = \\lim \\frac{1}{\\sqrt[n]{a_n}}$ (rút $3^n$ ra khỏi căn).',
+        sol: '$\\sqrt[n]{2^n + 3^n} = 3\\sqrt[n]{(2/3)^n + 1} \\to 3 \\Rightarrow R = 3$. Tại $x = \\pm 3$: $\\lim |u_n| = \\lim \\frac{1}{(2/3)^n + 1} = 1 \\ne 0$ (PK). Miền HT: $(-3; 3)$.',
       },
     ],
   },
@@ -418,59 +502,86 @@ export const TOPICS: Topic[] = [
     ],
     exercises: [
       {
-        title: 'Bài 1 · Đề Thi thử 2024.2 NN1',
-        body: 'Tìm khai triển Maclaurin của $f(x) = \\int_0^x t^5 \\cos(t^2)\\,dt$.',
-        hint: "Tính $f'(x) = x^5 \\cos(x^2)$, thay khai triển $\\cos u$, rồi tích phân từng số hạng ($f(0)=0$).",
-        sol: "$f'(x) = \\sum_{n=0}^{\\infty} \\frac{(-1)^n x^{4n+5}}{(2n)!} \\Rightarrow f(x) = \\sum_{n=0}^{\\infty} \\frac{(-1)^n x^{4n+6}}{(4n+6)(2n)!}$ ($\\forall x \\in \\mathbb{R}$).",
+        title: 'Đề cương I.6a · Maclaurin (Lượng giác)',
+        body: 'Khai triển Maclaurin hàm $f(x) = \\sin^2 x \\cos^2 x$.',
+        hint: 'Hạ bậc: $\\sin^2 x \\cos^2 x = \\frac{1}{4}\\sin^2 2x = \\frac{1 - \\cos 4x}{8}$.',
+        sol: '$f(x) = \\frac{1}{8}\\left(1 - \\sum_{n=0}^{\\infty} \\frac{(-1)^n (4x)^{2n}}{(2n)!}\\right) = \\sum_{n=1}^{\\infty} \\frac{(-1)^{n-1} 2^{4n-3}}{(2n)!} x^{2n}$ ($\\forall x \\in \\mathbb{R}$).',
       },
       {
-        title: 'Bài 2 · Đề Thi thử 2023.2 NN1',
-        body: 'Khai triển Maclaurin hàm $f(x) = \\ln\\left(1 + \\frac{1}{1-x}\\right)$ với $x < 1$.',
-        hint: 'Viết $\\ln\\left(\\frac{2-x}{1-x}\\right) = \\ln 2 + \\ln(1 - x/2) - \\ln(1 - x)$.',
-        sol: '$f(x) = \\ln 2 - \\sum_{n=1}^{\\infty} \\frac{x^n}{n2^n} + \\sum_{n=1}^{\\infty} \\frac{x^n}{n} = \\ln 2 + \\sum_{n=1}^{\\infty} \\frac{x^n}{n}\\left(1 - \\frac{1}{2^n}\\right)$ ($|x| < 1$).',
+        title: 'Đề cương I.6c · Maclaurin',
+        body: 'Khai triển Maclaurin hàm $f(x) = x + x\\cos x$.',
+        hint: 'Thay khai triển $\\cos x$ rồi nhân $x$ vào từng số hạng.',
+        sol: '$f(x) = x + x\\sum_{n=0}^{\\infty} \\frac{(-1)^n x^{2n}}{(2n)!} = 2x + \\sum_{n=1}^{\\infty} \\frac{(-1)^n x^{2n+1}}{(2n)!}$ ($\\forall x \\in \\mathbb{R}$).',
+      },
+      {
+        title: 'Đề cương I.6d · Maclaurin (Phân thức)',
+        body: 'Khai triển Maclaurin hàm $f(x) = \\frac{1}{x^2 - 3x + 2}$.',
+        hint: 'Tách thành $\\frac{1}{1-x} - \\frac{1}{2-x}$.',
+        sol: '$f(x) = \\sum_{n=0}^{\\infty} x^n - \\frac{1}{2}\\sum_{n=0}^{\\infty}\\left(\\frac{x}{2}\\right)^n = \\sum_{n=0}^{\\infty}\\left(1 - \\frac{1}{2^{n+1}}\\right)x^n$, hội tụ khi $|x| < 1$.',
+      },
+      {
+        title: 'Đề cương I.6g · Maclaurin (Logarit)',
+        body: 'Khai triển Maclaurin hàm $f(x) = \\ln(1 + 2x)$.',
+        hint: 'Áp công thức $\\ln(1+u)$ với $u = 2x$ và chú ý miền $u \\in (-1; 1]$.',
+        sol: '$f(x) = \\sum_{n=1}^{\\infty} \\frac{(-1)^{n+1} 2^n}{n} x^n$, hội tụ khi $-1 < 2x \\le 1 \\iff -\\frac{1}{2} < x \\le \\frac{1}{2}$.',
+      },
+      {
+        title: 'Đề cương I.6i · Maclaurin (Logarit)',
+        body: 'Khai triển Maclaurin hàm $f(x) = \\ln\\frac{1+x}{1-x}$.',
+        hint: 'Tách thành $\\ln(1+x) - \\ln(1-x)$ để các số hạng mũ chẵn triệt tiêu.',
+        sol: '$f(x) = \\sum_{n=1}^{\\infty} \\frac{(-1)^{n+1}+1}{n}x^n = 2\\sum_{k=0}^{\\infty} \\frac{x^{2k+1}}{2k+1}$, hội tụ khi $|x| < 1$.',
+      },
+      {
+        title: 'Đề cương I.7a · Taylor quanh $x_0 = 1$',
+        body: 'Khai triển Taylor hàm $f(x) = \\frac{x^2 - 1}{x + 2}$ quanh $x_0 = 1$.',
+        hint: 'Đặt $t = x - 1$, chia đa thức $\\frac{t^2+2t}{t+3} = t - 1 + \\frac{3}{t+3}$.',
+        sol: '$f(x) = t - 1 + \\frac{1}{1+t/3} = t - 1 + \\sum_{n=0}^{\\infty} \\frac{(-1)^n t^n}{3^n} = \\frac{2}{3}(x-1) + \\sum_{n=2}^{\\infty} \\frac{(-1)^n}{3^n}(x-1)^n$, hội tụ khi $|x-1| < 3 \\iff -2 < x < 4$.',
+      },
+      {
+        title: 'Đề cương I.7b · Taylor quanh $x_0 = 2$',
+        body: 'Khai triển Taylor hàm $f(x) = \\frac{1}{x^2 + 2x - 3}$ quanh $x_0 = 2$.',
+        hint: 'Tách $\\frac{1}{4}\\left(\\frac{1}{x-1} - \\frac{1}{x+3}\\right)$ rồi đặt $t = x - 2$.',
+        sol: '$f(x) = \\frac{1}{4}\\left(\\frac{1}{1+t} - \\frac{1}{5+t}\\right) = \\frac{1}{4}\\sum_{n=0}^{\\infty} (-1)^n\\left(1 - \\frac{1}{5^{n+1}}\\right)(x-2)^n$, hội tụ khi $|x-2| < 1 \\iff 1 < x < 3$.',
       },
     ],
   },
   {
     id: 'c1-fourier',
     chapter: 'Chương 1 · Chuỗi',
-    short: '1.5 Chuỗi Fourier cơ bản',
+    short: '1.5 Chuỗi Fourier (2π & 2l)',
     priority: 'medium',
-    tag: 'Chương 1 · Ôn chắc kiếm thêm điểm',
-    title: 'Chuỗi Fourier chu kỳ $2\\pi$ (chẵn, lẻ & Dirichlet)',
+    tag: 'Chương 1 · Ôn chắc đạt 7.0+',
+    title: 'Chuỗi Fourier chu kỳ $2\\pi$ & $2l$ (chẵn, lẻ & Dirichlet)',
     intuition:
-      'Mọi hàm tuần hoàn đều có thể "ghép" từ tổng vô hạn các sóng $\\cos(nx)$ và $\\sin(nx)$ — nếu hàm chẵn chỉ cần sóng $\\cos$, hàm lẻ chỉ cần sóng $\\sin$.',
+      'Mọi hàm tuần hoàn đều có thể "ghép" từ tổng vô hạn các sóng $\\cos$ và $\\sin$ — nếu hàm chẵn chỉ cần sóng $\\cos$, hàm lẻ chỉ cần sóng $\\sin$.',
     signs:
-      'Đề cho hàm tuần hoàn chu kỳ $2\\pi$ trên $[-\\pi; \\pi]$ hoặc trên $(0; \\pi)$ yêu cầu khai triển chỉ chứa $\\cos$ hoặc chỉ chứa $\\sin$.',
+      'Đề cho hàm tuần hoàn chu kỳ $2\\pi$ (hoặc $T = 2l$), hoặc hàm trên $(0; \\pi)$ yêu cầu khai triển chỉ chứa $\\cos$ hoặc chỉ chứa $\\sin$.',
     decisionGuide: [
       {
         cue: 'Hàm chẵn (hoặc đề bảo khai triển chỉ chứa $\\cos$)',
-        action: '$b_n = 0$. Chỉ tính $a_0$ và $a_n$ trên $[0; \\pi]$ rồi nhân $2$.',
+        action: '$b_n = 0$. Chỉ tính $a_0$ và $a_n$ trên $[0; l]$ rồi nhân $2$.',
       },
       {
         cue: 'Hàm lẻ (hoặc đề bảo khai triển chỉ chứa $\\sin$)',
-        action: '$a_0 = a_n = 0$. Chỉ tính $b_n$ trên $[0; \\pi]$ rồi nhân $2$.',
+        action: '$a_0 = a_n = 0$. Chỉ tính $b_n$ trên $[0; l]$ rồi nhân $2$.',
       },
       {
-        cue: 'Hàm không chẵn không lẻ trên $[-\\pi; \\pi]$',
-        action: 'Tính đủ cả $a_0, a_n, b_n$ bằng tích phân từ $-\\pi$ đến $\\pi$.',
+        cue: 'Hàm không chẵn không lẻ trên $[-l; l]$',
+        action: 'Tính đủ cả $a_0, a_n, b_n$ bằng tích phân từ $-l$ đến $l$.',
       },
     ],
     formulaItems: [
       {
-        label: 'Dạng chuỗi chu kỳ $2\\pi$',
+        label: 'Dạng chuỗi chu kỳ $2\\pi$ ($l = \\pi$)',
         content:
           '$$f(x) = \\frac{a_0}{2} + \\sum_{n=1}^{\\infty} \\left(a_n\\cos nx + b_n\\sin nx\\right)$$',
       },
       {
-        label: 'Trường hợp hàm chẵn (chỉ $\\cos$)',
+        label: 'Dạng chuỗi chu kỳ $2l$ tổng quát (ví dụ $T = 4 \\Rightarrow l = 2$)',
         content:
-          '$b_n = 0$; $\\quad a_0 = \\frac{2}{\\pi}\\int_0^\\pi f(x)\\,dx$; $\\quad a_n = \\frac{2}{\\pi}\\int_0^\\pi f(x)\\cos(nx)\\,dx$.',
-      },
-      {
-        label: 'Trường hợp hàm lẻ (chỉ $\\sin$)',
-        content:
-          '$a_0 = a_n = 0$; $\\quad b_n = \\frac{2}{\\pi}\\int_0^\\pi f(x)\\sin(nx)\\,dx$.',
+          '$$f(x) = \\frac{a_0}{2} + \\sum_{n=1}^{\\infty} \\left(a_n\\cos\\frac{n\\pi x}{l} + b_n\\sin\\frac{n\\pi x}{l}\\right)$$\n' +
+          '• **Chẵn:** $b_n = 0$, $a_n = \\frac{2}{l}\\int_0^l f(x)\\cos\\frac{n\\pi x}{l}\\,dx$ (tương tự cho $a_0$).\n' +
+          '• **Lẻ:** $a_0 = a_n = 0$, $b_n = \\frac{2}{l}\\int_0^l f(x)\\sin\\frac{n\\pi x}{l}\\,dx$.',
       },
       {
         label: 'Định lý Dirichlet (hay hỏi ý phụ)',
@@ -479,7 +590,7 @@ export const TOPICS: Topic[] = [
       },
     ],
     steps: [
-      'Kiểm tra hàm chẵn/lẻ (hoặc xem đề yêu cầu mở rộng thành $\\cos$/$\\sin$).',
+      'Xác định nửa chu kỳ $l = T/2$ và kiểm tra hàm chẵn/lẻ (hoặc xem đề yêu cầu mở rộng thành $\\cos$/$\\sin$).',
       'Tính tích phân từng phần cẩn thận; nhớ $\\cos(n\\pi) = (-1)^n$, $\\sin(n\\pi) = 0$.',
       'Thay vào công thức chuỗi — **luôn nhớ chia đôi $\\frac{a_0}{2}$**.',
     ],
@@ -500,7 +611,6 @@ export const TOPICS: Topic[] = [
         conclusion: '$f(x) = -\\frac{3\\pi}{2} - \\sum_{k=0}^{\\infty} \\frac{12}{\\pi(2k+1)^2}\\cos[(2k+1)x]$ (đã chia đôi $a_0$).',
       },
     ],
-    skippedNote: 'Mục tiêu 6–7đ ưu tiên thành thạo chu kỳ $2\\pi$ (chẵn/lẻ). Dạng chu kỳ $2l$ tổng quát chỉ khác ở chỗ thay $nx$ bằng $\\frac{n\\pi x}{l}$.',
     quizzes: [
       {
         q: 'Muốn khai triển $f(x) = \\cos(3x)$ trên $(0; \\pi)$ thành chuỗi Fourier chỉ chứa hàm $\\sin$, ta cần:',
@@ -517,21 +627,33 @@ export const TOPICS: Topic[] = [
     ],
     exercises: [
       {
-        title: 'Bài 1 · Đề CK 2023.2 NN1 Kíp 2',
-        body: 'Khai triển $f(x) = \\cos(3x)$, $0 < x < \\pi$, thành chuỗi Fourier chỉ chứa các hàm $\\sin$.',
-        hint: 'Mở rộng lẻ chu kỳ $2\\pi$, dùng công thức $\\cos 3x \\sin nx = \\frac{1}{2}[\\sin(n+3)x + \\sin(n-3)x]$. Nhớ tách riêng $n=3$.',
-        sol: '$b_3 = \\frac{1}{\\pi}\\int_0^\\pi \\sin 6x\\,dx = 0$. Với $n \\ne 3$: $b_n = \\frac{2n(1+(-1)^n)}{\\pi(n^2-9)}$. Vậy $f(x) = \\sum_{n=1, n\\ne 3}^{\\infty} \\frac{2n(1+(-1)^n)}{\\pi(n^2-9)}\\sin(nx)$.',
+        title: 'Đề cương I.8.2a · Hàm lẻ chu kỳ $2\\pi$',
+        body: 'Khai triển Fourier: $f(x)$ lẻ, tuần hoàn $T = 2\\pi$, $f(x) = x$ với $x \\in [0, \\pi]$.',
+        hint: 'Hàm lẻ nên $a_0 = a_n = 0$, tính $b_n = \\frac{2}{\\pi}\\int_0^\\pi x\\sin(nx)\\,dx$ bằng từng phần.',
+        sol: '$b_n = \\frac{2}{\\pi}\\left[-\\frac{x\\cos nx}{n}\\right]_0^\\pi = \\frac{2(-1)^{n+1}}{n}$. Vậy $f(x) = 2\\sum_{n=1}^{\\infty} \\frac{(-1)^{n+1}}{n}\\sin(nx)$.',
       },
       {
-        title: 'Bài 2 · Đề Thi thử 2023.2 NN2',
-        body: 'Khai triển $f(x) = -x$ ($-\\pi \\le x \\le 0$) thành chuỗi Fourier cosine.',
-        hint: 'Mở rộng chẵn thành $g(x) = |x|$ trên $[-\\pi; \\pi]$, suy ra $b_n = 0$.',
-        sol: '$a_0 = \\frac{2}{\\pi}\\int_0^\\pi x\\,dx = \\pi$; $a_n = \\frac{2((-1)^n - 1)}{\\pi n^2}$. Vậy $f(x) = \\frac{\\pi}{2} - \\sum_{n=1}^{\\infty} \\frac{4}{\\pi(2n-1)^2}\\cos[(2n-1)x]$.',
+        title: 'Đề cương I.8.2b · Hàm chẵn chu kỳ $T = 4$',
+        body: 'Khai triển Fourier: $f(x)$ chẵn, tuần hoàn $T = 4$, $f(x) = 2 - x$ với $x \\in (0, 2)$.',
+        hint: 'Có $l = T/2 = 2$, $b_n = 0$, tính $a_0 = \\int_0^2 (2-x)\\,dx$ và $a_n = \\int_0^2 (2-x)\\cos\\frac{n\\pi x}{2}\\,dx$.',
+        sol: '$a_0 = 2$ (nên $a_0/2 = 1$). Từng phần: $a_n = \\frac{4}{n^2\\pi^2}(1 - (-1)^n)$. Với $n = 2k+1$ lẻ: $a_{2k+1} = \\frac{8}{(2k+1)^2\\pi^2}$. Vậy $f(x) = 1 + \\frac{8}{\\pi^2}\\sum_{k=0}^{\\infty} \\frac{1}{(2k+1)^2}\\cos\\frac{(2k+1)\\pi x}{2}$.',
+      },
+      {
+        title: 'Đề cương I.8.2c · Mở rộng theo hàm cos',
+        body: 'Khai triển $f(x) = x + 1$, $0 \\le x < \\pi$, thành chuỗi Fourier theo hàm cosin.',
+        hint: 'Mở rộng chẵn ($b_n = 0$), tính $a_0 = \\frac{2}{\\pi}\\int_0^\\pi (x+1)\\,dx$ và $a_n = \\frac{2}{\\pi}\\int_0^\\pi (x+1)\\cos nx\\,dx$.',
+        sol: '$a_0 = \\pi + 2$. $a_n = \\frac{2}{\\pi n^2}((-1)^n - 1)$. Vậy $f(x) = \\frac{\\pi}{2} + 1 - \\frac{4}{\\pi}\\sum_{k=0}^{\\infty} \\frac{\\cos[(2k+1)x]}{(2k+1)^2}$.',
+      },
+      {
+        title: 'Đề cương I.8.2d · Mở rộng theo hàm sin',
+        body: 'Khai triển $f(x) = x - 1$, $0 < x < \\pi$, thành chuỗi Fourier theo hàm sin.',
+        hint: 'Mở rộng lẻ ($a_0 = a_n = 0$), tính $b_n = \\frac{2}{\\pi}\\int_0^\\pi (x-1)\\sin nx\\,dx$.',
+        sol: '$b_n = \\frac{2}{\\pi}\\left[-\\frac{(x-1)\\cos nx}{n}\\right]_0^\\pi = \\frac{2}{\\pi n}[(1-\\pi)(-1)^n - 1]$. Vậy $f(x) = \\frac{2}{\\pi}\\sum_{n=1}^{\\infty} \\frac{(1-\\pi)(-1)^n - 1}{n}\\sin(nx)$.',
       },
     ],
   },
 
-  // ==================== CHƯƠNG 2: PTVP (6 DẠNG) ====================
+  // ==================== CHƯƠNG 2: PTVP (7 DẠNG) ====================
   {
     id: 'c2-sep',
     chapter: 'Chương 2 · PTVP',
@@ -549,7 +671,7 @@ export const TOPICS: Topic[] = [
       },
       {
         cue: 'Xuất hiện lặp lại cụm $ax + by + c$',
-        action: 'Đặt $u = ax + by + c \\Rightarrow u\' = a + by\'$, đưa về phân ly theo $(x, u)$.',
+        action: "Đặt $u = ax + by + c \\Rightarrow u' = a + by'$, đưa về phân ly theo $(x, u)$.",
       },
     ],
     formulaItems: [
@@ -576,14 +698,14 @@ export const TOPICS: Topic[] = [
         problem: "Giải $y' = (y - 1)^2$.",
         steps: [
           'Nhận xét: muốn chia hai vế cho $(y - 1)^2$, ta phải xét riêng $y - 1 = 0 \\iff y = 1$.',
-          'Thử $y = 1$ vào PT gốc: $VT = (1)\' = 0$, $VP = (1 - 1)^2 = 0 \\Rightarrow$ **$y = 1$ là một nghiệm kỳ dị**.',
+          "Thử $y = 1$ vào PT gốc: $VT = (1)' = 0$, $VP = (1 - 1)^2 = 0 \\Rightarrow$ **$y = 1$ là một nghiệm kỳ dị**.",
           'Với $y \\ne 1$: viết $\\frac{dy}{(y - 1)^2} = dx$.',
           'Lấy nguyên hàm hai vế: $-\\frac{1}{y - 1} = x + C \\iff y = 1 - \\frac{1}{x + C}$.',
         ],
         conclusion: 'Nghiệm gồm $y = 1 - \\frac{1}{x + C}$ và nghiệm kỳ dị $y = 1$.',
       },
       {
-        title: 'Ví dụ 2 · Đặt ẩn phụ $u = x - y$ (Đề cương 2.1h)',
+        title: 'Ví dụ 2 · Đặt ẩn phụ $u = x - y$ (Đề cương II.2.1h)',
         problem: "Giải $y' = \\frac{x - y - 1}{x - y - 2}$.",
         steps: [
           "Lặp lại cụm $x - y$, đặt $u = x - y \\Rightarrow u' = 1 - y' \\Rightarrow y' = 1 - u'$.",
@@ -595,7 +717,7 @@ export const TOPICS: Topic[] = [
         conclusion: 'Nghiệm tổng quát: $(x - y - 2)^2 + 2x = C$.',
       },
     ],
-    skippedNote: 'Đã bỏ dạng khuyết $x, y$ cấp 1 tham số hóa vì hiếm ra trong nhóm câu 6–7 điểm.',
+    skippedNote: 'Đã bỏ dạng khuyết $x, y$ cấp 1 tham số hóa vì ít ra ở mức 7.0 điểm.',
     quizzes: [
       {
         q: "Khi giải $y' = y^2 - 2y + 1$ bằng tách biến, trước khi chia cho $(y-1)^2$ ta phải làm gì?",
@@ -612,13 +734,37 @@ export const TOPICS: Topic[] = [
     ],
     exercises: [
       {
-        title: 'Bài 1 · Đề cương 2.1i (Ngày 1)',
-        body: 'Giải $x^2(y^3+5)\\,dx + (x^3+5)y^2\\,dy = 0$, với $y(0) = 1$.',
+        title: 'Đề cương II.2.1a · Phân ly',
+        body: 'Giải $\\tan y\\,dx - x\\ln x\\,dy = 0$.',
+        hint: 'Xét $\\tan y = 0$ ($y = k\\pi$) và $x\\ln x = 0$ ($x = 1$), rồi chia tách biến.',
+        sol: '$\\frac{dx}{x\\ln x} = \\frac{\\cos y}{\\sin y}\\,dy \\Rightarrow \\ln|\\ln x| = \\ln|\\sin y| + \\ln|C| \\Rightarrow \\sin y = C\\ln x$ (gồm $C = 0$ cho $y = k\\pi$, và nghiệm $x = 1$).',
+      },
+      {
+        title: 'Đề cương II.2.1e · Phân ly',
+        body: "Giải $y' - y^2 - 3y + 4 = 0$.",
+        hint: "Viết $y' = (y+4)(y-1)$, xét $y = -4, y = 1$, rồi tách $\\frac{1}{(y-1)(y+4)} = \\frac{1}{5}\\left(\\frac{1}{y-1} - \\frac{1}{y+4}\\right)$.",
+        sol: 'Nghiệm kỳ dị $y = 1, y = -4$. Với $y \\ne 1, -4$: $\\frac{1}{5}\\ln\\left|\\frac{y-1}{y+4}\\right| = x + C_1 \\Rightarrow \\frac{y-1}{y+4} = Ce^{5x}$ (thêm $y = -4$).',
+      },
+      {
+        title: 'Đề cương II.2.1g · Đưa về phân ly',
+        body: "Giải $y' = \\sin(y - x - 1)$.",
+        hint: "Đặt $u = y - x - 1 \\Rightarrow y' = u' + 1$, đưa về $\\frac{du}{1 + \\sin u} = dx$.",
+        sol: 'Nhân liên hợp $\\frac{1 - \\sin u}{\\cos^2 u}\\,du = dx \\Rightarrow \\tan u - \\frac{1}{\\cos u} = x + C$, với $u = y - x - 1$ (kèm nghiệm $\\sin(y-x-1) = -1$).',
+      },
+      {
+        title: 'Đề cương II.2.1h · Đưa về phân ly',
+        body: "Giải $y' = \\frac{x - y - 1}{x - y - 2}$.",
+        hint: "Đặt $u = x - y \\Rightarrow y' = 1 - u'$.",
+        sol: "$1 - u' = \\frac{u-1}{u-2} \\iff u' = \\frac{-1}{u-2} \\iff (u-2)\\,du = -dx \\Rightarrow (x - y - 2)^2 + 2x = C$.",
+      },
+      {
+        title: 'Đề cương II.2.1i · Phân ly (Điều kiện đầu)',
+        body: 'Giải $x^2(y^3 + 5)\\,dx + (x^3 + 5)y^2\\,dy = 0$, với $y(0) = 1$.',
         hint: 'Chia cho $(x^3+5)(y^3+5)$ và đưa về $\\frac{1}{3}d\\ln|x^3+5| + \\frac{1}{3}d\\ln|y^3+5| = 0$.',
         sol: '$(x^3+5)(y^3+5) = C$. Thay $x=0, y=1 \\Rightarrow C = 30$. Nghiệm: $(x^3+5)(y^3+5) = 30$.',
       },
       {
-        title: 'Bài 2 · Đề cương 2.1j (Ngày 1)',
+        title: 'Đề cương II.2.1j · Phân ly (Điều kiện đầu)',
         body: 'Giải $xy\\,dx + (1+y^2)\\sqrt{1+x^2}\\,dy = 0$, với $y(\\sqrt{8}) = 1$.',
         hint: 'Tách $\\frac{x}{\\sqrt{1+x^2}}dx + \\frac{1+y^2}{y}dy = 0$.',
         sol: '$\\sqrt{1+x^2} + \\ln|y| + \\frac{y^2}{2} = C$. Thay $x=\\sqrt{8}, y=1 \\Rightarrow C = 3 + 0 + \\frac{1}{2} = \\frac{7}{2}$.',
@@ -659,7 +805,7 @@ export const TOPICS: Topic[] = [
         title: 'Ví dụ · Đẳng cấp chuẩn (Đề CK 2022.2 NN2)',
         problem: 'Giải $\\frac{dy}{dx} = \\frac{x^2 + 9xy + y^2}{9x^2}$.',
         steps: [
-          'Với $x \\ne 0$, chia tử và mẫu cho $x^2$: $y\' = \\frac{1}{9} + \\frac{y}{x} + \\frac{1}{9}\\left(\\frac{y}{x}\\right)^2$.',
+          "Với $x \\ne 0$, chia tử và mẫu cho $x^2$: $y' = \\frac{1}{9} + \\frac{y}{x} + \\frac{1}{9}\\left(\\frac{y}{x}\\right)^2$.",
           "Đặt $u = \\frac{y}{x} \\Rightarrow y = ux \\Rightarrow y' = u'x + u$.",
           "Thay vào PT: $u'x + u = \\frac{1}{9} + u + \\frac{u^2}{9}$. Khử $u$ hai vế: $u'x = \\frac{1 + u^2}{9}$.",
           'Tách biến (vì $1 + u^2 > 0$ nên không cần xét nghiệm kỳ dị): $\\frac{du}{1 + u^2} = \\frac{dx}{9x}$.',
@@ -668,7 +814,7 @@ export const TOPICS: Topic[] = [
         conclusion: 'Nghiệm tổng quát: $\\arctan\\left(\\frac{y}{x}\\right) = \\frac{1}{9}\\ln|x| + C$.',
       },
     ],
-    skippedNote: 'Đã bỏ trường hợp $\\Delta \\ne 0$ (đổi gốc tọa độ $x = u+\\alpha, y = v+\\beta$) vì giải dài, ít cần cho mục tiêu 6–7đ.',
+    skippedNote: 'Đã bỏ trường hợp $\\Delta \\ne 0$ (đổi gốc tọa độ) vì giải dài, ít cần cho mức 7.0 điểm.',
     quizzes: [
       {
         q: "Khi đặt $u = y/x$ trong phương trình đẳng cấp thì $y'$ bằng:",
@@ -685,10 +831,34 @@ export const TOPICS: Topic[] = [
     ],
     exercises: [
       {
-        title: 'Bài 1 · Đề cương 2.3 (Đẳng cấp chuẩn)',
-        body: 'Giải $(x + y)\\,dx - x\\,dy = 0$ ($x > 0$).',
-        hint: "Đưa về $y' = 1 + \\frac{y}{x}$, đặt $u = y/x \\Rightarrow u'x + u = 1 + u$.",
-        sol: '$du = \\frac{dx}{x} \\Rightarrow u = \\ln x + C \\Rightarrow y = x(\\ln x + C)$.',
+        title: 'Đề cương II.2.3a · Đẳng cấp',
+        body: "Giải $y' = \\frac{y}{x} + \\frac{x}{y} + 1$.",
+        hint: "Đặt $u = y/x \\Rightarrow u'x + u = u + \\frac{1}{u} + 1$.",
+        sol: '$\\frac{u\\,du}{1+u} = \\frac{dx}{x} \\Rightarrow u - \\ln|u+1| = \\ln|x| + C \\Rightarrow \\frac{y}{x} = \\ln|x + y| + C$ (kèm nghiệm $y = -x$).',
+      },
+      {
+        title: 'Đề cương II.2.3b · Đẳng cấp',
+        body: "Giải $xy' = x\\sin\\frac{y}{x} + y$.",
+        hint: "Chia cho $x$, đặt $u = y/x \\Rightarrow u'x = \\sin u$.",
+        sol: 'Xét $\\sin u = 0 \\Rightarrow y = k\\pi x$. Với $\\sin u \\ne 0$: $\\frac{du}{\\sin u} = \\frac{dx}{x} \\Rightarrow \\ln\\left|\\tan\\frac{u}{2}\\right| = \\ln|x| + \\ln|C| \\Rightarrow \\tan\\frac{y}{2x} = Cx$.',
+      },
+      {
+        title: 'Đề cương II.2.3c · Đẳng cấp',
+        body: "Giải $x^2 y' + y^2 + xy + x^2 = 0$.",
+        hint: "Chia cho $x^2$ rồi đặt $u = y/x \\Rightarrow u'x + u = -u^2 - u - 1$.",
+        sol: '$\\frac{du}{(u+1)^2} = -\\frac{dx}{x} \\Rightarrow -\\frac{1}{u+1} = -\\ln|x| + C \\Rightarrow \\frac{x}{x+y} = \\ln|x| + C$ (kèm nghiệm $y = -x$).',
+      },
+      {
+        title: 'Đề cương II.2.3d · Đẳng cấp',
+        body: 'Giải $(x + 2y)\\,dx - x\\,dy = 0$.',
+        hint: "Đưa về $y' = 1 + 2\\frac{y}{x}$, đặt $u = y/x \\Rightarrow u'x = 1 + u$.",
+        sol: '$\\frac{du}{1+u} = \\frac{dx}{x} \\Rightarrow 1 + u = Cx \\Rightarrow y = Cx^2 - x$ (với $C \\in \\mathbb{R}$, gộp cả $y = -x$).',
+      },
+      {
+        title: 'Đề cương II.2.3g · Đẳng cấp (Điều kiện đầu)',
+        body: "Giải $xy' = y\\ln\\frac{y}{x}$, với $y(1) = 1$.",
+        hint: "Đặt $u = y/x \\Rightarrow u'x + u = u\\ln u$. Chú ý $u = e$ và $u = 1$ (đúng với $y(1)=1$!).",
+        sol: 'Xét nghiệm kỳ dị $u\\ln u - u = 0 \\iff u = e$ ($y = ex$, không thỏa $y(1)=1$). Với $u \\ne e$: $\\frac{du}{u(\\ln u - 1)} = \\frac{dx}{x} \\Rightarrow \\ln u - 1 = Cx$. Thay $x=1, y=1 (u=1) \\Rightarrow C = -1 \\Rightarrow \\ln\\frac{y}{x} = 1 - x \\Rightarrow y = x e^{1-x}$.',
       },
     ],
   },
@@ -700,7 +870,7 @@ export const TOPICS: Topic[] = [
     tag: 'Chương 2 · Cực kỳ hay thi',
     title: 'PTVP tuyến tính cấp 1 & Bernoulli (kể cả đảo biến)',
     intuition:
-      'Nhân cả 2 vế với "chiếc chìa khóa" $e^{\\int p(x)\\,dx}$ sẽ ép vế trái thành đạo hàm của đúng một tích $(y\\cdot e^{\\int p})\'$ — nhờ vậy ta chỉ cần tích phân một lần là ra nghiệm.',
+      "Nhân cả 2 vế với \"chiếc chìa khóa\" $e^{\\int p(x)\\,dx}$ sẽ ép vế trái thành đạo hàm của đúng một tích $(y\\cdot e^{\\int p})'$ — nhờ vậy ta chỉ cần tích phân một lần là ra nghiệm.",
     signs: "Tuyến tính: $y' + p(x)y = q(x)$. Bernoulli: giống tuyến tính nhưng vế phải có nhân thêm $y^\\alpha$ ($\\alpha \\ne 0, 1$).",
     decisionGuide: [
       {
@@ -712,18 +882,18 @@ export const TOPICS: Topic[] = [
         action: 'Xét $y = 0$ (nếu $\\alpha > 0$), chia $y^\\alpha$, đặt $u = y^{1-\\alpha}$ đưa về tuyến tính.',
       },
       {
-        cue: 'Bậc cao theo $y$ nhưng bậc nhất theo $x$ (ví dụ $(e^{2y}+x)y\'=1$)',
+        cue: "Bậc cao theo $y$ nhưng bậc nhất theo $x$ (ví dụ $(e^{2y}+x)y'=1$)",
         action: "Đảo vai trò biến: viết $x'(y) = \\frac{1}{y'}$ rồi giải tuyến tính theo $x(y)$.",
       },
     ],
     formulaItems: [
       {
-        label: 'Công thức nghiệm Tuyến tính cấp 1 ($y\' + p(x)y = q(x)$)',
+        label: "Công thức nghiệm Tuyến tính cấp 1 ($y' + p(x)y = q(x)$)",
         content:
           '$$y(x) = e^{-\\int p(x)\\,dx}\\left(\\int q(x) e^{\\int p(x)\\,dx}\\,dx + C\\right)$$',
       },
       {
-        label: 'Biến đổi Bernoulli ($y\' + p(x)y = q(x)y^\\alpha$)',
+        label: "Biến đổi Bernoulli ($y' + p(x)y = q(x)y^\\alpha$)",
         content:
           "Chia $y^\\alpha$, đặt $u = y^{1-\\alpha} \\Rightarrow u' + (1-\\alpha)p(x)u = (1-\\alpha)q(x)$.",
       },
@@ -775,13 +945,43 @@ export const TOPICS: Topic[] = [
     ],
     exercises: [
       {
-        title: 'Bài 1 · Đề cương 2.4b (Ngày 1)',
+        title: 'Đề cương II.2.4a · Tuyến tính cấp 1',
+        body: "Giải $y' - 2xy = 1 - 2x^2$.",
+        hint: 'Có $e^{\\int p} = e^{-x^2}$, tách $1 - 2x^2 = 1 + x(-2x)$ để lấy nguyên hàm $xe^{-x^2}$.',
+        sol: "$y = e^{x^2}\\left(\\int (1-2x^2)e^{-x^2}\\,dx + C\\right)$. Để ý $(xe^{-x^2})' = (1-2x^2)e^{-x^2} \\Rightarrow y = x + Ce^{x^2}$.",
+      },
+      {
+        title: 'Đề cương II.2.4b · Tuyến tính cấp 1',
         body: "Giải $y' = \\frac{1}{x}(2y + xe^x - 2e^x)$.",
         hint: "Đưa về $y' - \\frac{2}{x}y = e^x - \\frac{2e^x}{x}$. Để ý $\\left(\\frac{e^x}{x^2}\\right)' = \\frac{e^x}{x^2} - \\frac{2e^x}{x^3}$.",
         sol: "$y = x^2\\left(\\int \\left(\\frac{e^x}{x^2}\\right)' dx + C\\right) = e^x + Cx^2$.",
       },
       {
-        title: 'Bài 2 · Đề cương 2.6c (Ngày 1 — Đảo biến)',
+        title: 'Đề cương II.2.4c · Tuyến tính cấp 1',
+        body: "Giải $y' + y\\cos x = \\sin x\\cos x$.",
+        hint: 'Có $e^{\\int p} = e^{\\sin x}$. Đặt $t = \\sin x$ trong tích phân $\\int \\sin x\\cos x\\,e^{\\sin x}\\,dx$.',
+        sol: '$y = e^{-\\sin x}\\left(\\int te^t\\,dt + C\\right) = e^{-\\sin x}[(t-1)e^t + C] = \\sin x - 1 + Ce^{-\\sin x}$.',
+      },
+      {
+        title: 'Đề cương II.2.4d · Tuyến tính cấp 1',
+        body: "Giải $y'\\sqrt{1 - x^2} + y = \\arcsin x$.",
+        hint: 'Chia cho $\\sqrt{1-x^2}$ để có $e^{\\int p} = e^{\\arcsin x}$, đặt $t = \\arcsin x$.',
+        sol: '$y = e^{-\\arcsin x}\\left(\\int te^t\\,dt + C\\right) = \\arcsin x - 1 + Ce^{-\\arcsin x}$.',
+      },
+      {
+        title: 'Đề cương II.2.6a · Bernoulli',
+        body: "Giải $y' + \\frac{xy}{1 - x^2} = x\\sqrt{y}$.",
+        hint: "Xét $y = 0$, chia $\\sqrt{y}$, đặt $u = y^{1/2} \\Rightarrow u' + \\frac{x}{2(1-x^2)}u = \\frac{x}{2}$.",
+        sol: '$e^{\\int p} = (1-x^2)^{-1/4}$. Tích phân: $\\int \\frac{x}{2}(1-x^2)^{-1/4}dx = -\\frac{1}{3}(1-x^2)^{3/4}$. Nghiệm: $\\sqrt{y} = -\\frac{1}{3}(1-x^2) + C\\sqrt[4]{1-x^2}$ (kèm $y = 0$).',
+      },
+      {
+        title: 'Đề cương II.2.6b · Bernoulli',
+        body: "Giải $y' + \\frac{y}{x} = x^2 y^2$.",
+        hint: "Xét $y = 0$, chia $y^2$, đặt $u = y^{-1} \\Rightarrow u' - \\frac{1}{x}u = -x^2$.",
+        sol: '$u = x\\left(\\int (-x)\\,dx + C\\right) = -\\frac{x^3}{2} + Cx$. Nghiệm: $\\frac{1}{y} = Cx - \\frac{x^3}{2}$ (kèm $y = 0$).',
+      },
+      {
+        title: 'Đề cương II.2.6c · Bernoulli (Đảo biến)',
         body: 'Giải $y\\,dx + (x + x^2 y^2)\\,dy = 0$.',
         hint: "Xét $y=0$, chia cho $y\\,dy$ ra Bernoulli theo $x(y)$: $x' + \\frac{1}{y}x = -y x^2$.",
         sol: "Đặt $u = x^{-1} \\Rightarrow u' - \\frac{1}{y}u = y \\Rightarrow u = y^2 + Cy$. Kết quả: $\\frac{1}{x} = y^2 + Cy$ (kèm nghiệm kỳ dị $x = 0, y = 0$).",
@@ -839,8 +1039,8 @@ export const TOPICS: Topic[] = [
         steps: [
           "Bước 1 (Kiểm tra): $P = 3y - \\frac{8\\sin 2y}{x} \\Rightarrow P'_y = 3 - \\frac{16\\cos 2y}{x}$; $Q = x - 8\\cos 2y \\Rightarrow Q'_x = 1$. Vì $P'_y \\ne Q'_x$ nên chưa toàn phần.",
           "Bước 2 (Tìm $\\mu$): $\\frac{P'_y - Q'_x}{Q} = \\frac{2 - \\frac{16\\cos 2y}{x}}{x - 8\\cos 2y} = \\frac{2(x - 8\\cos 2y)}{x(x - 8\\cos 2y)} = \\frac{2}{x}$ (chỉ theo $x$!). Vậy $\\mu(x) = e^{\\int \\frac{2}{x}\\,dx} = e^{2\\ln x} = x^2$.",
-          'Bước 3 (Nhân $\\mu = x^2$ vào PT): $A = 3x^2 y - 8x\\sin 2y$, $B = x^3 - 8x^2\\cos 2y$ (kiểm tra lại thấy $A\'_y = B\'_x = 3x^2 - 16x\\cos 2y$, đúng!).',
-          'Bước 4 (Tìm $u(x,y)$): Tích phân $u\'_x = A$ theo $x$: $u(x,y) = \\int (3x^2 y - 8x\\sin 2y)\\,dx = x^3 y - 4x^2\\sin 2y + C(y)$.',
+          "Bước 3 (Nhân $\\mu = x^2$ vào PT): $A = 3x^2 y - 8x\\sin 2y$, $B = x^3 - 8x^2\\cos 2y$ (kiểm tra lại thấy $A'_y = B'_x = 3x^2 - 16x\\cos 2y$, đúng!).",
+          "Bước 4 (Tìm $u(x,y)$): Tích phân $u'_x = A$ theo $x$: $u(x,y) = \\int (3x^2 y - 8x\\sin 2y)\\,dx = x^3 y - 4x^2\\sin 2y + C(y)$.",
           "Đạo hàm theo $y$ rồi cho bằng $B$: $u'_y = x^3 - 8x^2\\cos 2y + C'(y) = x^3 - 8x^2\\cos 2y \\Rightarrow C'(y) = 0 \\Rightarrow C(y) = C_0$.",
         ],
         conclusion: 'Nghiệm tổng quát: $x^3 y - 4x^2\\sin 2y = C$.',
@@ -862,16 +1062,46 @@ export const TOPICS: Topic[] = [
     ],
     exercises: [
       {
-        title: 'Bài 1 · Đề Thi thử 2023.2 NN1',
-        body: 'Giải $e^x[\\cos(xy) - y\\sin(xy)]\\,dx - xe^x\\sin(xy)\\,dy = 0$.',
-        hint: "Kiểm tra $P'_y = Q'_x$, tích phân $Q$ theo $y$ trước sẽ cực nhanh.",
-        sol: "$u = \\int -xe^x\\sin(xy)\\,dy = e^x\\cos(xy) + C(x)$. Đạo hàm theo $x$ đối chiếu $P \\Rightarrow C'(x) = 0$. Nghiệm: $e^x\\cos(xy) = C$.",
+        title: 'Đề cương II.2.7a · Toàn phần',
+        body: 'Giải $(x^2 + y)\\,dx + (x - 2y)\\,dy = 0$.',
+        hint: "Kiểm tra $P'_y = Q'_x = 1$, rồi tính $u = \\int (x^2+y)\\,dx + C(y)$.",
+        sol: "$u = \\frac{x^3}{3} + xy + C(y)$. Đạo hàm theo $y$: $x + C'(y) = x - 2y \\Rightarrow C(y) = -y^2$. Nghiệm: $\\frac{x^3}{3} + xy - y^2 = C$.",
       },
       {
-        title: 'Bài 2 · Ví dụ 2.12 (CLB HTHT)',
-        body: 'Giải $(y^2 - x^2)\\,dy + 2xy\\,dx = 0$, $y(1) = 1$.',
-        hint: "Tính $\\frac{Q'_x - P'_y}{P} = \\frac{-2}{y} \\Rightarrow \\mu(y) = \\frac{1}{y^2}$.",
-        sol: 'Nhân $1/y^2$ được $d\\left(y + \\frac{x^2}{y}\\right) = 0$. Từ $y(1) = 1 \\Rightarrow y + \\frac{x^2}{y} = 2$.',
+        title: 'Đề cương II.2.7c · Toàn phần',
+        body: 'Giải $(e^x + y + \\sin x)\\,dx + (e^y + x + \\cos y)\\,dy = 0$.',
+        hint: "Có $P'_y = Q'_x = 1$, tích phân $P$ theo $x$ rồi đối chiếu $Q$.",
+        sol: "$u = e^x + xy - \\cos x + C(y)$. Cho $u'_y = x + C'(y) = e^y + x + \\cos y \\Rightarrow C(y) = e^y + \\sin y$. Nghiệm: $e^x + e^y + xy - \\cos x + \\sin y = C$.",
+      },
+      {
+        title: 'Đề cương II.2.7d · Toàn phần',
+        body: 'Giải $e^y\\,dx + (xe^y - 2y)\\,dy = 0$.',
+        hint: "Có $P'_y = Q'_x = e^y$, tích phân $P$ theo $x$ sẽ rất nhanh.",
+        sol: "$u = xe^y + C(y)$. Cho $u'_y = xe^y + C'(y) = xe^y - 2y \\Rightarrow C(y) = -y^2$. Nghiệm: $xe^y - y^2 = C$.",
+      },
+      {
+        title: 'Đề cương II.2.8a · Thừa số tích phân $\\mu(y)$',
+        body: 'Giải $(8y^2 x - y)\\,dx + x\\,dy = 0$, với $y(1) = 1$.',
+        hint: "Tính $\\frac{Q'_x - P'_y}{P} = \\frac{2 - 16xy}{y(8xy-1)} = -\\frac{2}{y} \\Rightarrow \\mu(y) = \\frac{1}{y^2}$.",
+        sol: 'Nhân $\\frac{1}{y^2}$ được $(8x - \\frac{1}{y})dx + \\frac{x}{y^2}dy = 0 \\iff d\\left(4x^2 - \\frac{x}{y}\\right) = 0$. Thay $y(1)=1 \\Rightarrow C = 3$. Nghiệm: $4x^2 - \\frac{x}{y} = 3$.',
+      },
+      {
+        title: 'Đề cương II.2.8b · Thừa số tích phân $\\mu(x)$',
+        body: 'Giải $\\left(\\frac{y}{x} - 1\\right)dx + \\left(\\frac{y}{x} + 1\\right)dy = 0$.',
+        hint: "Tính $\\frac{P'_y - Q'_x}{Q} = \\frac{1}{x} \\Rightarrow \\mu(x) = x$.",
+        sol: 'Nhân $x$ được $(y - x)dx + (y + x)dy = 0 \\iff d\\left(xy - \\frac{x^2}{2} + \\frac{y^2}{2}\\right) = 0$. Nghiệm: $y^2 + 2xy - x^2 = C$.',
+      },
+      {
+        title: 'Đề cương II.2.8c · Thừa số tích phân $\\mu(x)$',
+        body: 'Giải $(y + \\cos y)\\,dx + (1 - \\sin y)\\,dy = 0$.',
+        hint: "Tính $\\frac{P'_y - Q'_x}{Q} = 1 \\Rightarrow \\mu(x) = e^x$.",
+        sol: 'Nhân $e^x$ được $e^x(y+\\cos y)dx + e^x(1-\\sin y)dy = 0 \\iff d[e^x(y+\\cos y)] = 0$. Nghiệm: $e^x(y + \\cos y) = C$.',
+      },
+      {
+        title: 'Đề cương II.2.8d · Thừa số tích phân $\\mu(y)$',
+        body: 'Giải $(2xy^2 - y)\\,dx + (y^2 + x + y)\\,dy = 0$, với $y > 0$.',
+        hint: "Tính $\\frac{Q'_x - P'_y}{P} = -\\frac{2}{y} \\Rightarrow \\mu(y) = \\frac{1}{y^2}$.",
+        sol: 'Nhân $\\frac{1}{y^2}$ được $(2x - \\frac{1}{y})dx + (1 + \\frac{x}{y^2} + \\frac{1}{y})dy = 0$. Nghiệm: $x^2 - \\frac{x}{y} + y + \\ln y = C$.',
       },
     ],
   },
@@ -887,21 +1117,21 @@ export const TOPICS: Topic[] = [
     signs: "PT cấp 2 thiếu mất chữ $y$ (chỉ có $x, y', y''$) hoặc thiếu mất chữ $x$ (chỉ có $y, y', y''$).",
     decisionGuide: [
       {
-        cue: "Khuyết $y$ (không thấy chữ $y$ đứng riêng)",
+        cue: 'Khuyết $y$ (không thấy chữ $y$ đứng riêng)',
         action: "Đặt $u(x) = y' \\Rightarrow y'' = u'$ (đạo hàm theo $x$).",
       },
       {
-        cue: "Khuyết $x$ (không thấy chữ $x$)",
+        cue: 'Khuyết $x$ (không thấy chữ $x$)',
         action: "Đặt $u(y) = y' \\Rightarrow y'' = u\\cdot\\frac{du}{dy}$ (**tuyệt đối không viết $u'_y$!**).",
       },
     ],
     formulaItems: [
       {
-        label: 'Khuyết $y$: $F(x, y\', y\'\') = 0$',
+        label: "Khuyết $y$: $F(x, y', y'') = 0$",
         content: "Đặt $u = y' \\Rightarrow y'' = u'$. Giải $F(x, u, u') = 0$ tìm $u(x)$, rồi tính $y = \\int u(x)\\,dx$.",
       },
       {
-        label: 'Khuyết $x$: $F(y, y\', y\'\') = 0$',
+        label: "Khuyết $x$: $F(y, y', y'') = 0$",
         content:
           "Đặt $u = y'(y) \\Rightarrow y'' = \\frac{du}{dx} = \\frac{du}{dy}\\cdot\\frac{dy}{dx} = u\\cdot\\frac{du}{dy}$. Giải tìm $u(y)$, rồi tách biến $y' = u(y)$.",
       },
@@ -915,7 +1145,7 @@ export const TOPICS: Topic[] = [
       "Với PT khuyết $x$, **tuyệt đối không viết $y'' = u'_y$** mà phải có chữ $u$ nhân đằng trước: $y'' = u\\frac{du}{dy}$. Kết quả cuối của PT cấp 2 phải có đủ 2 hằng số $C_1, C_2$.",
     examples: [
       {
-        title: 'Ví dụ 1 · Khuyết $y$ (Ví dụ 2.13 - CLB HTHT)',
+        title: 'Ví dụ 1 · Khuyết $y$ (Đề cương II.3.1d)',
         problem: "Giải $y'' = y' + x$.",
         steps: [
           "Thiếu biến $y \\Rightarrow$ đặt $u = y' \\Rightarrow y'' = u'$.",
@@ -926,20 +1156,20 @@ export const TOPICS: Topic[] = [
         conclusion: 'Nghiệm tổng quát: $y = -\\frac{x^2}{2} - x + C_1 e^x + C_2$.',
       },
       {
-        title: 'Ví dụ 2 · Khuyết $x$ (Ví dụ 2.15 - CLB HTHT)',
+        title: 'Ví dụ 2 · Khuyết $x$ (Đề cương II.3.2c)',
         problem: "Giải $2yy'' = (y')^2 + 1$.",
         steps: [
           "Thiếu biến $x \\Rightarrow$ đặt $u = y'(y) \\Rightarrow y'' = u\\frac{du}{dy}$.",
           'Thay vào PT: $2y u\\frac{du}{dy} = u^2 + 1$.',
           'Tách biến theo $(u, y)$: $\\frac{2u\\,du}{u^2 + 1} = \\frac{dy}{y}$.',
           'Nguyên hàm hai vế: $\\ln(u^2 + 1) = \\ln|y| + \\ln|C_1| \\Rightarrow y = C_1(1 + u^2)$ ($C_1 \\ne 0$).',
-          'Để tìm $x$ gọn nhất, lấy vi phân $dy = 2C_1 u\\,du$, mà $dx = \\frac{dy}{u} = 2C_1\\,du \\Rightarrow x = 2C_1 u + C_2$.',
+          'Lấy vi phân $dy = 2C_1 u\\,du$, mà $dx = \\frac{dy}{u} = 2C_1\\,du \\Rightarrow x = 2C_1 u + C_2$.',
           'Rút $u = \\frac{x - C_2}{2C_1}$ thay lại vào $y = C_1(1 + u^2)$.',
         ],
-        conclusion: 'Nghiệm: $y = C_1 + \\frac{(x - C_2)^2}{4C_1}$ (và kiểm tra thêm trường hợp $C_1 = 0$ nếu cần).',
+        conclusion: 'Nghiệm: $y = C_1 + \\frac{(x - C_2)^2}{4C_1}$.',
       },
     ],
-    skippedNote: 'Đã bỏ dạng tham số hóa $F(x, y\'\') = 0$ để tập trung vào 2 dạng khuyết $y$ và khuyết $x$ cốt lõi.',
+    skippedNote: "Đã bỏ dạng tham số hóa $F(x, y'') = 0$ để tập trung vào 2 dạng khuyết $y$ và khuyết $x$ cốt lõi.",
     quizzes: [
       {
         q: "Trong PTVP cấp 2 **khuyết $x$** ($F(y, y', y'') = 0$), khi đặt $u = y'$ coi $u$ là hàm của $y$, thì $y''$ bằng:",
@@ -949,23 +1179,47 @@ export const TOPICS: Topic[] = [
       },
       {
         q: "Phương trình $y'' + \\frac{2}{x}y' = x$ thuộc dạng nào?",
-        opts: ['Khuyết $x$', 'Khuyết $y$ (đặt $u(x) = y\'$, $y\'\' = u\'$)', 'Hệ số hằng', 'Toàn phần'],
+        opts: ['Khuyết $x$', "Khuyết $y$ (đặt $u(x) = y'$, $y'' = u'$)", 'Hệ số hằng', 'Toàn phần'],
         ans: 1,
         exp: "Phương trình không chứa biến $y$ nên là khuyết $y$: đặt $u = y' \\Rightarrow u' + \\frac{2}{x}u = x$ (tuyến tính cấp 1).",
       },
     ],
     exercises: [
       {
-        title: 'Bài 1 · Đề cương 3.1a (Khuyết $y$)',
-        body: "Giải $xy'' - y' = x^2$ ($x > 0$).",
-        hint: "Đặt $u = y' \\Rightarrow u' - \\frac{1}{x}u = x$ (tuyến tính cấp 1).",
-        sol: '$u = x^2 + C_1 x \\Rightarrow y = \\int (x^2 + C_1 x)\\,dx = \\frac{x^3}{3} + \\frac{C_1}{2}x^2 + C_2$.',
+        title: 'Đề cương II.3.1b · Khuyết $y$',
+        body: "Giải $xy'' = x^2 - x$, với $y(0) = 0$.",
+        hint: "Chia $x$ được $y'' = x - 1$, tích phân trực tiếp 2 lần.",
+        sol: "$y' = \\frac{x^2}{2} - x + C_1 \\Rightarrow y = \\frac{x^3}{6} - \\frac{x^2}{2} + C_1 x + C_2$. Vì $y(0) = 0 \\Rightarrow C_2 = 0$, vậy $y = \\frac{x^3}{6} - \\frac{x^2}{2} + C_1 x$.",
       },
       {
-        title: 'Bài 2 · Đề cương 3.2b (Khuyết $x$)',
-        body: "Giải $y'' = 2yy'$.",
-        hint: "Đặt $u = y'(y) \\Rightarrow u\\frac{du}{dy} = 2yu$. Nhớ xét $u = 0$ (tức $y = C$).",
-        sol: 'Với $u \\ne 0$: $\\frac{du}{dy} = 2y \\Rightarrow u = y^2 + C_1 \\Rightarrow \\frac{dy}{y^2 + C_1} = dx$ (tách 3 trường hợp $C_1 > 0, =0, <0$).',
+        title: 'Đề cương II.3.1d · Khuyết $y$',
+        body: "Giải $y'' = y' + x$.",
+        hint: "Đặt $u = y' \\Rightarrow u' - u = x$ (tuyến tính cấp 1).",
+        sol: '$u = -x - 1 + C_1 e^x \\Rightarrow y = -\\frac{x^2}{2} - x + C_1 e^x + C_2$.',
+      },
+      {
+        title: 'Đề cương II.3.1f · Khuyết $y$ (Bernoulli)',
+        body: "Giải $xy'' + x(y')^2 = y'$, với $y(2) = 2,\\ y'(2) = 1$.",
+        hint: "Đặt $u = y' \\Rightarrow u' - \\frac{1}{x}u = -u^2$ (Bernoulli). Đặt $z = u^{-1}$.",
+        sol: "$z' + \\frac{1}{x}z = 1 \\Rightarrow z = \\frac{x}{2} + \\frac{C_1}{x}$. Từ $u(2)=1 \\Rightarrow z(2)=1 \\Rightarrow C_1=0$. Suy ra $y' = u = \\frac{2}{x} \\Rightarrow y = 2\\ln|x| + C_2$. Từ $y(2)=2 \\Rightarrow y = 2\\ln\\frac{x}{2} + 2$.",
+      },
+      {
+        title: 'Đề cương II.3.2b · Khuyết $x$',
+        body: "Giải $yy'' + (y')^2 = 1$.",
+        hint: "Đặt $u = y'(y) \\Rightarrow yu\\frac{du}{dy} = 1 - u^2$ (hoặc nhận ra $(yy')' = 1$!).",
+        sol: "Mẹo nhanh: $(yy')' = 1 \\Rightarrow yy' = x + C_1 \\Rightarrow \\frac{y^2}{2} = \\frac{x^2}{2} + C_1 x + C_2 \\iff y^2 = (x + C_1)^2 + C$.",
+      },
+      {
+        title: 'Đề cương II.3.2c · Khuyết $x$',
+        body: "Giải $2yy'' = (y')^2 + 1$.",
+        hint: "Đặt $u = y'(y) \\Rightarrow 2yu\\frac{du}{dy} = u^2 + 1$.",
+        sol: '$y = C_1(1 + u^2)$, $x = 2C_1 u + C_2 \\Rightarrow y = C_1 + \\frac{(x - C_2)^2}{4C_1}$.',
+      },
+      {
+        title: 'Đề cương II.3.2i · Khuyết $x$ (Điều kiện đầu)',
+        body: "Giải $1 + yy'' + (y')^2 = 0$, với $y(1) = 0,\\ y'(1) = 1$.",
+        hint: "Nhận ra $(yy')' = yy'' + (y')^2 = -1$ để giải cực nhanh trong 3 dòng!",
+        sol: "$(yy')' = -1 \\Rightarrow yy' = -x + C_1$. Thay $x=1, y=0, y'=1 \\Rightarrow C_1 = 1$. Tích phân tiếp: $\\frac{y^2}{2} = -\\frac{x^2}{2} + x + C_2$. Thay $x=1, y=0 \\Rightarrow C_2 = -\\frac{1}{2}$, thu được $y^2 + (x-1)^2 = 0$ (trong tập thực chỉ có điểm $(1;0)$ — đề gốc hay ghi nhầm dấu ở hạng tử $y''$ hoặc $1$).",
       },
     ],
   },
@@ -1029,12 +1283,11 @@ export const TOPICS: Topic[] = [
           'Vế phải có $\\alpha + i\\beta = 0 + 3i$, trùng nghiệm đơn $3i$ ($s = 1$) $\\Rightarrow$ đặt $Y = x(A\\sin 3x + B\\cos 3x)$.',
           "Tính đạo hàm: $Y' = (A\\sin 3x + B\\cos 3x) + x(3A\\cos 3x - 3B\\sin 3x)$.",
           "$Y'' = 6A\\cos 3x - 6B\\sin 3x - 9x(A\\sin 3x + B\\cos 3x) = 6A\\cos 3x - 6B\\sin 3x - 9Y$.",
-          'Thay vào $Y\'\' + 9Y = 9\\sin 3x$: $6A\\cos 3x - 6B\\sin 3x = 9\\sin 3x$. Đồng nhất: $A = 0, -6B = 9 \\Rightarrow B = -\\frac{3}{2}$.',
+          "Thay vào $Y'' + 9Y = 9\\sin 3x$: $6A\\cos 3x - 6B\\sin 3x = 9\\sin 3x$. Đồng nhất: $A = 0, -6B = 9 \\Rightarrow B = -\\frac{3}{2}$.",
         ],
         conclusion: 'Nghiệm tổng quát: $y = C_1\\cos 3x + C_2\\sin 3x - \\frac{3}{2}x\\cos 3x$.',
       },
     ],
-    skippedNote: 'Đã bỏ toàn bộ phần nâng cao Wronsky, Liouville, Lagrange, Euler & Hệ PTVP vì không cần cho mục tiêu 6–7đ.',
     quizzes: [
       {
         q: "Với $y'' - 4y' + 4y = (3x+1)e^{2x}$, dạng nghiệm riêng $Y$ đúng là:",
@@ -1051,16 +1304,184 @@ export const TOPICS: Topic[] = [
     ],
     exercises: [
       {
-        title: 'Bài 1 · Đề Thi thử 2024.2 NN2',
-        body: "Giải $y'' - 4y' + 4y = 8e^{2x} - 4x$.",
-        hint: 'Chồng chất: $Y = Ax^2 e^{2x} + Bx + C$.',
-        sol: '$\\bar{y} = (C_1 + C_2 x)e^{2x}$. Tìm được $A = 4, B = -1, C = -1$. Nghiệm: $y = (C_1 + C_2 x)e^{2x} + 4x^2 e^{2x} - x - 1$.',
+        title: 'Đề cương II.3.7a · Thuần nhất',
+        body: "Giải $y'' - 3y' + 2y = 0$.",
+        hint: 'PTĐT: $k^2 - 3k + 2 = 0$.',
+        sol: '$k = 1, 2 \\Rightarrow y = C_1 e^x + C_2 e^{2x}$.',
       },
       {
-        title: 'Bài 2 · Đề cương 3.9a',
-        body: "Giải $y'' + y = 2\\sin x$.",
-        hint: 'PTĐT có $k = \\pm i$ trùng $0 \\pm i$ nên đặt $Y = x(A\\cos x + B\\sin x)$.',
-        sol: '$\\bar{y} = C_1\\cos x + C_2\\sin x$. Đồng nhất ra $A = -1, B = 0$. Nghiệm: $y = C_1\\cos x + C_2\\sin x - x\\cos x$.',
+        title: 'Đề cương II.3.7b · Thuần nhất (Nghiệm kép)',
+        body: "Giải $y'' + 4y' + 4y = 0$.",
+        hint: 'PTĐT: $(k+2)^2 = 0$.',
+        sol: '$k = -2$ (kép) $\\Rightarrow y = (C_1 + C_2 x)e^{-2x}$.',
+      },
+      {
+        title: 'Đề cương II.3.7c · Thuần nhất (Nghiệm phức)',
+        body: "Giải $y'' + y' + y = 0$.",
+        hint: 'PTĐT: $k = -\\frac{1}{2} \\pm \\frac{\\sqrt{3}}{2}i$.',
+        sol: '$y = e^{-x/2}\\left(C_1\\cos\\frac{\\sqrt{3}x}{2} + C_2\\sin\\frac{\\sqrt{3}x}{2}\\right)$.',
+      },
+      {
+        title: 'Đề cương II.3.8a · Trùng nghiệm kép',
+        body: "Giải $y'' + 4y' + 4y = e^{-2x}$.",
+        hint: 'PTĐT có $k = -2$ (kép), nên đặt $Y = Ax^2 e^{-2x}$.',
+        sol: 'Thay $Y = Ax^2 e^{-2x}$ được $2A = 1 \\Rightarrow A = \\frac{1}{2}$. Nghiệm: $y = (C_1 + C_2 x)e^{-2x} + \\frac{1}{2}x^2 e^{-2x}$.',
+      },
+      {
+        title: 'Đề cương II.3.8c · Trùng nghiệm đơn',
+        body: "Giải $y'' + 3y' + 2y = xe^{-x}$.",
+        hint: '$k = -1, -2$; $\\alpha = -1$ là nghiệm đơn nên đặt $Y = x(Ax + B)e^{-x}$.',
+        sol: 'Đồng nhất ra $A = \\frac{1}{2}, B = -1$. Nghiệm: $y = C_1 e^{-x} + C_2 e^{-2x} + \\left(\\frac{1}{2}x^2 - x\\right)e^{-x}$.',
+      },
+      {
+        title: 'Đề cương II.3.8f · Nguyên lý chồng chất',
+        body: "Giải $y'' + y = xe^x + 3e^{-x}$.",
+        hint: 'PTĐT $k = \\pm i$, không trùng: đặt $Y = (Ax+B)e^x + Ce^{-x}$.',
+        sol: 'Đồng nhất ra $A = \\frac{1}{2}, B = -\\frac{1}{2}, C = \\frac{3}{2}$. Nghiệm: $y = C_1\\cos x + C_2\\sin x + \\frac{1}{2}(x-1)e^x + \\frac{3}{2}e^{-x}$.',
+      },
+      {
+        title: 'Đề cương II.3.9a · Lượng giác trùng nghiệm',
+        body: "Giải $y'' + y = 4x\\sin x$.",
+        hint: '$k = \\pm i$ trùng $0 \\pm i$, nên đặt $Y = x[(Ax+B)\\cos x + (Cx+D)\\sin x]$.',
+        sol: 'Đồng nhất ra $A = -1, B = 0, C = 0, D = 1$. Nghiệm: $y = C_1\\cos x + C_2\\sin x - x^2\\cos x + x\\sin x$.',
+      },
+      {
+        title: 'Đề cương II.3.9c · Lượng giác không trùng',
+        body: "Giải $y'' - 3y' + 2y = \\sin x$.",
+        hint: 'Đặt $Y = A\\cos x + B\\sin x$.',
+        sol: 'Đồng nhất hệ: $A-3B=0, 3A+B=1 \\Rightarrow A = \\frac{3}{10}, B = \\frac{1}{10}$. Nghiệm: $y = C_1 e^x + C_2 e^{2x} + \\frac{3}{10}\\cos x + \\frac{1}{10}\\sin x$.',
+      },
+      {
+        title: 'Đề cương II.3.10a · Vế phải $e^{\\alpha x}\\sin\\beta x$',
+        body: "Giải $y'' - 3y' + 2y = e^x\\sin x$.",
+        hint: 'Đặt $Y = e^x(A\\cos x + B\\sin x)$ (không trùng vì $k = 1, 2$).',
+        sol: 'Đồng nhất ra $A = \\frac{1}{2}, B = -\\frac{1}{2}$. Nghiệm: $y = C_1 e^x + C_2 e^{2x} + \\frac{1}{2}e^x(\\cos x - \\sin x)$.',
+      },
+    ],
+  },
+  {
+    id: 'c2-var',
+    chapter: 'Chương 2 · PTVP',
+    short: '2.7 Liouville, Euler & Hệ PTVP',
+    priority: 'medium',
+    tag: 'Chương 2 · Ôn chắc đạt 7.0+',
+    title: 'Liouville, PT Euler & Hệ PTVP cơ bản',
+    intuition:
+      'Ba "mẹo biến đổi" gọn nhẹ: **Liouville** dùng 1 nghiệm đã biết để lôi ra nghiệm thứ 2; **Euler** đổi biến $|x|=e^t$ biến phương trình có $x^2 y\'\'$ về hệ số hằng; **Hệ PTVP** rút 1 biến thế vào phương trình còn lại để giải như cấp 2.',
+    signs:
+      'Đề cho sẵn 1 nghiệm riêng $y_1$, hoặc dạng $x^2y\'\' + axy\' + by = 0$, hoặc hệ 2 phương trình vi phân cấp 1 đơn giản.',
+    decisionGuide: [
+      {
+        cue: "Cho $y'' + p(x)y' + q(x)y = 0$ và biết sẵn 1 nghiệm $y_1$",
+        action: 'Chia hệ số trước $y\'\'$ về $1$, rồi dùng công thức **Liouville** tìm $y_2$.',
+      },
+      {
+        cue: "Dạng **Euler** $x^2 y'' + axy' + by = 0$",
+        action: "Đặt $|x| = e^t \\Rightarrow xy' = y'_t,\\ x^2y'' = y''_t - y'_t$ đưa về hệ số hằng (mục 2.6).",
+      },
+      {
+        cue: 'Hệ 2 PTVP cấp 1 theo $y(x), z(x)$',
+        action: 'Từ PT(1) rút $z$ theo $y, y\'$, đạo hàm PT(1) rồi thay vào PT(2) để giải $y(x)$ trước.',
+      },
+    ],
+    formulaItems: [
+      {
+        label: "Công thức Liouville (phải chia hệ số trước $y''$ về $1$ trước!)",
+        content: '$$y_2 = y_1 \\int \\frac{e^{-\\int p(x)\\,dx}}{y_1^2}\\,dx \\implies y = C_1 y_1 + C_2 y_2$$',
+      },
+      {
+        label: 'Phép đổi biến Euler ($|x| = e^t$, trả biến $e^{kt} = |x|^k$)',
+        content:
+          "Với $x > 0$: $xy' = y'_t$, $\\quad x^2 y'' = y''_t - y'_t$ $\\Rightarrow$ PT đặc trưng nhanh: $k(k-1) + ak + b = 0$.",
+      },
+      {
+        label: 'Hệ 2 PTVP tuyến tính cấp 1',
+        content:
+          'Khử để đưa về 1 PT cấp 2 theo $y(x)$. Nghiệm của cả hệ **chỉ có đúng 2 hằng số $C_1, C_2$** dùng chung cho $y$ và $z$.',
+      },
+    ],
+    steps: [
+      'Với Liouville: luôn chia hai vế cho hệ số của $y\'\'$ trước khi lấy $p(x)$.',
+      'Với Euler: giải PT hệ số hằng theo $t$, rồi đổi ngược $t = \\ln|x|$ ($e^{kt} = |x|^k$).',
+      'Với hệ PTVP: tìm $y(x)$ xong phải **thay ngược** vào biểu thức rút $z$ (không giải riêng sinh thêm $C_3, C_4$).',
+    ],
+    traps:
+      "Quên chia hệ số trước $y''$ khi áp dụng Liouville là lỗi sai phổ biến nhất (ví dụ $x^2 y'' + xy' - y = 0$ thì $p(x) = 1/x$, không phải $x$!).",
+    examples: [
+      {
+        title: 'Ví dụ 1 · Liouville từng bước (Đề cương II.3.4b)',
+        problem: "Giải $x^2 y'' + xy' - y = 0$ ($x > 0$), biết $y_1 = x$.",
+        steps: [
+          "Chia cả 2 vế cho $x^2$: $y'' + \\frac{1}{x}y' - \\frac{1}{x^2}y = 0 \\Rightarrow p(x) = \\frac{1}{x}$.",
+          'Tính tử số Liouville: $e^{-\\int \\frac{1}{x}\\,dx} = e^{-\\ln x} = \\frac{1}{x}$.',
+          'Thay vào công thức: $y_2 = x\\int \\frac{1/x}{x^2}\\,dx = x\\int x^{-3}\\,dx = x\\cdot\\left(-\\frac{1}{2x^2}\\right) = -\\frac{1}{2x}$.',
+          'Bỏ hằng số $-\\frac{1}{2}$ gộp vào $C_2$, lấy nghiệm $y_2 = \\frac{1}{x}$.',
+        ],
+        conclusion: 'Nghiệm tổng quát: $y = C_1 x + \\frac{C_2}{x}$.',
+      },
+      {
+        title: 'Ví dụ 2 · Phương trình Euler (Đề CK 2023.2 NN2)',
+        problem: "Giải $x^2 y'' + 5xy' - 5y = 0$.",
+        steps: [
+          "Đặt $|x| = e^t$: $xy' = y'_t$, $x^2 y'' = y''_t - y'_t$.",
+          "Thay vào PT: $(y''_t - y'_t) + 5y'_t - 5y = 0 \\iff y''_t + 4y'_t - 5y = 0$.",
+          'Giải PTĐT: $k^2 + 4k - 5 = 0 \\Rightarrow k_1 = 1, k_2 = -5$.',
+          'Viết nghiệm theo $t$: $y = C_1 e^t + C_2 e^{-5t}$, rồi trả $e^t = |x|$.',
+        ],
+        conclusion: 'Nghiệm tổng quát: $y = C_1 |x| + C_2 |x|^{-5}$.',
+      },
+    ],
+    skippedNote: 'Đã lược bỏ chứng minh Wronsky lý thuyết và dạng biến thiên hằng số Lagrange phức tạp (mức 8.5–10đ).',
+    quizzes: [
+      {
+        q: "Áp dụng Liouville cho $x^2 y'' + xy' - y = 0$ (biết $y_1 = x$), hàm $p(x)$ bằng:",
+        opts: ['$x$', '$1/x$', '$-1/x^2$', '$x^2$'],
+        ans: 1,
+        exp: "Phải chia cả hai vế cho $x^2$: $y'' + \\frac{1}{x}y' - \\frac{1}{x^2}y = 0 \\Rightarrow p(x) = \\frac{1}{x}$.",
+      },
+      {
+        q: 'Nghiệm tổng quát của hệ 2 PTVP tuyến tính cấp 1 chứa bao nhiêu hằng số tùy ý?',
+        opts: ['1', '2', '3', '4'],
+        ans: 1,
+        exp: 'Hệ 2 PT cấp 1 tương đương 1 PT cấp 2 nên chỉ có đúng 2 hằng số $C_1, C_2$ dùng chung cho cả $y$ và $z$.',
+      },
+    ],
+    exercises: [
+      {
+        title: 'Đề cương II.3.3a · Liouville (Tự nhẩm $y_1 = e^x$)',
+        body: "Giải $(x + 1)y'' - (2x + 3)y' + (x + 2)y = 0$.",
+        hint: 'Tổng hệ số $(x+1) - (2x+3) + (x+2) = 0$ nên có 1 nghiệm $y_1 = e^x$. Chia cho $(x+1)$ rồi dùng Liouville.',
+        sol: '$p(x) = -2 - \\frac{1}{x+1} \\Rightarrow e^{-\\int p} = (x+1)e^{2x}$. Do đó $y_2 = e^x\\int (x+1)\\,dx = e^x\\left(\\frac{x^2}{2}+x\\right)$. Nghiệm: $y = C_1 e^x + C_2(x^2 + 2x)e^x$.',
+      },
+      {
+        title: 'Đề cương II.3.4b · Liouville',
+        body: "Giải $x^2 y'' + xy' - y = 0$, biết $y_1 = x$.",
+        hint: 'Chia cho $x^2$ lấy $p(x) = 1/x$.',
+        sol: '$y_2 = x\\int \\frac{1}{x^3}\\,dx = -\\frac{1}{2x} \\Rightarrow y = C_1 x + \\frac{C_2}{x}$.',
+      },
+      {
+        title: 'Đề cương II.3.11c · Phương trình Euler',
+        body: "Giải $x^2 y'' + 2xy' - 6y = 0$.",
+        hint: 'PTĐT: $k(k-1) + 2k - 6 = 0$.',
+        sol: '$k^2 + k - 6 = 0 \\Rightarrow k = 2, -3$. Nghiệm: $y = C_1 x^2 + C_2 x^{-3}$.',
+      },
+      {
+        title: 'Đề cương II.3.11d · Phương trình Euler',
+        body: "Giải $x^2 y'' - 9xy' + 21y = 0$.",
+        hint: 'PTĐT: $k(k-1) - 9k + 21 = 0$.',
+        sol: '$k^2 - 10k + 21 = 0 \\Rightarrow k = 3, 7$. Nghiệm: $y = C_1 |x|^3 + C_2 |x|^7$.',
+      },
+      {
+        title: 'Đề cương II.6.1a · Hệ PTVP cơ bản',
+        body: "Giải hệ $\\begin{cases} y' = y + z + e^x \\\\ z' = y - z \\end{cases}$.",
+        hint: "Từ PT(1) rút $z = y' - y - e^x$, đạo hàm rồi thay vào PT(2).",
+        sol: 'Thu được $y\'\' - 2y = 2e^x \\Rightarrow y = C_1 e^{\\sqrt{2}x} + C_2 e^{-\\sqrt{2}x} - 2e^x$. Thay ngược tìm $z = (\\sqrt{2}-1)C_1 e^{\\sqrt{2}x} - (\\sqrt{2}+1)C_2 e^{-\\sqrt{2}x} + e^x$.',
+      },
+      {
+        title: 'Đề cương II.6.2b · Hệ PTVP cơ bản',
+        body: "Giải hệ $\\begin{cases} y' = 2y - 5z \\\\ z' = 5y - 6z \\end{cases}$.",
+        hint: "Từ PT(1) rút $5z = 2y - y'$, đạo hàm rồi thay vào $5z' = 25y - 30z$.",
+        sol: 'Thu được $y\'\' + 4y\' + 13y = 0$ ($k = -2 \\pm 3i$). Vậy $y = e^{-2x}(C_1\\cos 3x + C_2\\sin 3x)$ và $z = \\frac{e^{-2x}}{5}[(4C_1 - 3C_2)\\cos 3x + (3C_1 + 4C_2)\\sin 3x]$.',
       },
     ],
   },
@@ -1129,7 +1550,7 @@ export const TOPICS: Topic[] = [
         conclusion: '$\\mathcal{L}\\{u(t-2)e^{-t}\\} = e^{-2} \\cdot e^{-2s} \\cdot \\frac{1}{s+1} = \\frac{e^{-2(s+1)}}{s+1}$.',
       },
     ],
-    skippedNote: 'Đã bỏ công thức chia $t$ ($\\int_s^\\infty F(\\lambda)\\,d\\lambda$) vì ít ra ở câu cơ bản 6–7đ.',
+    skippedNote: 'Đã bỏ công thức chia $t$ ($\\int_s^\\infty F(\\lambda)\\,d\\lambda$) vì ít ra ở mức 7.0 điểm.',
     quizzes: [
       {
         q: 'Biến đổi Laplace $\\mathcal{L}\\{e^{-3t}\\cos 2t\\}(s)$ bằng:',
@@ -1146,16 +1567,46 @@ export const TOPICS: Topic[] = [
     ],
     exercises: [
       {
-        title: 'Bài 1 · Đề CK 2022.2 NN2',
-        body: 'Tìm $\\mathcal{L}\\{6e^{3t}\\cos 2t + t^3 e^{2t}\\}(s)$.',
-        hint: 'Tách tuyến tính, áp dụng tịnh tiến $s$ cho từng số hạng.',
-        sol: '$F(s) = \\frac{6(s-3)}{(s-3)^2+4} + \\frac{6}{(s-2)^4}$ ($s > 3$).',
+        title: 'Đề cương III.1.2c · Hạ bậc lượng giác',
+        body: 'Tính $\\mathcal{L}\\{\\sin^2 t\\}$.',
+        hint: 'Hạ bậc $\\sin^2 t = \\frac{1 - \\cos 2t}{2}$.',
+        sol: '$F(s) = \\frac{1}{2}\\left(\\frac{1}{s} - \\frac{s}{s^2+4}\\right) = \\frac{2}{s(s^2+4)}$ ($s > 0$).',
       },
       {
-        title: 'Bài 2 · Đề CK 2023.2 NN1 Kíp 1',
-        body: 'Tìm $\\mathcal{L}\\{t e^{-2t}(t^4 + 4\\cos 3t)\\}(s)$.',
-        hint: "Tách $t^5 e^{-2t} + 4te^{-2t}\\cos 3t$. Dùng $\\mathcal{L}\\{t\\cos 3t\\} = -(\\frac{s}{s^2+9})'$ rồi thay $s \\to s+2$.",
-        sol: '$F(s) = \\frac{120}{(s+2)^6} + \\frac{4(s^2+4s-5)}{[(s+2)^2+9]^2}$ ($s > -2$).',
+        title: 'Đề cương III.1.2h · Tuyến tính & Hạ bậc',
+        body: 'Tính $\\mathcal{L}\\{3e^{2t} + 2\\sin^2 3t\\}$.',
+        hint: 'Dùng $2\\sin^2 3t = 1 - \\cos 6t$.',
+        sol: '$F(s) = \\frac{3}{s-2} + \\frac{1}{s} - \\frac{s}{s^2+36}$ ($s > 2$).',
+      },
+      {
+        title: 'Đề cương III.1.3e · Khai triển hằng đẳng thức',
+        body: 'Tính $\\mathcal{L}\\{(1 + t)^3\\}$.',
+        hint: 'Khai triển $(1+t)^3 = 1 + 3t + 3t^2 + t^3$.',
+        sol: '$F(s) = \\frac{1}{s} + \\frac{3}{s^2} + \\frac{6}{s^3} + \\frac{6}{s^4}$ ($s > 0$).',
+      },
+      {
+        title: 'Đề cương III.1.3g · Công thức nhân đôi',
+        body: 'Tính $\\mathcal{L}\\{\\sin 3t\\cos 3t\\}$.',
+        hint: 'Dùng $\\sin 3t\\cos 3t = \\frac{1}{2}\\sin 6t$.',
+        sol: '$F(s) = \\frac{1}{2}\\cdot\\frac{6}{s^2+36} = \\frac{3}{s^2+36}$ ($s > 0$).',
+      },
+      {
+        title: 'Đề cương III.3.2a · Tịnh tiến $s$',
+        body: 'Tính $\\mathcal{L}\\{t^4 e^{\\pi t}\\}$.',
+        hint: 'Tính $\\mathcal{L}\\{t^4\\} = \\frac{24}{s^5}$ rồi thay $s \\to s - \\pi$.',
+        sol: '$F(s) = \\frac{24}{(s - \\pi)^5}$ ($s > \\pi$).',
+      },
+      {
+        title: 'Đề cương III.4.4d · Nhân $t$',
+        body: 'Tính $\\mathcal{L}\\{t\\sin 3t\\}$.',
+        hint: "Áp $\\mathcal{L}\\{tf(t)\\} = -F'(s)$ với $F(s) = \\frac{3}{s^2+9}$.",
+        sol: "$F(s) = -\\left(\\frac{3}{s^2+9}\\right)' = \\frac{6s}{(s^2+9)^2}$ ($s > 0$).",
+      },
+      {
+        title: 'Đề cương III.4.8b · Hàm Heaviside',
+        body: 'Tính $\\mathcal{L}\\{g(t)\\}$ với $g(t) = \\begin{cases} 0, & t < 3 \\\\ t^2, & t \\ge 3 \\end{cases}$.',
+        hint: 'Viết $g(t) = u(t-3)[(t-3)+3]^2 = u(t-3)[(t-3)^2 + 6(t-3) + 9]$.',
+        sol: '$\\mathcal{L}\\{g(t)\\} = e^{-3s}\\left(\\frac{2}{s^3} + \\frac{6}{s^2} + \\frac{9}{s}\\right)$ ($s > 0$).',
       },
     ],
   },
@@ -1239,7 +1690,7 @@ export const TOPICS: Topic[] = [
         conclusion: '$u(t-2)(t-2)e^{t-2}$.',
       },
     ],
-    skippedNote: 'Đã bỏ Tích chập (Convolution) và Laplace ngược hàm $\\ln, \\arctan$ để nhẹ đầu cho mục tiêu 6–7đ.',
+    skippedNote: 'Đã bỏ Tích chập (Convolution) và Laplace ngược hàm $\\ln, \\arctan$ để tập trung mức 7.0 điểm.',
     quizzes: [
       {
         q: 'Biến đổi Laplace ngược $\\mathcal{L}^{-1}\\left\\{\\frac{1}{s^2+9}\\right\\}(t)$ bằng:',
@@ -1256,16 +1707,52 @@ export const TOPICS: Topic[] = [
     ],
     exercises: [
       {
-        title: 'Bài 1 · Tách phân thức cơ bản',
-        body: 'Tìm $\\mathcal{L}^{-1}\\left\\{\\frac{3s + 7}{(s+1)(s+3)}\\right\\}(t)$.',
-        hint: 'Dùng mẹo Che tay tìm ngay $A$ (thay $s=-1$) và $B$ (thay $s=-3$).',
-        sol: '$A = \\frac{4}{2} = 2$, $B = \\frac{-2}{-2} = 1$. Vậy $f(t) = 2e^{-t} + e^{-3t}$.',
+        title: 'Đề cương III.1.4d · Laplace ngược cơ bản',
+        body: 'Tìm $\\mathcal{L}^{-1}\\left\\{\\frac{5 - 3s}{s^2 + 9}\\right\\}(t)$.',
+        hint: 'Tách thành $\\frac{5}{3}\\cdot\\frac{3}{s^2+9} - 3\\cdot\\frac{s}{s^2+9}$.',
+        sol: '$f(t) = \\frac{5}{3}\\sin 3t - 3\\cos 3t$.',
       },
       {
-        title: 'Bài 2 · Gom bình phương lượng giác',
-        body: 'Tìm $\\mathcal{L}^{-1}\\left\\{\\frac{2s + 5}{s^2 + 4s + 13}\\right\\}(t)$.',
-        hint: 'Viết mẫu thành $(s+2)^2 + 3^2$, viết tử thành $2(s+2) + 1$.',
-        sol: '$\\frac{2(s+2)}{(s+2)^2+9} + \\frac{1}{3}\\cdot\\frac{3}{(s+2)^2+9} \\Rightarrow f(t) = e^{-2t}\\left(2\\cos 3t + \\frac{1}{3}\\sin 3t\\right)$.',
+        title: 'Đề cương III.1.4f · Tịnh tiến $t$',
+        body: 'Tìm $\\mathcal{L}^{-1}\\left\\{2s^{-1} e^{-3s}\\right\\}(t)$.',
+        hint: 'Nhớ $\\mathcal{L}\\{u(t-a)\\} = \\frac{e^{-as}}{s}$.',
+        sol: '$f(t) = 2u(t - 3)$.',
+      },
+      {
+        title: 'Đề cương III.3.3b · Tịnh tiến $s$',
+        body: 'Tìm $\\mathcal{L}^{-1}\\left\\{\\frac{1}{s^2 + 4s + 4}\\right\\}(t)$.',
+        hint: 'Viết mẫu thành $(s+2)^2$.',
+        sol: '$F(s) = \\frac{1}{(s+2)^2} \\Rightarrow f(t) = t e^{-2t}$.',
+      },
+      {
+        title: 'Đề cương III.3.3c · Gom bình phương',
+        body: 'Tìm $\\mathcal{L}^{-1}\\left\\{\\frac{3s + 5}{s^2 - 6s + 25}\\right\\}(t)$.',
+        hint: 'Mẫu là $(s-3)^2 + 4^2$; viết tử $3s + 5 = 3(s-3) + 14$.',
+        sol: '$F(s) = 3\\frac{s-3}{(s-3)^2+16} + \\frac{14}{4}\\frac{4}{(s-3)^2+16} \\Rightarrow f(t) = e^{3t}\\left(3\\cos 4t + \\frac{7}{2}\\sin 4t\\right)$.',
+      },
+      {
+        title: 'Đề cương III.3.4a · Che tay 3 nghiệm đơn',
+        body: 'Tìm $\\mathcal{L}^{-1}\\left\\{\\frac{s^2 + 1}{s^3 - 2s^2 - 8s}\\right\\}(t)$.',
+        hint: 'Phân tích mẫu $s(s-4)(s+2)$ rồi dùng Che tay tại $s = 0, 4, -2$.',
+        sol: '$F(s) = -\\frac{1}{8s} + \\frac{17}{24(s-4)} + \\frac{5}{12(s+2)} \\Rightarrow f(t) = -\\frac{1}{8} + \\frac{17}{24}e^{4t} + \\frac{5}{12}e^{-2t}$.',
+      },
+      {
+        title: 'Đề cương III.3.6b · Che tay 2 nghiệm đơn',
+        body: 'Tìm $\\mathcal{L}^{-1}\\left\\{\\frac{5 - 2s}{s^2 + 7s + 10}\\right\\}(t)$.',
+        hint: 'Mẫu là $(s+2)(s+5)$, che tay tại $s = -2$ và $s = -5$.',
+        sol: '$A = \\frac{9}{3} = 3$, $B = \\frac{15}{-3} = -5 \\Rightarrow f(t) = 3e^{-2t} - 5e^{-5t}$.',
+      },
+      {
+        title: 'Đề cương III.3.6c · Nghiệm kép $s^2$',
+        body: 'Tìm $\\mathcal{L}^{-1}\\left\\{\\frac{1}{s^3 - 5s^2}\\right\\}(t)$.',
+        hint: 'Tách $\\frac{1}{s^2(s-5)} = \\frac{A}{s} + \\frac{B}{s^2} + \\frac{C}{s-5}$.',
+        sol: 'Che tay: $C = \\frac{1}{25}$, $B = -\\frac{1}{5}$; so hệ số $s^2$: $A + C = 0 \\Rightarrow A = -\\frac{1}{25}$. Vậy $f(t) = -\\frac{1}{25} - \\frac{t}{5} + \\frac{1}{25}e^{5t}$.',
+      },
+      {
+        title: 'Đề cương III.4.1a · Mẫu tích bậc 1 và bậc 2',
+        body: 'Tìm $\\mathcal{L}^{-1}\\left\\{\\frac{2}{(s-1)(s^2+4)}\\right\\}(t)$.',
+        hint: 'Đặt $\\frac{A}{s-1} + \\frac{Bs+C}{s^2+4}$, che tay lấy $A = \\frac{2}{5}$.',
+        sol: '$B = -\\frac{2}{5}, C = -\\frac{2}{5} \\Rightarrow F(s) = \\frac{2}{5}\\left(\\frac{1}{s-1} - \\frac{s}{s^2+4} - \\frac{1}{2}\\cdot\\frac{2}{s^2+4}\\right) \\Rightarrow f(t) = \\frac{2}{5}\\left(e^t - \\cos 2t - \\frac{1}{2}\\sin 2t\\right)$.',
       },
     ],
   },
@@ -1278,7 +1765,7 @@ export const TOPICS: Topic[] = [
     title: 'Giải PTVP bằng biến đổi Laplace',
     intuition:
       'Laplace biến phép đạo hàm khó chịu thành phép nhân với $s$: từ một phương trình vi phân, ta chỉ cần giải phương trình đại số tìm $X(s)$ rồi tra ngược lại là ra luôn nghiệm riêng (không cần tìm $C_1, C_2$!).',
-    signs: 'Đề cho PTVP cấp 1–3 hệ số hằng kèm điều kiện đầu $x(0), x\'(0), \\dots$ và yêu cầu giải bằng Laplace.',
+    signs: "Đề cho PTVP cấp 1–3 hệ số hằng kèm điều kiện đầu $x(0), x'(0), \\dots$ và yêu cầu giải bằng Laplace.",
     formulaItems: [
       {
         label: 'Sơ đồ 3 bước giải',
@@ -1306,8 +1793,8 @@ export const TOPICS: Topic[] = [
         title: 'Ví dụ 1 · PTVP cấp 2 thuần nhất (Ví dụ 3.7 - CLB HTHT)',
         problem: "Giải $x'' + 8x' + 15x = 0$, với $x(0) = 2,\\ x'(0) = -3$.",
         steps: [
-          'Lấy Laplace hai vế: $[s^2 X - sx(0) - x\'(0)] + 8[sX - x(0)] + 15X = 0$.',
-          'Thay $x(0)=2, x\'(0)=-3$ (chú ý dấu $-(-3) = +3$): $[s^2 X - 2s + 3] + 8[sX - 2] + 15X = 0$.',
+          "Lấy Laplace hai vế: $[s^2 X - sx(0) - x'(0)] + 8[sX - x(0)] + 15X = 0$.",
+          "Thay $x(0)=2, x'(0)=-3$ (chú ý dấu $-(-3) = +3$): $[s^2 X - 2s + 3] + 8[sX - 2] + 15X = 0$.",
           'Gom $X(s)$: $(s^2 + 8s + 15)X(s) = 2s + 13 \\Rightarrow X(s) = \\frac{2s + 13}{(s+3)(s+5)}$.',
           'Dùng mẹo Che tay: $A = \\frac{2(-3)+13}{-3+5} = \\frac{7}{2}$, $B = \\frac{2(-5)+13}{-5+3} = -\\frac{3}{2}$.',
           'Tra ngược $\\mathcal{L}^{-1}$: $x(t) = \\frac{7}{2}e^{-3t} - \\frac{3}{2}e^{-5t}$.',
@@ -1327,7 +1814,7 @@ export const TOPICS: Topic[] = [
         conclusion: 'Nghiệm: $y(t) = -e^{-t} + te^{-t} + e^{-2t}$.',
       },
     ],
-    skippedNote: 'Đã bỏ dạng PTVP hệ số chứa $t$ ($\\mathcal{L}\\{tx^{(n)}\\}$) và hệ PTVP phức tạp — thuộc nhóm phân loại 9–10 điểm.',
+    skippedNote: 'Đã bỏ dạng PTVP hệ số chứa $t$ ($\\mathcal{L}\\{tx^{(n)}\\}$) và hệ PTVP phức tạp bằng Laplace (mức 9–10 điểm).',
     quizzes: [
       {
         q: "Với $x(0) = 2, x'(0) = -3$, biến đổi Laplace $\\mathcal{L}\\{x''(t)\\}$ là:",
@@ -1344,16 +1831,46 @@ export const TOPICS: Topic[] = [
     ],
     exercises: [
       {
-        title: 'Bài 1 · Đề CK 2022.2 NN2',
-        body: "Giải bằng Laplace: $y^{(3)} - 6y'' + 12y' - 8y = 0$, $y(0) = y''(0) = 0, y'(0) = 1$.",
-        hint: '$s^3 - 6s^2 + 12s - 8 = (s-2)^3$. Vế phải là $s - 6 = (s-2) - 4$.',
-        sol: '$Y(s) = \\frac{1}{(s-2)^2} - \\frac{4}{(s-2)^3} \\Rightarrow y(t) = te^{2t} - 2t^2 e^{2t}$.',
+        title: 'Đề cương III.2.1a · Cấp 2 vế phải sin',
+        body: "Giải $x'' + 4x = \\sin 3t$, $x(0) = x'(0) = 0$.",
+        hint: 'Thu được $X(s) = \\frac{3}{(s^2+4)(s^2+9)}$, tách theo $u = s^2$: $\\frac{3}{5}\\left(\\frac{1}{s^2+4} - \\frac{1}{s^2+9}\\right)$.',
+        sol: '$x(t) = \\frac{3}{10}\\sin 2t - \\frac{1}{5}\\sin 3t$.',
       },
       {
-        title: 'Bài 2 · Đề cương 2.1a (Cấp 2 cơ bản)',
-        body: "Giải bằng Laplace: $y'' - y = 0$, $y(0) = 1, y'(0) = 0$.",
-        hint: '$(s^2 - 1)Y(s) = s \\Rightarrow Y(s) = \\frac{s}{(s-1)(s+1)}$.',
-        sol: 'Che tay ra $Y(s) = \\frac{1}{2}\\left(\\frac{1}{s-1} + \\frac{1}{s+1}\\right) \\Rightarrow y(t) = \\frac{1}{2}(e^t + e^{-t})$.',
+        title: 'Đề cương III.2.1e · Cấp 2 vế phải hằng',
+        body: "Giải $x'' + 4x' + 3x = 1$, $x(0) = x'(0) = 0$.",
+        hint: 'Thu được $X(s) = \\frac{1}{s(s+1)(s+3)}$, dùng Che tay tại $s = 0, -1, -3$.',
+        sol: '$X(s) = \\frac{1}{3s} - \\frac{1}{2(s+1)} + \\frac{1}{6(s+3)} \\Rightarrow x(t) = \\frac{1}{3} - \\frac{1}{2}e^{-t} + \\frac{1}{6}e^{-3t}$.',
+      },
+      {
+        title: 'Đề cương III.2.1f · Cấp 2 thuần nhất',
+        body: "Giải $x'' - x' - 2x = 0$, $x(0) = 0,\\ x'(0) = 2$.",
+        hint: 'Thu được $X(s) = \\frac{2}{(s-2)(s+1)}$.',
+        sol: 'Che tay: $X(s) = \\frac{2}{3}\\left(\\frac{1}{s-2} - \\frac{1}{s+1}\\right) \\Rightarrow x(t) = \\frac{2}{3}(e^{2t} - e^{-t})$.',
+      },
+      {
+        title: 'Đề cương III.2.1h · Cấp 2 vế phải $t$',
+        body: "Giải $x'' + 3x' + 2x = t$, $x(0) = 0,\\ x'(0) = 2$.",
+        hint: 'Thu được $X(s) = \\frac{2}{s^2+3s+2} + \\frac{1}{s^2(s+1)(s+2)} = \\frac{2s^2+1}{s^2(s+1)(s+2)}$.',
+        sol: 'Tách: $X(s) = -\\frac{3}{4s} + \\frac{1}{2s^2} + \\frac{3}{s+1} - \\frac{9}{4(s+2)} \\Rightarrow x(t) = -\\frac{3}{4} + \\frac{t}{2} + 3e^{-t} - \\frac{9}{4}e^{-2t}$.',
+      },
+      {
+        title: 'Đề cương III.3.5a · Cấp 2 vế phải hằng',
+        body: "Giải $x'' - 6x' + 8x = 2$, $x(0) = x'(0) = 0$.",
+        hint: 'Thu được $X(s) = \\frac{2}{s(s-2)(s-4)}$, Che tay tại $s = 0, 2, 4$.',
+        sol: '$X(s) = \\frac{1}{4s} - \\frac{1}{2(s-2)} + \\frac{1}{4(s-4)} \\Rightarrow x(t) = \\frac{1}{4} - \\frac{1}{2}e^{2t} + \\frac{1}{4}e^{4t}$.',
+      },
+      {
+        title: 'Đề cương III.3.5b · Cấp 2 mẫu bậc 2 vô nghiệm',
+        body: "Giải $x'' + 4x' + 8x = e^{-t}$, $x(0) = x'(0) = 0$.",
+        hint: 'Thu được $X(s) = \\frac{1}{(s+1)[(s+2)^2+4]}$. Che tay lấy $A = \\frac{1}{5}$.',
+        sol: '$X(s) = \\frac{1}{5(s+1)} - \\frac{1}{5}\\cdot\\frac{(s+2)+1}{(s+2)^2+4} \\Rightarrow x(t) = \\frac{1}{5}e^{-t} - \\frac{1}{5}e^{-2t}\\left(\\cos 2t + \\frac{1}{2}\\sin 2t\\right)$.',
+      },
+      {
+        title: 'Đề cương III.4.9a · Hàm nhánh Heaviside',
+        body: "Giải $x'' + 4x = f(t)$, $x(0) = x'(0) = 0$, với $f(t) = \\begin{cases} 1, & 0 \\le t < \\pi \\\\ 0, & t \\ge \\pi \\end{cases}$.",
+        hint: 'Viết $f(t) = 1 - u(t-\\pi) \\Rightarrow F(s) = \\frac{1 - e^{-\\pi s}}{s}$.',
+        sol: '$X(s) = \\frac{1 - e^{-\\pi s}}{s(s^2+4)}$. Có $\\mathcal{L}^{-1}\\left\\{\\frac{1}{s(s^2+4)}\\right\\} = \\frac{1}{4}(1 - \\cos 2t)$. Do đó $x(t) = \\frac{1}{4}(1 - \\cos 2t) - \\frac{1}{4}u(t-\\pi)[1 - \\cos 2(t-\\pi)] = \\frac{1}{4}(1 - \\cos 2t)[1 - u(t-\\pi)]$.',
       },
     ],
   },

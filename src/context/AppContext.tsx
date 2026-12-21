@@ -16,6 +16,7 @@ interface AppContextValue {
   toggleDayTask: (key: string, checked: boolean) => void;
   toggleWholeDay: (dayNum: number) => void;
   toggleTopicDone: (topicId: string) => void;
+  toggleExerciseDone: (exKey: string) => void;
   markQuizCorrect: (quizKey: string) => void;
   setCurrentTopic: (topicId: string) => void;
   setCurrentExam: (examId: string) => void;
@@ -113,6 +114,22 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     [updateState, showToast]
   );
 
+  const toggleExerciseDone = useCallback(
+    (exKey: string) => {
+      updateState((prev) => {
+        const map = prev.doneExercises ?? {};
+        const wasDone = !!map[exKey];
+        if (!wasDone) showToast('+15 XP · Đã xong bài tự luyện');
+        return {
+          ...prev,
+          xp: !wasDone ? prev.xp + 15 : prev.xp,
+          doneExercises: { ...map, [exKey]: !wasDone },
+        };
+      });
+    },
+    [updateState, showToast]
+  );
+
   const markQuizCorrect = useCallback(
     (quizKey: string) => {
       updateState((prev) => {
@@ -189,6 +206,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       toggleDayTask,
       toggleWholeDay,
       toggleTopicDone,
+      toggleExerciseDone,
       markQuizCorrect,
       setCurrentTopic,
       setCurrentExam,
@@ -206,6 +224,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       toggleDayTask,
       toggleWholeDay,
       toggleTopicDone,
+      toggleExerciseDone,
       markQuizCorrect,
       setCurrentTopic,
       setCurrentExam,

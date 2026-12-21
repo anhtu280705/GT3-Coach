@@ -5,6 +5,7 @@ export function hasMeaningfulProgress(s: StudyState): boolean {
     s.xp > 0 ||
     Object.values(s.dayChecks).some(Boolean) ||
     Object.values(s.doneTopics).some(Boolean) ||
+    Object.values(s.doneExercises ?? {}).some(Boolean) ||
     Object.values(s.answeredQuiz).some(Boolean) ||
     Object.keys(s.doneExams).length > 0 ||
     Object.values(s.examNotes).some((v) => v.trim().length > 0)
@@ -24,6 +25,11 @@ export function mergeStudyStates(local: StudyState, cloud: StudyState): StudySta
   const doneTopics: Record<string, boolean> = { ...cloud.doneTopics };
   for (const [k, v] of Object.entries(local.doneTopics)) {
     if (v) doneTopics[k] = true;
+  }
+
+  const doneExercises: Record<string, boolean> = { ...(cloud.doneExercises ?? {}) };
+  for (const [k, v] of Object.entries(local.doneExercises ?? {})) {
+    if (v) doneExercises[k] = true;
   }
 
   const answeredQuiz: Record<string, boolean> = { ...cloud.answeredQuiz };
@@ -57,6 +63,7 @@ export function mergeStudyStates(local: StudyState, cloud: StudyState): StudySta
     theme: preferLocal ? local.theme : cloud.theme,
     dayChecks,
     doneTopics,
+    doneExercises,
     answeredQuiz,
     doneExams,
     examNotes,

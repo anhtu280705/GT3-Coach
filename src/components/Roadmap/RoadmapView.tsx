@@ -33,10 +33,10 @@ export const RoadmapView: React.FC = () => {
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
           <h1 className="text-2xl font-semibold text-[var(--text-primary)] tracking-tight">
-            Lộ trình 10 ngày mục tiêu 6–7 điểm
+            Lộ trình 10 ngày mục tiêu 7.0+ (Điểm B)
           </h1>
           <p className="text-sm text-[var(--text-secondary)] mt-1 max-w-2xl">
-            Bám sát đề cương Nhóm ngành 1 (MI1131), đã lược bỏ toàn bộ phần nâng cao. Tập trung chắc chắn 14 dạng cốt lõi dễ ăn điểm lặp lại qua mọi kỳ.
+            Bám sát đề cương Nhóm ngành 1 (MI1131) — toàn bộ ~100 bài tập trọng tâm từ PDF đã tích hợp sẵn trên web kèm gợi ý, lời giải &amp; nút tích đã làm.
           </p>
         </div>
         <button
@@ -91,7 +91,7 @@ export const RoadmapView: React.FC = () => {
           <div className="mt-1 text-2xl font-semibold font-mono tabular-nums hue-amber hue-text">
             {state.xp}
           </div>
-          <div className="mt-1 text-xs text-[var(--text-secondary)]">Mục tiêu thi: 6.0 – 7.0</div>
+          <div className="mt-1 text-xs text-[var(--text-secondary)]">Mục tiêu thi: 7.0+ (Điểm B)</div>
         </div>
       </div>
 
@@ -100,7 +100,7 @@ export const RoadmapView: React.FC = () => {
         <div className="ui-card rounded-xl p-4 space-y-1.5 border-l-2 border-l-[var(--positive)]">
           <div className="flex items-center gap-2 text-sm font-medium text-[var(--text-primary)]">
             <ShieldCheck className="w-4 h-4 text-[var(--positive)]" />
-            Bắt buộc ăn trọn (6.0–7.0đ)
+            Bắt buộc ăn trọn (6.0–6.5đ)
           </div>
           <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
             Chuỗi số dương (VCB) &amp; đan dấu, miền hội tụ, Maclaurin cơ bản, PTVP phân ly / tuyến tính / cấp 2 hệ số hằng, Laplace thuận/ngược (Che tay) &amp; giải PTVP cấp 2.
@@ -110,20 +110,20 @@ export const RoadmapView: React.FC = () => {
         <div className="ui-card rounded-xl p-4 space-y-1.5 border-l-2 border-l-[var(--warning)]">
           <div className="flex items-center gap-2 text-sm font-medium text-[var(--text-primary)]">
             <Target className="w-4 h-4 text-[var(--warning)]" />
-            Ôn thêm để dư điểm an toàn
+            Ôn chắc để đạt 7.0+ vững vàng
           </div>
           <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
-            PTVP toàn phần &amp; thừa số tích phân (NN1 hay thi), cấp 2 khuyết y/x cơ bản, hàm Heaviside đơn giản và Fourier chu kỳ 2π chẵn/lẻ.
+            PTVP toàn phần &amp; thừa số tích phân (NN1 hay thi), Liouville, Euler, Hệ PTVP cơ bản (2.7), Fourier chu kỳ 2π / 2l và hàm Heaviside đơn giản.
           </p>
         </div>
 
         <div className="ui-card rounded-xl p-4 space-y-1.5 border-l-2 border-l-[var(--negative)]">
           <div className="flex items-center gap-2 text-sm font-medium text-[var(--text-primary)]">
             <XCircle className="w-4 h-4 text-[var(--negative)]" />
-            Đã bỏ qua hoàn toàn (nhẹ đầu)
+            Đã bỏ qua phần 8.5–10đ
           </div>
           <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
-            Chuỗi hàm/Hội tụ đều, Phép nhân chuỗi, Δ ≠ 0, F(x,y&apos;&apos;)=0, Liouville, Lagrange, Euler, Hệ PTVP, Tích chập, Laplace hàm ln &amp; hệ số chứa t.
+            Chuỗi hàm/Hội tụ đều, Phép nhân chuỗi, Δ ≠ 0, F(x,y&apos;&apos;)=0, Lagrange phức tạp, Tích chập, Laplace hàm ln &amp; hệ số chứa t.
           </p>
         </div>
       </div>

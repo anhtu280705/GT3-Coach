@@ -122,7 +122,7 @@ export const Sidebar: React.FC = () => {
                   GT3 Coach
                 </div>
                 <div className="text-[11px] text-[var(--text-muted)] leading-tight truncate">
-                  HUST MI1131 · Mục tiêu 6–7đ
+                  HUST MI1131 · Mục tiêu 7.0+
                 </div>
               </div>
             </div>

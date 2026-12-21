@@ -6,10 +6,10 @@ export const CheatSheetView: React.FC = () => {
     <div className="space-y-5 ui-fade-in">
       <div>
         <h1 className="text-2xl font-semibold text-[var(--text-primary)] tracking-tight">
-          Bảng công thức tra nhanh (Mục tiêu 6–7đ)
+          Bảng công thức tra nhanh (Mục tiêu 7.0+)
         </h1>
         <p className="text-sm text-[var(--text-secondary)] mt-1">
-          Chỉ giữ lại đúng các công thức cốt lõi cần dùng trong phòng thi: VCB tương đương, Maclaurin, Fourier cơ bản, PTVP cấp 1–2 &amp; Laplace rút gọn.
+          Tổng hợp đúng các công thức cốt lõi cho mục tiêu 7.0+ (Điểm B): VCB tương đương, Maclaurin, Fourier 2π / 2l, PTVP cấp 1–2 (gồm Liouville &amp; Euler) và Laplace rút gọn.
         </p>
       </div>
 
@@ -89,6 +89,8 @@ export const CheatSheetView: React.FC = () => {
                     ['Cấp 2 khuyết $y$', "Đặt $u(x) = y' \\Rightarrow y'' = u'$"],
                     ['Cấp 2 khuyết $x$', "Đặt $u(y) = y' \\Rightarrow y'' = u\\frac{du}{dy}$"],
                     ['Cấp 2 hệ số hằng', '$y = \\bar{y} + Y$ (nhớ nhân $x^s$ khi trùng PTĐT)'],
+                    ['Liouville (biết $y_1$)', '$y_2 = y_1\\int \\frac{e^{-\\int p(x)\\,dx}}{y_1^2}\\,dx$ (chia về $y\'\'$)'],
+                    ['Euler $x^2y\'\'+axy\'+by=0$', "Đặt $|x| = e^t$: $xy' = y'_t$, $x^2y'' = y''_t - y'_t$"],
                   ].map(([k, v], i) => (
                     <tr key={i}>
                       <td className="border border-[var(--border-hairline)] px-3 py-2">
@@ -106,14 +108,14 @@ export const CheatSheetView: React.FC = () => {
 
           <div className="ui-card rounded-xl p-5 space-y-2">
             <h2 className="text-base font-medium text-[var(--text-primary)]">
-              <MathText text="4. Chuỗi Fourier chu kỳ $2\pi$ (cơ bản)" />
+              <MathText text="4. Chuỗi Fourier chu kỳ $2\pi$ &amp; $2l$" />
             </h2>
             <div className="ui-raised rounded-xl p-4 text-sm leading-7">
               <MathText
                 text={
-                  '$f(x) = \\frac{a_0}{2} + \\sum_{n=1}^{\\infty}\\left(a_n\\cos nx + b_n\\sin nx\\right)$\n' +
-                  '• Chẵn (chỉ $\\cos$): $b_n = 0$, $a_0 = \\frac{2}{\\pi}\\int_0^\\pi f(x)\\,dx$, $a_n = \\frac{2}{\\pi}\\int_0^\\pi f(x)\\cos nx\\,dx$.\n' +
-                  '• Lẻ (chỉ $\\sin$): $a_0 = a_n = 0$, $b_n = \\frac{2}{\\pi}\\int_0^\\pi f(x)\\sin nx\\,dx$.'
+                  '$f(x) = \\frac{a_0}{2} + \\sum_{n=1}^{\\infty}\\left(a_n\\cos\\frac{n\\pi x}{l} + b_n\\sin\\frac{n\\pi x}{l}\\right)$ (với chu kỳ $2\\pi$ thì $l = \\pi$)\n' +
+                  '• Chẵn (chỉ $\\cos$): $b_n = 0$, $a_0 = \\frac{2}{l}\\int_0^l f(x)\\,dx$, $a_n = \\frac{2}{l}\\int_0^l f(x)\\cos\\frac{n\\pi x}{l}\\,dx$.\n' +
+                  '• Lẻ (chỉ $\\sin$): $a_0 = a_n = 0$, $b_n = \\frac{2}{l}\\int_0^l f(x)\\sin\\frac{n\\pi x}{l}\\,dx$.'
                 }
               />
             </div>

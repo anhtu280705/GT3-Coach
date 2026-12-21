@@ -12,6 +12,7 @@ export function createDefaultState(): StudyState {
     theme: prefersDark ? 'dark' : 'light',
     dayChecks: {},
     doneTopics: {},
+    doneExercises: {},
     answeredQuiz: {},
     doneExams: {},
     examNotes: {},
@@ -31,6 +32,8 @@ export function normalizeStudyState(raw?: Partial<StudyState> | null): StudyStat
     theme: raw.theme === 'dark' || raw.theme === 'light' ? raw.theme : base.theme,
     dayChecks: raw.dayChecks && typeof raw.dayChecks === 'object' ? { ...raw.dayChecks } : {},
     doneTopics: raw.doneTopics && typeof raw.doneTopics === 'object' ? { ...raw.doneTopics } : {},
+    doneExercises:
+      raw.doneExercises && typeof raw.doneExercises === 'object' ? { ...raw.doneExercises } : {},
     answeredQuiz:
       raw.answeredQuiz && typeof raw.answeredQuiz === 'object' ? { ...raw.answeredQuiz } : {},
     doneExams: raw.doneExams && typeof raw.doneExams === 'object' ? { ...raw.doneExams } : {},
