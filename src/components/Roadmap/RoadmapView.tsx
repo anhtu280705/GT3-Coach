@@ -23,7 +23,7 @@ export const RoadmapView: React.FC = () => {
   const doneDays = ROADMAP_DAYS.filter((d) =>
     d.tasks.every((_, i) => state.dayChecks[`${d.day}-${i}`])
   ).length;
-  const doneTopics = Object.values(state.doneTopics).filter(Boolean).length;
+  const doneTopics = TOPICS.filter((t) => state.doneTopics[t.id]).length;
   const doneExams = Object.keys(state.doneExams).length;
   const pct = Math.round((doneDays / ROADMAP_DAYS.length) * 100);
 
@@ -33,10 +33,10 @@ export const RoadmapView: React.FC = () => {
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
           <h1 className="text-2xl font-semibold text-[var(--text-primary)] tracking-tight">
-            Lộ trình 10 ngày mục tiêu điểm B
+            Lộ trình 10 ngày mục tiêu 6–7 điểm
           </h1>
           <p className="text-sm text-[var(--text-secondary)] mt-1 max-w-2xl">
-            Bám sát đề cương Nhóm ngành 1 (MI1131). Tập trung chắc chắn 8.0–8.5 điểm cơ bản lặp lại qua các kỳ, chủ động bỏ qua 1.5–2 điểm phân loại.
+            Bám sát đề cương Nhóm ngành 1 (MI1131), đã lược bỏ toàn bộ phần nâng cao. Tập trung chắc chắn 14 dạng cốt lõi dễ ăn điểm lặp lại qua mọi kỳ.
           </p>
         </div>
         <button
@@ -91,7 +91,7 @@ export const RoadmapView: React.FC = () => {
           <div className="mt-1 text-2xl font-semibold font-mono tabular-nums hue-amber hue-text">
             {state.xp}
           </div>
-          <div className="mt-1 text-xs text-[var(--text-secondary)]">Mục tiêu thi: 7.0 – 7.9</div>
+          <div className="mt-1 text-xs text-[var(--text-secondary)]">Mục tiêu thi: 6.0 – 7.0</div>
         </div>
       </div>
 
@@ -100,30 +100,30 @@ export const RoadmapView: React.FC = () => {
         <div className="ui-card rounded-xl p-4 space-y-1.5 border-l-2 border-l-[var(--positive)]">
           <div className="flex items-center gap-2 text-sm font-medium text-[var(--text-primary)]">
             <ShieldCheck className="w-4 h-4 text-[var(--positive)]" />
-            Bắt buộc ăn trọn (8.0–8.5đ)
+            Bắt buộc ăn trọn (6.0–7.0đ)
           </div>
           <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
-            Chuỗi số dương &amp; đan dấu, miền hội tụ, PTVP cấp 1 &amp; cấp 2 hệ số hằng, Laplace thuận/ngược &amp; giải PTVP, khai triển Maclaurin cơ bản.
+            Chuỗi số dương (VCB) &amp; đan dấu, miền hội tụ, Maclaurin cơ bản, PTVP phân ly / tuyến tính / cấp 2 hệ số hằng, Laplace thuận/ngược (Che tay) &amp; giải PTVP cấp 2.
           </p>
         </div>
 
         <div className="ui-card rounded-xl p-4 space-y-1.5 border-l-2 border-l-[var(--warning)]">
           <div className="flex items-center gap-2 text-sm font-medium text-[var(--text-primary)]">
             <Target className="w-4 h-4 text-[var(--warning)]" />
-            Ôn chắc để phòng hờ
+            Ôn thêm để dư điểm an toàn
           </div>
           <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
-            PTVP toàn phần &amp; thừa số tích phân (NN1 rất hay thi), Liouville, Lagrange, Euler, chuỗi Fourier và hàm bậc thang Heaviside.
+            PTVP toàn phần &amp; thừa số tích phân (NN1 hay thi), cấp 2 khuyết y/x cơ bản, hàm Heaviside đơn giản và Fourier chu kỳ 2π chẵn/lẻ.
           </p>
         </div>
 
         <div className="ui-card rounded-xl p-4 space-y-1.5 border-l-2 border-l-[var(--negative)]">
           <div className="flex items-center gap-2 text-sm font-medium text-[var(--text-primary)]">
             <XCircle className="w-4 h-4 text-[var(--negative)]" />
-            Chủ động bỏ qua (mục tiêu B)
+            Đã bỏ qua hoàn toàn (nhẹ đầu)
           </div>
           <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
-            Tính tổng chuỗi lũy thừa khó cuối đề, PTVP có hệ số chứa t (mục 4.11–4.12) và biện luận tham số để lim y(x) = 0.
+            Chuỗi hàm/Hội tụ đều, Phép nhân chuỗi, Δ ≠ 0, F(x,y&apos;&apos;)=0, Liouville, Lagrange, Euler, Hệ PTVP, Tích chập, Laplace hàm ln &amp; hệ số chứa t.
           </p>
         </div>
       </div>

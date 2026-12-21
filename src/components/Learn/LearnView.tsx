@@ -6,7 +6,9 @@ import {
   Check,
   CheckCircle2,
   Circle,
+  Compass,
   Eye,
+  Info,
   Lightbulb,
   PanelLeftClose,
   PanelLeftOpen,
@@ -212,6 +214,16 @@ export const LearnView: React.FC = () => {
               </button>
             </div>
 
+            {/* 1. Intuition (1-sentence Why/How) */}
+            <div className="rounded-xl bg-[var(--accent-soft)]/60 border border-[var(--border-hairline)] p-3.5 text-sm text-[var(--text-primary)] flex items-start gap-2.5 leading-relaxed">
+              <Compass className="w-4 h-4 text-[var(--accent)] shrink-0 mt-0.5" />
+              <div>
+                <span className="font-medium text-[var(--accent)]">Hiểu bản chất: </span>
+                <MathText text={topic.intuition} />
+              </div>
+            </div>
+
+            {/* 2. Signs */}
             <section className="space-y-1.5">
               <h3 className="text-sm font-medium text-[var(--text-primary)]">Dấu hiệu nhận diện</h3>
               <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
@@ -219,13 +231,85 @@ export const LearnView: React.FC = () => {
               </p>
             </section>
 
+            {/* 3. 10-second decision guide */}
+            {topic.decisionGuide && topic.decisionGuide.length > 0 && (
+              <section className="space-y-2">
+                <h3 className="text-sm font-medium text-[var(--text-primary)]">
+                  Chọn nhanh cách làm trong 10 giây
+                </h3>
+                <div className="overflow-x-auto rounded-xl border border-[var(--border-hairline)]">
+                  <table className="w-full text-xs sm:text-sm border-collapse">
+                    <thead>
+                      <tr className="bg-[var(--bg-raised)] text-[var(--text-secondary)]">
+                        <th className="border-b border-r border-[var(--border-hairline)] px-3 py-2 text-left font-medium w-[46%]">
+                          Nhìn thấy trong đề
+                        </th>
+                        <th className="border-b border-[var(--border-hairline)] px-3 py-2 text-left font-medium">
+                          Làm ngay
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {topic.decisionGuide.map((item, idx) => (
+                        <tr key={idx} className="last:[&>td]:border-b-0">
+                          <td className="border-b border-r border-[var(--border-hairline)] px-3 py-2 text-[var(--text-primary)] align-top">
+                            <MathText text={item.cue} />
+                          </td>
+                          <td className="border-b border-[var(--border-hairline)] px-3 py-2 text-[var(--text-secondary)] align-top">
+                            <MathText text={item.action} />
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            )}
+
+            {/* 4. Core formulas (split cards) */}
             <section className="space-y-2">
               <h3 className="text-sm font-medium text-[var(--text-primary)]">Công thức cốt lõi</h3>
-              <div className="ui-raised rounded-xl p-4 text-sm text-[var(--text-primary)] leading-7 border-l-2 border-l-[var(--accent)]">
-                <MathText text={topic.formula} />
+              <div className="space-y-2.5">
+                {topic.formulaItems.map((item, idx) => (
+                  <div
+                    key={idx}
+                    className="ui-raised rounded-xl p-3.5 text-sm text-[var(--text-primary)] leading-7 border-l-2 border-l-[var(--accent)]"
+                  >
+                    <div className="text-xs font-medium text-[var(--accent)] mb-1">
+                      <MathText text={item.label} />
+                    </div>
+                    <MathText text={item.content} />
+                  </div>
+                ))}
               </div>
             </section>
 
+            {/* 5. Quick reference table (VCB, cover-up, Laplace, Y guessing) */}
+            {topic.quickRef && (
+              <section className="space-y-2">
+                <h3 className="text-sm font-medium text-[var(--text-primary)]">
+                  <MathText text={topic.quickRef.title} />
+                </h3>
+                <div className="overflow-x-auto rounded-xl border border-[var(--border-hairline)]">
+                  <table className="w-full text-xs sm:text-sm border-collapse">
+                    <tbody>
+                      {topic.quickRef.rows.map(([left, right], idx) => (
+                        <tr key={idx} className="last:[&>td]:border-b-0 bg-[var(--bg-card)]">
+                          <td className="border-b border-r border-[var(--border-hairline)] px-3 py-2 text-[var(--text-primary)] w-1/2">
+                            <MathText text={left} />
+                          </td>
+                          <td className="border-b border-[var(--border-hairline)] px-3 py-2 text-[var(--text-primary)]">
+                            <MathText text={right} />
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            )}
+
+            {/* 6. Steps */}
             <section className="space-y-2">
               <h3 className="text-sm font-medium text-[var(--text-primary)]">Quy trình giải chuẩn</h3>
               <ol className="list-decimal pl-5 space-y-1.5 text-sm text-[var(--text-secondary)]">
@@ -237,6 +321,7 @@ export const LearnView: React.FC = () => {
               </ol>
             </section>
 
+            {/* 7. Traps */}
             <div className="rounded-xl bg-[var(--warning-soft)] p-3.5 text-xs sm:text-sm text-[var(--warning)] flex items-start gap-2.5">
               <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
               <div>
@@ -245,12 +330,47 @@ export const LearnView: React.FC = () => {
               </div>
             </div>
 
-            <section className="space-y-2">
-              <h3 className="text-sm font-medium text-[var(--text-primary)]">Ví dụ mẫu có lời giải</h3>
-              <div className="rounded-xl bg-[var(--accent-soft)]/50 border border-[var(--border-hairline)] p-4 text-sm text-[var(--text-primary)] leading-relaxed">
-                <MathText text={topic.example} />
+            {/* 8. Step-by-step worked examples */}
+            <section className="space-y-2.5">
+              <h3 className="text-sm font-medium text-[var(--text-primary)]">
+                Ví dụ mẫu từng bước
+              </h3>
+              <div className="space-y-3">
+                {topic.examples.map((ex, idx) => (
+                  <div
+                    key={idx}
+                    className="rounded-xl bg-[var(--bg-raised)] border border-[var(--border-hairline)] p-4 text-sm text-[var(--text-primary)] space-y-2.5"
+                  >
+                    <div className="text-xs font-medium text-[var(--accent)]">
+                      <MathText text={ex.title} />
+                    </div>
+                    <div className="font-medium leading-relaxed">
+                      <MathText text={ex.problem} />
+                    </div>
+                    <ol className="list-decimal pl-5 space-y-1.5 text-[var(--text-secondary)] text-xs sm:text-sm leading-relaxed">
+                      {ex.steps.map((st, si) => (
+                        <li key={si}>
+                          <MathText text={st} />
+                        </li>
+                      ))}
+                    </ol>
+                    <div className="pt-2 border-t border-[var(--border-hairline)] text-xs sm:text-sm text-[var(--positive)] font-medium">
+                      Kết luận: <MathText text={ex.conclusion} />
+                    </div>
+                  </div>
+                ))}
               </div>
             </section>
+
+            {/* 9. Skipped advanced note */}
+            {topic.skippedNote && (
+              <div className="rounded-lg bg-[var(--bg-raised)]/60 border border-[var(--border-hairline)] px-3 py-2 text-xs text-[var(--text-muted)] flex items-start gap-2">
+                <Info className="w-3.5 h-3.5 shrink-0 mt-0.5" />
+                <span>
+                  <MathText text={topic.skippedNote} />
+                </span>
+              </div>
+            )}
 
             {/* Prev / Next Navigation */}
             <div className="flex items-center justify-between gap-2 pt-4 border-t border-[var(--border-hairline)]">

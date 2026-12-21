@@ -73,7 +73,7 @@ export const Sidebar: React.FC = () => {
   };
 
   const isDark = state.theme === 'dark';
-  const doneTopicsCount = Object.values(state.doneTopics).filter(Boolean).length;
+  const doneTopicsCount = TOPICS.filter((t) => state.doneTopics[t.id]).length;
   const doneDaysCount = ROADMAP_DAYS.filter((d) =>
     d.tasks.every((_, i) => state.dayChecks[`${d.day}-${i}`])
   ).length;
@@ -122,7 +122,7 @@ export const Sidebar: React.FC = () => {
                   GT3 Coach
                 </div>
                 <div className="text-[11px] text-[var(--text-muted)] leading-tight truncate">
-                  HUST MI1131 · Mục tiêu B
+                  HUST MI1131 · Mục tiêu 6–7đ
                 </div>
               </div>
             </div>

@@ -34,7 +34,7 @@ export const ExamView: React.FC = () => {
   const [secondsLeft, setSecondsLeft] = useState(exam.durationMin * 60);
   const [running, setRunning] = useState(false);
   const [submitted, setSubmitted] = useState(false);
-  const [onlyCore, setOnlyCore] = useState(false);
+  const [onlyCore, setOnlyCore] = useState(true);
 
   // Reset timer when switching exam
   useEffect(() => {

@@ -40,6 +40,28 @@ export interface ExerciseItem {
   sol: string;
 }
 
+export interface TopicFormulaItem {
+  label: string;
+  content: string;
+}
+
+export interface TopicDecisionItem {
+  cue: string;
+  action: string;
+}
+
+export interface TopicQuickRef {
+  title: string;
+  rows: [string, string][];
+}
+
+export interface TopicExampleItem {
+  title: string;
+  problem: string;
+  steps: string[];
+  conclusion: string;
+}
+
 export interface Topic {
   id: string;
   chapter: string;
@@ -47,11 +69,15 @@ export interface Topic {
   title: string;
   priority: 'core' | 'medium' | 'advanced';
   tag: string;
+  intuition: string;
   signs: string;
-  formula: string;
+  decisionGuide?: TopicDecisionItem[];
+  formulaItems: TopicFormulaItem[];
+  quickRef?: TopicQuickRef;
   steps: string[];
   traps: string;
-  example: string;
+  examples: TopicExampleItem[];
+  skippedNote?: string;
   quizzes: QuizItem[];
   exercises: ExerciseItem[];
 }
