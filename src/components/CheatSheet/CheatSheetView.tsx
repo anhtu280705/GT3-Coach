@@ -1,6 +1,73 @@
 import React from 'react';
 import { MathText } from '../MathText';
 
+interface AntiderivativeRow {
+  fn: string;
+  res: string;
+  note?: string;
+  hot?: boolean;
+}
+
+const ANTIDERIVATIVE_GROUPS: { title: string; rows: AntiderivativeRow[] }[] = [
+  {
+    title: 'A. Cơ bản',
+    rows: [
+      { fn: '$x^\\alpha$', res: '$\\frac{x^{\\alpha+1}}{\\alpha+1}+C\\ (\\alpha\\ne-1)$', hot: true },
+      { fn: '$\\frac{1}{x}$', res: '$\\ln|x|+C$', note: 'PTVP: $e^{\\ln|x|}=|x|$', hot: true },
+      { fn: '$e^{ax}$', res: '$\\frac{e^{ax}}{a}+C$', hot: true },
+      { fn: '$a^x$', res: '$\\frac{a^x}{\\ln a}+C$' },
+      { fn: '$\\sin ax$', res: '$-\\frac{\\cos ax}{a}+C$', note: 'Fourier', hot: true },
+      { fn: '$\\cos ax$', res: '$\\frac{\\sin ax}{a}+C$', note: 'Fourier', hot: true },
+      { fn: '$\\frac{1}{\\cos^2 x}$', res: '$\\tan x + C$' },
+      { fn: '$\\frac{1}{\\sin^2 x}$', res: '$-\\cot x + C$' },
+      { fn: '$\\tan x$', res: '$-\\ln|\\cos x|+C$' },
+    ],
+  },
+  {
+    title: 'B. Phân thức & căn',
+    rows: [
+      { fn: '$\\frac{1}{ax+b}$', res: '$\\frac{1}{a}\\ln|ax+b|+C$', note: 'Tách biến, Liouville', hot: true },
+      { fn: '$\\frac{1}{x^2+a^2}$', res: '$\\frac{1}{a}\\arctan\\frac{x}{a}+C$', note: 'Đẳng cấp', hot: true },
+      { fn: '$\\frac{1}{x^2-a^2}$', res: '$\\frac{1}{2a}\\ln\\left|\\frac{x-a}{x+a}\\right|+C$', note: "Phân ly $y'=(y-a)(y+a)$", hot: true },
+      { fn: '$\\frac{x}{x^2+a}$', res: '$\\frac{1}{2}\\ln|x^2+a|+C$', note: "dạng $\\frac{f'}{f}$", hot: true },
+      { fn: "$\\frac{f'(x)}{f(x)}$", res: '$\\ln|f(x)|+C$', note: 'μ(x), Bernoulli', hot: true },
+      { fn: '$\\frac{1}{\\sqrt{a^2-x^2}}$', res: '$\\arcsin\\frac{x}{a}+C$' },
+      { fn: '$\\frac{1}{\\sqrt{x^2+a}}$', res: '$\\ln|x+\\sqrt{x^2+a}|+C$' },
+      { fn: '$\\frac{x}{\\sqrt{x^2+a}}$', res: '$\\sqrt{x^2+a}+C$', note: 'II.2.1j' },
+      { fn: '$\\frac{1}{x\\ln x}$', res: '$\\ln|\\ln x|+C$', note: 'Tiêu chuẩn tích phân, II.2.1a' },
+      { fn: '$\\frac{1}{x\\ln^2 x}$', res: '$-\\frac{1}{\\ln x}+C$', note: 'I.2e-a' },
+    ],
+  },
+  {
+    title: 'C. Từng phần & tích phân xác định hay gặp',
+    rows: [
+      {
+        fn: '$\\int u\\,dv$',
+        res: '$uv - \\int v\\,du$',
+        note: 'Chọn $u$ theo thứ tự ưu tiên: **L**ogarit → **Đ**a thức → **L**ượng giác/**M**ũ',
+        hot: true,
+      },
+      { fn: '$xe^{ax}$', res: '$\\frac{e^{ax}}{a^2}(ax-1)+C$', note: 'Tuyến tính cấp 1', hot: true },
+      { fn: '$x\\cos ax$', res: '$\\frac{\\cos ax}{a^2}+\\frac{x\\sin ax}{a}+C$', note: 'Fourier', hot: true },
+      { fn: '$x\\sin ax$', res: '$\\frac{\\sin ax}{a^2}-\\frac{x\\cos ax}{a}+C$', note: 'Fourier', hot: true },
+      { fn: '$\\ln x$', res: '$x\\ln x - x + C$' },
+      { fn: '$e^{ax}\\sin bx$', res: '$\\frac{e^{ax}(a\\sin bx - b\\cos bx)}{a^2+b^2}+C$' },
+      { fn: '$e^{ax}\\cos bx$', res: '$\\frac{e^{ax}(a\\cos bx + b\\sin bx)}{a^2+b^2}+C$' },
+      { fn: '$\\int_0^{\\infty} e^{-st}dt$', res: '$\\frac{1}{s}\\ (s>0)$', note: 'Laplace định nghĩa' },
+      { fn: '$\\int_0^{\\pi}\\sin nx\\,dx$', res: '$\\frac{1-(-1)^n}{n}$', note: 'Fourier' },
+      { fn: '$\\int_0^{\\pi}\\cos nx\\,dx$', res: '$0\\ (n\\ge1)$', note: 'Fourier' },
+    ],
+  },
+];
+
+const FREQUENT_FORMULA_NOTES =
+  '• **Hạ bậc:** $\\sin^2 x = \\frac{1-\\cos 2x}{2}$, $\\cos^2 x = \\frac{1+\\cos 2x}{2}$, $\\sin x\\cos x = \\frac{1}{2}\\sin 2x$.\n' +
+  '• **Tích → tổng (Fourier):** $\\sin a\\cos b = \\frac{1}{2}[\\sin(a+b)+\\sin(a-b)]$, $\\cos a\\cos b = \\frac{1}{2}[\\cos(a+b)+\\cos(a-b)]$, $\\sin a\\sin b = \\frac{1}{2}[\\cos(a-b)-\\cos(a+b)]$.\n' +
+  '• **Giá trị tại $n\\pi$:** $\\sin n\\pi = 0$, $\\cos n\\pi = (-1)^n$, $\\sin\\frac{n\\pi}{2}, \\cos\\frac{n\\pi}{2}$ tuần hoàn $0, 1, 0, -1$.\n' +
+  '• **Mũ – log trong PTVP:** $e^{\\ln|x|} = |x|$, $e^{k\\ln|x|} = |x|^k$, $e^{-\\ln|x|} = \\frac{1}{|x|}$; hằng số $\\ln|C|$ để khử $\\ln$.\n' +
+  '• **Giới hạn dạng $1^\\infty$ (Chuỗi):** $\\lim\\left(1+\\frac{a}{n}\\right)^n = e^a$, $\\lim\\left(1+\\frac{a}{n}\\right)^{bn} = e^{ab}$; $\\lim\\sqrt[n]{n} = 1$, $\\lim\\sqrt[n]{a} = 1$.\n' +
+  "• **Đạo hàm hay quên:** $(\\arctan x)' = \\frac{1}{1+x^2}$, $(\\arcsin x)' = \\frac{1}{\\sqrt{1-x^2}}$, $(\\tan x)' = \\frac{1}{\\cos^2 x}$, $(a^x)' = a^x\\ln a$.";
+
 export const CheatSheetView: React.FC = () => {
   return (
     <div className="space-y-5 ui-fade-in">
@@ -9,8 +76,72 @@ export const CheatSheetView: React.FC = () => {
           Bảng công thức tra nhanh (Mục tiêu 7.0+)
         </h1>
         <p className="text-sm text-[var(--text-secondary)] mt-1">
-          Tổng hợp đúng các công thức cốt lõi cho mục tiêu 7.0+ (Điểm B): VCB tương đương, Maclaurin, Fourier 2π / 2l, PTVP cấp 1–2 (gồm Liouville &amp; Euler) và Laplace rút gọn.
+          Tổng hợp đúng các công thức cốt lõi cho mục tiêu 7.0+ (Điểm B): Bảng nguyên hàm &amp; công thức hay dùng, VCB tương đương, Maclaurin, Fourier 2π / 2l, PTVP cấp 1–2 (gồm Liouville &amp; Euler) và Laplace rút gọn.
         </p>
+      </div>
+
+      {/* Full-width Antiderivative Table */}
+      <div className="ui-card rounded-xl p-5 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-base font-medium text-[var(--text-primary)]">
+            0. Bảng nguyên hàm hay dùng trong GT3
+          </h2>
+          <span className="inline-flex items-center gap-1.5 text-xs text-[var(--text-muted)]">
+            <span className="inline-block w-2.5 h-2.5 rounded-sm bg-[var(--accent-soft)] border border-[var(--border-hairline)]" />
+            Tô nền: công thức hay dùng nhất
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 items-start">
+          {ANTIDERIVATIVE_GROUPS.map((group) => (
+            <div key={group.title} className="space-y-2">
+              <h3 className="text-xs font-medium text-[var(--text-secondary)]">
+                {group.title}
+              </h3>
+              <div className="overflow-x-auto">
+                <table className="w-full text-xs border-collapse">
+                  <thead>
+                    <tr className="bg-[var(--bg-raised)] text-[var(--text-secondary)]">
+                      <th className="border border-[var(--border-hairline)] px-2.5 py-1.5 text-left font-medium">
+                        Hàm f(x)
+                      </th>
+                      <th className="border border-[var(--border-hairline)] px-2.5 py-1.5 text-left font-medium">
+                        Nguyên hàm
+                      </th>
+                      <th className="border border-[var(--border-hairline)] px-2.5 py-1.5 text-left font-medium">
+                        Hay dùng ở
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="text-[var(--text-primary)]">
+                    {group.rows.map((row, idx) => (
+                      <tr key={idx} className={row.hot ? 'bg-[var(--accent-soft)]' : undefined}>
+                        <td
+                          className={`border border-[var(--border-hairline)] px-2.5 py-1.5 align-top ${
+                            row.hot ? 'font-semibold' : ''
+                          }`}
+                        >
+                          <MathText text={row.fn} />
+                        </td>
+                        <td className="border border-[var(--border-hairline)] px-2.5 py-1.5 align-top">
+                          <MathText text={row.res} />
+                        </td>
+                        <td className="border border-[var(--border-hairline)] px-2.5 py-1.5 align-top text-xs text-[var(--text-muted)]">
+                          {row.note ? <MathText text={row.note} /> : '—'}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="rounded-xl bg-[var(--accent-soft)]/60 border border-[var(--border-hairline)] p-4 text-xs sm:text-sm text-[var(--text-primary)] leading-relaxed space-y-1.5">
+          <div className="font-medium text-[var(--accent)]">Note công thức hay dùng</div>
+          <MathText text={FREQUENT_FORMULA_NOTES} />
+        </div>
       </div>
 
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-4 items-start">
