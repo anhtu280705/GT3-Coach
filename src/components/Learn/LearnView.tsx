@@ -556,8 +556,13 @@ export const LearnView: React.FC = () => {
                         </div>
                       )}
                       {solOpen && (
-                        <div className="rounded-lg bg-[var(--bg-card)] border border-[var(--border-hairline)] p-2.5 text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
-                          <MathText text={ex.sol} />
+                        <div className="rounded-lg bg-[var(--bg-card)] border border-[var(--border-hairline)] p-3 text-xs sm:text-sm text-[var(--text-secondary)] leading-7 space-y-1.5">
+                          <div className="text-[11px] font-medium text-[var(--positive)]">
+                            Lời giải mẫu (chuẩn trình bày thi HUST)
+                          </div>
+                          <div>
+                            <MathText text={ex.sol} />
+                          </div>
                         </div>
                       )}
                     </div>
