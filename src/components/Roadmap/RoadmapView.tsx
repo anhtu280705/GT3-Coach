@@ -27,6 +27,27 @@ export const RoadmapView: React.FC = () => {
   const doneExams = Object.keys(state.doneExams).length;
   const pct = Math.round((doneDays / ROADMAP_DAYS.length) * 100);
 
+  const phases = [
+    {
+      label: 'Chặng 1 · Ngày 1–4',
+      title: 'Trọn Chương 2 · PTVP',
+      flow: '2.1 → 2.2 → 2.3 → 2.4 → 2.5 → 2.6 → 2.7',
+      topicIds: ['c2-sep', 'c2-hom', 'c2-lin', 'c2-exact', 'c2-red2', 'c2-const', 'c2-var'],
+    },
+    {
+      label: 'Chặng 2 · Ngày 5–7',
+      title: 'Trọn Chương 3 · Laplace',
+      flow: '3.1 → 3.2 → 3.3',
+      topicIds: ['c3-fwd', 'c3-inv', 'c3-ode'],
+    },
+    {
+      label: 'Chặng 3 · Ngày 8–10',
+      title: 'Trọn Chương 1 · Chuỗi & Thi thử',
+      flow: '1.1 → 1.2 → 1.3 → 1.4 → 1.5 → 3 đề thật',
+      topicIds: ['c1-pos', 'c1-alt', 'c1-pow', 'c1-mac', 'c1-fourier'],
+    },
+  ];
+
   return (
     <div className="space-y-6 ui-fade-in">
       {/* Header + Stats */}
@@ -128,6 +149,43 @@ export const RoadmapView: React.FC = () => {
         </div>
       </div>
 
+      {/* 3-Phase Overview Map */}
+      <div className="space-y-2.5">
+        <div className="flex items-center justify-between gap-2">
+          <h2 className="text-sm font-medium text-[var(--text-primary)]">
+            Bản đồ tổng quan 3 chặng (học liền mạch, dứt điểm từng chương)
+          </h2>
+          <span className="text-xs font-mono text-[var(--text-muted)]">
+            {doneTopics}/{TOPICS.length} dạng
+          </span>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+          {phases.map((p) => {
+            const pDone = p.topicIds.filter((id) => state.doneTopics[id]).length;
+            const pTotal = p.topicIds.length;
+            const pPct = Math.round((pDone / pTotal) * 100);
+            return (
+              <div key={p.label} className="ui-card rounded-xl p-4 space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="ui-chip hue-blue font-mono">{p.label}</span>
+                  <span className="text-xs font-mono tabular-nums text-[var(--text-muted)]">
+                    {pDone}/{pTotal} dạng
+                  </span>
+                </div>
+                <div className="text-sm font-medium text-[var(--text-primary)]">{p.title}</div>
+                <div className="text-xs font-mono text-[var(--text-muted)]">{p.flow}</div>
+                <div className="h-1 rounded-full bg-[var(--bg-raised)] overflow-hidden">
+                  <div
+                    className="h-full w-full bg-[var(--accent)] transition-transform duration-300 ease-[var(--ease-out)] origin-left"
+                    style={{ transform: `scaleX(${pPct / 100})` }}
+                  />
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
       {/* 10 Day Grid */}
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
         {ROADMAP_DAYS.map((d, idx) => {
@@ -159,9 +217,37 @@ export const RoadmapView: React.FC = () => {
                   </span>
                 </div>
 
-                <h3 className="text-base font-medium text-[var(--text-primary)] mb-3">
+                <h3 className="text-base font-medium text-[var(--text-primary)] mb-2.5">
                   {d.title}
                 </h3>
+
+                {d.topics.length > 0 && (
+                  <div className="flex flex-wrap gap-1.5 mb-3">
+                    {d.topics.map((tid) => {
+                      const t = TOPICS.find((item) => item.id === tid);
+                      if (!t) return null;
+                      const tDone = !!state.doneTopics[tid];
+                      return (
+                        <button
+                          key={tid}
+                          onClick={() => setCurrentTopic(tid)}
+                          className={`inline-flex items-center gap-1 h-6 px-2 rounded-md text-[11px] font-medium border transition-colors cursor-pointer ${
+                            tDone
+                              ? 'bg-[var(--positive-soft)] border-[color-mix(in_srgb,var(--positive)_40%,transparent)] text-[var(--positive)]'
+                              : 'bg-[var(--bg-raised)] border-[var(--border-hairline)] text-[var(--text-secondary)] hover:border-[var(--accent)] hover:text-[var(--text-primary)]'
+                          }`}
+                        >
+                          {tDone ? (
+                            <CheckCircle2 className="w-3 h-3 shrink-0" />
+                          ) : (
+                            <Circle className="w-3 h-3 shrink-0 text-[var(--text-muted)]" />
+                          )}
+                          <span>{t.short}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
 
                 <ul className="space-y-2 mb-3">
                   {d.tasks.map((task, ti) => {
