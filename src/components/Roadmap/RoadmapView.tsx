@@ -24,8 +24,22 @@ export const RoadmapView: React.FC = () => {
     d.tasks.every((_, i) => state.dayChecks[`${d.day}-${i}`])
   ).length;
   const doneTopics = TOPICS.filter((t) => state.doneTopics[t.id]).length;
+  const totalExercises = TOPICS.reduce((sum, t) => sum + t.exercises.length, 0);
+  const doneExercises = TOPICS.reduce(
+    (sum, t) =>
+      sum + t.exercises.filter((_, ei) => !!state.doneExercises?.[`${t.id}-ex-${ei}`]).length,
+    0
+  );
   const doneExams = Object.keys(state.doneExams).length;
   const pct = Math.round((doneDays / ROADMAP_DAYS.length) * 100);
+
+  // Ordered sequence of unique topic IDs following the 10-day roadmap
+  const orderedTopicIds = ROADMAP_DAYS.flatMap((d) => d.topics);
+  const nextTopicId =
+    orderedTopicIds.find((id) => !state.doneTopics[id]) ??
+    orderedTopicIds[0] ??
+    TOPICS[0].id;
+  const nextTopicObj = TOPICS.find((t) => t.id === nextTopicId) ?? TOPICS[0];
 
   const phases = [
     {
@@ -60,17 +74,26 @@ export const RoadmapView: React.FC = () => {
             Bám sát đề cương Nhóm ngành 1 (MI1131) — toàn bộ ~100 bài tập trọng tâm từ PDF đã tích hợp sẵn trên web kèm gợi ý, lời giải &amp; nút tích đã làm.
           </p>
         </div>
-        <button
-          onClick={() => {
-            if (window.confirm('Đặt lại toàn bộ tiến độ học, XP và checkbox?')) {
-              resetAllProgress();
-            }
-          }}
-          className="ui-btn-secondary h-9 px-3 rounded-lg text-xs font-medium inline-flex items-center gap-1.5 self-start cursor-pointer"
-        >
-          <RotateCcw className="w-3.5 h-3.5" />
-          Đặt lại tiến độ
-        </button>
+        <div className="flex flex-wrap items-center gap-2 self-start">
+          <button
+            onClick={() => setCurrentTopic(nextTopicId)}
+            className="ui-btn-primary h-9 px-3.5 rounded-lg text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer"
+          >
+            <span>Tiếp tục: {nextTopicObj.short}</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </button>
+          <button
+            onClick={() => {
+              if (window.confirm('Đặt lại toàn bộ tiến độ học, XP và checkbox?')) {
+                resetAllProgress();
+              }
+            }}
+            className="ui-btn-secondary h-9 px-3 rounded-lg text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer"
+          >
+            <RotateCcw className="w-3.5 h-3.5" />
+            Đặt lại tiến độ
+          </button>
+        </div>
       </div>
 
       {/* Compact Metric Row */}
@@ -96,7 +119,9 @@ export const RoadmapView: React.FC = () => {
           <div className="mt-1 text-2xl font-semibold font-mono tabular-nums text-[var(--text-primary)]">
             {doneTopics}/{TOPICS.length}
           </div>
-          <div className="mt-1 text-xs text-[var(--text-secondary)]">Đủ 3 chương MI1131</div>
+          <div className="mt-1 text-xs font-mono text-[var(--text-secondary)]">
+            {doneExercises}/{totalExercises} bài tự luyện
+          </div>
         </div>
 
         <div className="ui-card rounded-xl p-4">
@@ -164,23 +189,33 @@ export const RoadmapView: React.FC = () => {
             const pDone = p.topicIds.filter((id) => state.doneTopics[id]).length;
             const pTotal = p.topicIds.length;
             const pPct = Math.round((pDone / pTotal) * 100);
+            const firstPending = p.topicIds.find((id) => !state.doneTopics[id]) ?? p.topicIds[0];
             return (
-              <div key={p.label} className="ui-card rounded-xl p-4 space-y-2">
+              <button
+                key={p.label}
+                type="button"
+                onClick={() => setCurrentTopic(firstPending)}
+                className="text-left ui-card-interactive rounded-xl p-4 space-y-2 cursor-pointer"
+              >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="ui-chip hue-blue font-mono">{p.label}</span>
+                  <span className={`ui-chip font-mono ${pDone === pTotal ? 'hue-green' : 'hue-blue'}`}>
+                    {pDone === pTotal ? 'Hoàn thành' : p.label}
+                  </span>
                   <span className="text-xs font-mono tabular-nums text-[var(--text-muted)]">
                     {pDone}/{pTotal} dạng
                   </span>
                 </div>
                 <div className="text-sm font-medium text-[var(--text-primary)]">{p.title}</div>
                 <div className="text-xs font-mono text-[var(--text-muted)]">{p.flow}</div>
-                <div className="h-1 rounded-full bg-[var(--bg-raised)] overflow-hidden">
+                <div className="h-1.5 rounded-full bg-[var(--bg-raised)] overflow-hidden">
                   <div
-                    className="h-full w-full bg-[var(--accent)] transition-transform duration-300 ease-[var(--ease-out)] origin-left"
-                    style={{ transform: `scaleX(${pPct / 100})` }}
+                    className={`h-full w-full rounded-full transition-transform duration-500 ease-[var(--ease-out)] origin-left ${
+                      pDone === pTotal ? 'bg-[var(--positive)]' : 'bg-[var(--accent)]'
+                    }`}
+                    style={{ transform: `scaleX(${Math.max(pPct / 100, pDone > 0 ? 0.04 : 0)})` }}
                   />
                 </div>
-              </div>
+              </button>
             );
           })}
         </div>
@@ -195,7 +230,7 @@ export const RoadmapView: React.FC = () => {
             <div
               key={d.day}
               style={{ ['--stagger-delay' as string]: `${Math.min(idx * 30, 240)}ms` }}
-              className={`ui-stagger ui-card rounded-xl p-5 flex flex-col justify-between transition-colors ${
+              className={`ui-stagger ui-card-interactive rounded-xl p-5 flex flex-col justify-between ${
                 allDone ? 'border-[color-mix(in_srgb,var(--positive)_40%,transparent)]' : ''
               }`}
             >
@@ -264,9 +299,9 @@ export const RoadmapView: React.FC = () => {
                           />
                           <span className="mt-0.5 shrink-0">
                             {checked ? (
-                              <CheckCircle2 className="w-4 h-4 text-[var(--positive)]" />
+                              <CheckCircle2 className="w-4 h-4 text-[var(--positive)] ui-pop" />
                             ) : (
-                              <Circle className="w-4 h-4 text-[var(--text-muted)] group-hover:text-[var(--accent)]" />
+                              <Circle className="w-4 h-4 text-[var(--text-muted)] group-hover:text-[var(--accent)] transition-colors" />
                             )}
                           </span>
                           <span

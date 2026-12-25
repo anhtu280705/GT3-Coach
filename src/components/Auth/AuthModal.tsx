@@ -141,7 +141,7 @@ export const AuthModal: React.FC = () => {
   return (
     <div
       onClick={() => setAuthModalOpen(false)}
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 ui-backdrop-in"
     >
       <div
         onClick={(e) => e.stopPropagation()}

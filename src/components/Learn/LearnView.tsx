@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
   ArrowLeft,
@@ -14,6 +14,7 @@ import {
   PanelLeftOpen,
   PanelRightClose,
   PanelRightOpen,
+  RotateCcw,
   Search,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
@@ -34,6 +35,7 @@ export const LearnView: React.FC = () => {
     }
   });
   const [showPractice, setShowPractice] = useState(true);
+  const [exFilter, setExFilter] = useState<'all' | 'todo' | 'done'>('all');
   const [selectedAnswers, setSelectedAnswers] = useState<Record<string, number>>({});
   const [openHints, setOpenHints] = useState<Record<string, boolean>>({});
   const [openSols, setOpenSols] = useState<Record<string, boolean>>({});
@@ -58,6 +60,39 @@ export const LearnView: React.FC = () => {
   const prevTopic = topicIndex > 0 ? TOPICS[topicIndex - 1] : null;
   const nextTopic = topicIndex < TOPICS.length - 1 ? TOPICS[topicIndex + 1] : null;
   const isDone = !!state.doneTopics[topic.id];
+
+  // Keyboard shortcuts: Alt+Left/Right switch topic, [ toggles topic list, ] toggles practice panel
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      const tag = target?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || target?.isContentEditable) return;
+
+      if (e.altKey && e.key === 'ArrowLeft' && prevTopic) {
+        e.preventDefault();
+        setCurrentTopic(prevTopic.id);
+      } else if (e.altKey && e.key === 'ArrowRight' && nextTopic) {
+        e.preventDefault();
+        setCurrentTopic(nextTopic.id);
+      } else if (!e.altKey && !e.ctrlKey && !e.metaKey && e.key === '[') {
+        e.preventDefault();
+        toggleTopicList();
+      } else if (!e.altKey && !e.ctrlKey && !e.metaKey && e.key === ']') {
+        e.preventDefault();
+        setShowPractice((p) => !p);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [prevTopic, nextTopic, setCurrentTopic]);
+
+  const handleRetryQuiz = (quizKey: string) => {
+    setSelectedAnswers((prev) => {
+      const next = { ...prev };
+      delete next[quizKey];
+      return next;
+    });
+  };
 
   const groupedTopics = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -160,7 +195,7 @@ export const LearnView: React.FC = () => {
                 <button
                   onClick={toggleTopicList}
                   className="ui-btn-secondary h-7 px-2.5 rounded-md text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer"
-                  title={showTopicList ? 'Thu gọn danh sách dạng bài' : 'Mở danh sách dạng bài'}
+                  title={`${showTopicList ? 'Thu gọn danh sách dạng bài' : 'Mở danh sách dạng bài'} (phím [)`}
                 >
                   {showTopicList ? (
                     <PanelLeftClose className="w-3.5 h-3.5" />
@@ -172,7 +207,7 @@ export const LearnView: React.FC = () => {
                 <button
                   onClick={() => setShowPractice((p) => !p)}
                   className="ui-btn-secondary h-7 px-2.5 rounded-md text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer"
-                  title={showPractice ? 'Thu gọn cột câu hỏi để đọc lý thuyết rộng hơn' : 'Mở cột câu hỏi ôn tập'}
+                  title={`${showPractice ? 'Thu gọn cột câu hỏi để đọc lý thuyết rộng hơn' : 'Mở cột câu hỏi ôn tập'} (phím ])`}
                 >
                   {showPractice ? (
                     <PanelRightClose className="w-3.5 h-3.5" />
@@ -182,9 +217,14 @@ export const LearnView: React.FC = () => {
                   <span>{showPractice ? 'Ẩn bài tập bên cạnh' : 'Hiện bài tập bên cạnh'}</span>
                 </button>
               </div>
-              <span className="text-[11px] font-mono text-[var(--text-muted)]">
-                {topicIndex + 1}/{TOPICS.length}
-              </span>
+              <div className="flex items-center gap-2 text-[11px] font-mono text-[var(--text-muted)]">
+                <span className="hidden sm:inline-flex items-center gap-1">
+                  <kbd className="ui-keycap">[</kbd>
+                  <kbd className="ui-keycap">]</kbd>
+                  <kbd className="ui-keycap">Alt+←/→</kbd>
+                </span>
+                <span>{topicIndex + 1}/{TOPICS.length}</span>
+              </div>
             </div>
 
             <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 pb-4 border-b border-[var(--border-hairline)]">
@@ -472,16 +512,27 @@ export const LearnView: React.FC = () => {
 
                       {answered && (
                         <div
-                          className={`rounded-lg p-2.5 text-xs leading-relaxed ${
+                          className={`rounded-lg p-2.5 text-xs leading-relaxed flex flex-col gap-2 ${
                             picked === q.ans
-                              ? 'bg-[var(--positive-soft)] text-[var(--positive)]'
-                              : 'bg-[var(--negative-soft)] text-[var(--negative)]'
+                              ? 'bg-[var(--positive-soft)] text-[var(--positive)] ui-pop'
+                              : 'bg-[var(--negative-soft)] text-[var(--negative)] ui-shake'
                           }`}
                         >
-                          <span className="font-medium">
-                            {picked === q.ans ? 'Chính xác. ' : 'Chưa đúng. '}
-                          </span>
-                          <MathText text={q.exp} />
+                          <div>
+                            <span className="font-medium">
+                              {picked === q.ans ? 'Chính xác. ' : 'Chưa đúng. '}
+                            </span>
+                            <MathText text={q.exp} />
+                          </div>
+                          {picked !== q.ans && (
+                            <button
+                              onClick={() => handleRetryQuiz(quizKey)}
+                              className="self-start h-6 px-2 rounded-md text-[11px] font-medium bg-[var(--bg-card)] border border-[var(--border-hairline)] text-[var(--text-primary)] hover:border-[var(--border-strong)] inline-flex items-center gap-1 cursor-pointer"
+                            >
+                              <RotateCcw className="w-3 h-3" />
+                              Thử lại
+                            </button>
+                          )}
                         </div>
                       )}
                     </div>
@@ -490,8 +541,8 @@ export const LearnView: React.FC = () => {
               </div>
             </div>
 
-            <div className="pt-4 border-t border-[var(--border-hairline)]">
-              <div className="flex items-center justify-between gap-2 mb-3">
+            <div className="pt-4 border-t border-[var(--border-hairline)] space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="text-sm font-medium text-[var(--text-primary)]">
                   Tự luyện ra giấy (Đề cương HUST)
                 </h3>
@@ -499,6 +550,28 @@ export const LearnView: React.FC = () => {
                   {topic.exercises.filter((_, ei) => !!state.doneExercises?.[`${topic.id}-ex-${ei}`]).length}/{topic.exercises.length} bài
                 </span>
               </div>
+
+              {/* Filter pills */}
+              <div className="inline-flex items-center gap-1 p-0.5 rounded-lg bg-[var(--bg-raised)] border border-[var(--border-hairline)]">
+                {([
+                  ['all', 'Tất cả'],
+                  ['todo', 'Chưa làm'],
+                  ['done', 'Đã làm'],
+                ] as const).map(([val, label]) => (
+                  <button
+                    key={val}
+                    onClick={() => setExFilter(val)}
+                    className={`h-6 px-2.5 rounded-md text-[11px] font-medium transition-colors cursor-pointer ${
+                      exFilter === val
+                        ? 'bg-[var(--bg-card)] text-[var(--text-primary)] border border-[var(--border-hairline)]'
+                        : 'text-[var(--text-muted)] hover:text-[var(--text-primary)] border border-transparent'
+                    }`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+
               <div className="space-y-2.5">
                 {topic.exercises.map((ex, ei) => {
                   const key = `${topic.id}-ex-${ei}`;
@@ -506,13 +579,16 @@ export const LearnView: React.FC = () => {
                   const solOpen = !!openSols[key];
                   const exDone = !!state.doneExercises?.[key];
 
+                  if (exFilter === 'todo' && exDone) return null;
+                  if (exFilter === 'done' && !exDone) return null;
+
                   return (
                     <div
                       key={key}
                       className={`ui-raised rounded-xl p-3.5 space-y-2.5 border transition-colors ${
                         exDone
                           ? 'border-[color-mix(in_srgb,var(--positive)_45%,transparent)]'
-                          : 'border-transparent'
+                          : 'border-transparent hover:border-[var(--border-hairline)]'
                       }`}
                     >
                       <div className="flex items-start justify-between gap-2">
@@ -523,7 +599,7 @@ export const LearnView: React.FC = () => {
                           onClick={() => toggleExerciseDone(key)}
                           className={`h-6 px-2 rounded-md text-[11px] font-medium inline-flex items-center gap-1 shrink-0 transition-colors cursor-pointer ${
                             exDone
-                              ? 'bg-[var(--positive-soft)] text-[var(--positive)]'
+                              ? 'bg-[var(--positive-soft)] text-[var(--positive)] ui-pop'
                               : 'ui-btn-secondary'
                           }`}
                         >
@@ -550,24 +626,40 @@ export const LearnView: React.FC = () => {
                           {solOpen ? 'Ẩn lời giải' : 'Lời giải'}
                         </button>
                       </div>
-                      {hintOpen && (
-                        <div className="rounded-lg bg-[var(--warning-soft)] p-2.5 text-xs text-[var(--warning)] leading-relaxed">
-                          <MathText text={ex.hint} />
-                        </div>
-                      )}
-                      {solOpen && (
-                        <div className="rounded-lg bg-[var(--bg-card)] border border-[var(--border-hairline)] p-3 text-xs sm:text-sm text-[var(--text-secondary)] leading-7 space-y-1.5">
-                          <div className="text-[11px] font-medium text-[var(--positive)]">
-                            Lời giải mẫu (chuẩn trình bày thi HUST)
-                          </div>
-                          <div>
-                            <MathText text={ex.sol} />
+                      <div className="ui-collapse" data-open={hintOpen} aria-hidden={!hintOpen}>
+                        <div className="ui-collapse-inner">
+                          <div className="rounded-lg bg-[var(--warning-soft)] p-2.5 text-xs text-[var(--warning)] leading-relaxed">
+                            <MathText text={ex.hint} />
                           </div>
                         </div>
-                      )}
+                      </div>
+                      <div className="ui-collapse" data-open={solOpen} aria-hidden={!solOpen}>
+                        <div className="ui-collapse-inner">
+                          <div className="rounded-lg bg-[var(--bg-card)] border border-[var(--border-hairline)] p-3 text-xs sm:text-sm text-[var(--text-secondary)] leading-7 space-y-1.5">
+                            <div className="text-[11px] font-medium text-[var(--positive)]">
+                              Lời giải mẫu (chuẩn trình bày thi HUST)
+                            </div>
+                            <div>
+                              <MathText text={ex.sol} />
+                            </div>
+                          </div>
+                        </div>
+                      </div>
                     </div>
                   );
                 })}
+                {topic.exercises.filter((_, ei) => {
+                  const done = !!state.doneExercises?.[`${topic.id}-ex-${ei}`];
+                  if (exFilter === 'todo') return !done;
+                  if (exFilter === 'done') return done;
+                  return true;
+                }).length === 0 && (
+                  <div className="text-center py-6 text-xs text-[var(--text-muted)] ui-raised rounded-xl">
+                    {exFilter === 'done'
+                      ? 'Chưa có bài nào được đánh dấu xong ở dạng này.'
+                      : 'Tuyệt vời! Bạn đã hoàn thành hết bài tập ở dạng này.'}
+                  </div>
+                )}
               </div>
             </div>
           </aside>

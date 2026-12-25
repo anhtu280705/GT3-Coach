@@ -2,10 +2,14 @@ import React, { createContext, useCallback, useContext, useEffect, useMemo, useS
 import { StudyState, TabId } from '../types';
 import { ROADMAP_DAYS } from '../data/roadmapData';
 import { createDefaultState, loadLocalState, saveLocalState } from '../utils/storage';
+import { triggerCelebration } from '../components/CelebrationBurst';
 
-interface ToastItem {
+export type ToastTone = 'positive' | 'accent' | 'info';
+
+export interface ToastItem {
   id: number;
   message: string;
+  tone?: ToastTone;
 }
 
 interface AppContextValue {
@@ -24,7 +28,7 @@ interface AppContextValue {
   setExamQuestionScore: (examId: string, qIdx: number, score: number, total: number) => void;
   resetAllProgress: () => void;
   replaceState: (next: StudyState) => void;
-  showToast: (message: string) => void;
+  showToast: (message: string, tone?: ToastTone) => void;
   toasts: ToastItem[];
 }
 
@@ -35,12 +39,18 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [activeTab, setActiveTab] = useState<TabId>('roadmap');
   const [toasts, setToasts] = useState<ToastItem[]>([]);
 
-  const showToast = useCallback((message: string) => {
+  const showToast = useCallback((message: string, tone: ToastTone = 'accent') => {
     const id = Date.now() + Math.random();
-    setToasts((prev) => [...prev.slice(-2), { id, message }]);
+    setToasts((prev) => [...prev.slice(-2), { id, message, tone }]);
     window.setTimeout(() => {
       setToasts((prev) => prev.filter((t) => t.id !== id));
-    }, 2400);
+    }, 2600);
+  }, []);
+
+  // Scroll smoothly to top when changing main tab
+  const handleSetActiveTab = useCallback((tab: TabId) => {
+    setActiveTab(tab);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
   // Apply theme class to document root
@@ -68,12 +78,29 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const toggleDayTask = useCallback(
     (key: string, checked: boolean) => {
-      updateState((prev) => ({
-        ...prev,
-        xp: checked && !prev.dayChecks[key] ? prev.xp + 10 : prev.xp,
-        dayChecks: { ...prev.dayChecks, [key]: checked },
-      }));
-      if (checked) showToast('+10 XP · Đã hoàn thành nhiệm vụ');
+      updateState((prev) => {
+        const nextChecks = { ...prev.dayChecks, [key]: checked };
+        const dayNum = Number(key.split('-')[0]);
+        const day = ROADMAP_DAYS.find((d) => d.day === dayNum);
+        const justFinishedDay =
+          checked &&
+          !prev.dayChecks[key] &&
+          !!day &&
+          day.tasks.every((_, i) => nextChecks[`${dayNum}-${i}`]);
+
+        if (justFinishedDay) {
+          triggerCelebration();
+          showToast(`+10 XP · Tuyệt vời! Hoàn thành Ngày ${dayNum}`, 'positive');
+        } else if (checked && !prev.dayChecks[key]) {
+          showToast('+10 XP · Đã hoàn thành nhiệm vụ', 'accent');
+        }
+
+        return {
+          ...prev,
+          xp: checked && !prev.dayChecks[key] ? prev.xp + 10 : prev.xp,
+          dayChecks: nextChecks,
+        };
+      });
     },
     [updateState, showToast]
   );
@@ -88,7 +115,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         day.tasks.forEach((_, i) => {
           nextChecks[`${dayNum}-${i}`] = !allDone;
         });
-        if (!allDone) showToast(`+30 XP · Hoàn thành Ngày ${dayNum}`);
+        if (!allDone) {
+          triggerCelebration();
+          showToast(`+30 XP · Hoàn thành trọn Ngày ${dayNum}`, 'positive');
+        }
         return {
           ...prev,
           xp: !allDone ? prev.xp + 30 : prev.xp,
@@ -103,7 +133,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     (topicId: string) => {
       updateState((prev) => {
         const wasDone = !!prev.doneTopics[topicId];
-        if (!wasDone) showToast('+50 XP · Đã nắm vững dạng bài');
+        if (!wasDone) {
+          triggerCelebration();
+          showToast('+50 XP · Đã nắm vững dạng bài', 'positive');
+        }
         return {
           ...prev,
           xp: !wasDone ? prev.xp + 50 : prev.xp,
@@ -119,7 +152,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       updateState((prev) => {
         const map = prev.doneExercises ?? {};
         const wasDone = !!map[exKey];
-        if (!wasDone) showToast('+15 XP · Đã xong bài tự luyện');
+        if (!wasDone) showToast('+15 XP · Đã xong bài tự luyện', 'positive');
         return {
           ...prev,
           xp: !wasDone ? prev.xp + 15 : prev.xp,
@@ -134,7 +167,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     (quizKey: string) => {
       updateState((prev) => {
         if (prev.answeredQuiz[quizKey]) return prev;
-        showToast('+20 XP · Chính xác');
+        showToast('+20 XP · Chính xác', 'positive');
         return {
           ...prev,
           xp: prev.xp + 20,
@@ -149,6 +182,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     (topicId: string) => {
       updateState((prev) => ({ ...prev, currentTopic: topicId }));
       setActiveTab('learn');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     },
     [updateState]
   );
@@ -201,7 +235,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     () => ({
       state,
       activeTab,
-      setActiveTab,
+      setActiveTab: handleSetActiveTab,
       toggleTheme,
       toggleDayTask,
       toggleWholeDay,
@@ -220,6 +254,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     [
       state,
       activeTab,
+      handleSetActiveTab,
       toggleTheme,
       toggleDayTask,
       toggleWholeDay,
