@@ -1,10 +1,12 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { CheckCircle2, Info, Trophy } from 'lucide-react';
 import { AppProvider, useApp } from './context/AppContext';
 import { AuthProvider } from './context/AuthContext';
+import { TOPICS } from './data/topicsData';
 import { Sidebar } from './components/Layout/Sidebar';
 import { AuthModal } from './components/Auth/AuthModal';
 import { CelebrationBurst } from './components/CelebrationBurst';
+import { SplashIntro } from './components/SplashIntro';
 import { RoadmapView } from './components/Roadmap/RoadmapView';
 import { LearnView } from './components/Learn/LearnView';
 import { ExamView } from './components/Exam/ExamView';
@@ -44,12 +46,19 @@ const ToastStack: React.FC = () => {
 };
 
 const MainShell: React.FC = () => {
-  const { activeTab } = useApp();
+  const { activeTab, state } = useApp();
+  const [shellEntered, setShellEntered] = useState(false);
+  const [splashDone, setSplashDone] = useState(false);
+  const doneTopicsCount = TOPICS.filter((t) => state.doneTopics[t.id]).length;
 
   return (
     <div className="min-h-screen flex flex-col lg:flex-row bg-[var(--bg-page)] text-[var(--text-primary)]">
       <Sidebar />
-      <main className="flex-1 min-w-0 px-4 py-5 sm:px-6 lg:px-7 lg:py-6 pb-24 lg:pb-10">
+      <main
+        className={`flex-1 min-w-0 px-4 py-5 sm:px-6 lg:px-7 lg:py-6 pb-24 lg:pb-10 ${
+          shellEntered ? 'ui-shell-enter' : ''
+        }`}
+      >
         <div
           key={activeTab}
           className={`mx-auto ui-fade-in ${
@@ -65,6 +74,18 @@ const MainShell: React.FC = () => {
       <AuthModal />
       <ToastStack />
       <CelebrationBurst />
+      {!splashDone && (
+        <SplashIntro
+          doneTopicsCount={doneTopicsCount}
+          totalTopics={TOPICS.length}
+          xp={state.xp}
+          onLeaving={() => setShellEntered(true)}
+          onDone={() => {
+            setShellEntered(true);
+            setSplashDone(true);
+          }}
+        />
+      )}
     </div>
   );
 };

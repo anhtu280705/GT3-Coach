@@ -324,6 +324,50 @@
   }
 }
 
+@keyframes ui-splash-badge {
+  0% {
+    opacity: 0;
+    transform: scale(0.72) translate3d(0, 12px, 0);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.04) translate3d(0, -1px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes ui-splash-bar {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes ui-splash-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+@keyframes ui-shell-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
 .ui-fade-in {
   animation: ui-fade-rise 220ms var(--ease-out) both;
 }
@@ -354,6 +398,23 @@
   animation: ui-backdrop-in 180ms var(--ease-out) both;
 }
 
+.ui-splash-badge {
+  animation: ui-splash-badge 560ms var(--ease-spring) both;
+}
+
+.ui-splash-bar {
+  transform-origin: left;
+  animation: ui-splash-bar 950ms var(--ease-out) forwards;
+}
+
+.ui-splash-float {
+  animation: ui-splash-float 3.2s ease-in-out infinite;
+}
+
+.ui-shell-enter {
+  animation: ui-shell-enter 360ms var(--ease-out) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   body,
   .ui-card-interactive,
@@ -366,7 +427,11 @@
   .ui-shake,
   .ui-toast,
   .ui-drawer-in,
-  .ui-backdrop-in {
+  .ui-backdrop-in,
+  .ui-splash-badge,
+  .ui-splash-bar,
+  .ui-splash-float,
+  .ui-shell-enter {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
