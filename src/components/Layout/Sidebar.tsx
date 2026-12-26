@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { useAuth } from '../../context/AuthContext';
+import { EXAMS } from '../../data/examsData';
 import { ROADMAP_DAYS } from '../../data/roadmapData';
 import { TOPICS } from '../../data/topicsData';
 import { getLevelInfo } from '../../utils/level';
@@ -218,7 +219,7 @@ export const Sidebar: React.FC = () => {
                 </span>
                 {!isCollapsed && item.id === 'exam' && (
                   <span className="text-[11px] font-mono tabular-nums text-[var(--text-muted)]">
-                    6 đề
+                    {EXAMS.length} đề
                   </span>
                 )}
               </button>

@@ -1,4 +1,8 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { EXAMS } from '../data/examsData';
+import { TOPICS } from '../data/topicsData';
+
+const TOTAL_EXERCISES = TOPICS.reduce((sum, t) => sum + t.exercises.length, 0);
 
 interface SplashIntroProps {
   doneTopicsCount: number;
@@ -162,7 +166,7 @@ export const SplashIntro: React.FC<SplashIntroProps> = ({
         >
           {hasProgress
             ? `Tiến độ: ${doneTopicsCount}/${totalTopics} dạng · ${xp} XP`
-            : '15 dạng cốt lõi · 97 bài đề cương · 6 đề thật'}
+            : `${TOPICS.length} dạng cốt lõi · ${TOTAL_EXERCISES} bài luyện · ${EXAMS.length} đề thi`}
         </div>
 
         {/* Sweep progress bar */}

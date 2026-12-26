@@ -219,6 +219,49 @@ export const TOPICS: Topic[] = [
           '$I = \\int_2^{+\\infty} \\frac{dx}{x\\ln^2 x} = \\lim_{b\\to+\\infty} \\int_{\\ln 2}^{\\ln b} \\frac{du}{u^2} = \\lim_{b\\to+\\infty} \\left[-\\frac{1}{u}\\right]_{\\ln 2}^{\\ln b} = \\lim_{b\\to+\\infty} \\left(\\frac{1}{\\ln 2} - \\frac{1}{\\ln b}\\right) = \\frac{1}{\\ln 2}$ (hội tụ).\n' +
           '**Kết luận:** Theo tiêu chuẩn tích phân, chuỗi đã cho **hội tụ**.',
       },
+      {
+        title: "Đề cương I.2c-b · Tiêu chuẩn D'Alembert",
+        body: 'Xét sự hội tụ của $\\sum_{n=1}^{\\infty} \\frac{n^n}{4^n n!}$.',
+        hint: "Lập tỷ số $\\frac{a_{n+1}}{a_n}$ và dùng giới hạn $\\lim_{n\\to\\infty}\\left(1 + \\frac{1}{n}\\right)^n = e$.",
+        sol:
+          '**Bước 1:** Chuỗi số dương với $a_n = \\frac{n^n}{4^n n!} > 0$ ($\\forall n \\ge 1$).\n' +
+          "**Bước 2:** Áp dụng tiêu chuẩn D'Alembert:\n" +
+          '$$\\frac{a_{n+1}}{a_n} = \\frac{(n+1)^{n+1}}{4^{n+1}(n+1)!} \\cdot \\frac{4^n n!}{n^n} = \\frac{1}{4}\\left(\\frac{n+1}{n}\\right)^n = \\frac{1}{4}\\left(1 + \\frac{1}{n}\\right)^n.$$\n' +
+          'Suy ra $D = \\lim_{n\\to\\infty} \\frac{a_{n+1}}{a_n} = \\frac{e}{4} < 1$ (vì $e \\approx 2{,}718 < 4$).\n' +
+          '**Kết luận:** Theo tiêu chuẩn D\'Alembert, chuỗi đã cho **hội tụ**.',
+      },
+      {
+        title: 'Đề thi CK 2024.3 (Đ2) · VCB tương đương',
+        body: 'Xét sự hội tụ của $\\sum_{n=1}^{\\infty} \\tan(2^{-n})$.',
+        hint: 'Khi $u \\to 0$, $\\tan u \\sim u$. So sánh với chuỗi cấp số nhân $\\sum 2^{-n}$.',
+        sol:
+          '**Bước 1:** Với mọi $n \\ge 1$, $0 < 2^{-n} \\le \\frac{1}{2} < \\frac{\\pi}{2}$ nên $a_n = \\tan(2^{-n}) > 0$ (chuỗi số dương).\n' +
+          '**Bước 2:** Khi $n \\to \\infty$, $2^{-n} \\to 0$ nên $a_n = \\tan(2^{-n}) \\sim \\frac{1}{2^n}$.\n' +
+          'Chuỗi cấp số nhân $\\sum_{n=1}^{\\infty} \\left(\\frac{1}{2}\\right)^n$ hội tụ (công bội $q = \\frac{1}{2} < 1$).\n' +
+          '**Kết luận:** Theo tiêu chuẩn so sánh 2 (VCB tương đương), chuỗi đã cho **hội tụ**.',
+      },
+      {
+        title: 'Đề thi CK 2023.2 (Đ5) · VCB tương đương',
+        body: 'Xét sự hội tụ của $\\sum_{n=1}^{\\infty} \\frac{\\tan(5/n)}{\\sqrt{n + 1}}$.',
+        hint: 'Dùng $\\tan(5/n) \\sim 5/n$ và $\\sqrt{n+1} \\sim n^{1/2}$ để đưa về chuỗi Riemann.',
+        sol:
+          '**Bước 1:** Với $n \\ge 4$, $0 < \\frac{5}{n} < \\frac{\\pi}{2}$ nên $a_n = \\frac{\\tan(5/n)}{\\sqrt{n + 1}} > 0$ (chuỗi số dương kể từ $n = 4$).\n' +
+          '**Bước 2:** Khi $n \\to \\infty$, $\\tan\\left(\\frac{5}{n}\\right) \\sim \\frac{5}{n}$ và $\\sqrt{n + 1} \\sim n^{1/2}$, suy ra:\n' +
+          '$$a_n \\sim \\frac{5}{n \\cdot n^{1/2}} = \\frac{5}{n^{3/2}}.$$\n' +
+          'Chuỗi Riemann $\\sum_{n=1}^{\\infty} \\frac{1}{n^{3/2}}$ hội tụ (vì $p = \\frac{3}{2} > 1$).\n' +
+          '**Kết luận:** Theo tiêu chuẩn so sánh 2, chuỗi đã cho **hội tụ**.',
+      },
+      {
+        title: 'Đề thi CK 2022.2 (Đ5) · Tiêu chuẩn Cauchy',
+        body: 'Xét sự hội tụ của $\\sum_{n=1}^{\\infty} \\left(\\frac{2n - 1}{2n + 1}\\right)^{n(n + 3)}$.',
+        hint: 'Lấy căn bậc $n$ rồi đưa về dạng $\\left(1 - \\frac{2}{2n+1}\\right)^\\frac{2n+1}{2} \\to e^{-1}$.',
+        sol:
+          '**Bước 1:** Chuỗi số dương ($a_n > 0$ với mọi $n \\ge 1$). Áp dụng tiêu chuẩn Cauchy:\n' +
+          '$$\\sqrt[n]{a_n} = \\left(\\frac{2n - 1}{2n + 1}\\right)^{n + 3} = \\left(1 - \\frac{2}{2n + 1}\\right)^{n + 3} = \\left[\\left(1 - \\frac{2}{2n + 1}\\right)^{-\\frac{2n+1}{2}}\\right]^{-\\frac{2(n + 3)}{2n + 1}}.$$\n' +
+          '**Bước 2:** Khi $n \\to \\infty$, biểu thức trong ngoặc vuông tiến về $e$, số mũ tiến về $-1$, nên:\n' +
+          '$$C = \\lim_{n\\to\\infty} \\sqrt[n]{a_n} = e^{-1} = \\frac{1}{e} < 1.$$\n' +
+          '**Kết luận:** Theo tiêu chuẩn Cauchy, chuỗi đã cho **hội tụ**.',
+      },
     ],
   },
   {
@@ -398,6 +441,56 @@ export const TOPICS: Topic[] = [
           "Do đó $\\sum |a_n|$ hội tụ theo D'Alembert.\n" +
           '**Kết luận:** Chuỗi đã cho **hội tụ tuyệt đối**.',
       },
+      {
+        title: 'Đề thi CK 2024.3 (Đ2) · Chuỗi dấu bất kỳ',
+        body: 'Xét sự hội tụ tuyệt đối, bán hội tụ hay phân kỳ của $\\sum_{n=1}^{\\infty} n^{-3}\\sin n$.',
+        hint: 'Đánh giá trị tuyệt đối $|\\sin n| \\le 1$ để so sánh với chuỗi Riemann.',
+        sol:
+          '**Bước 1:** Xét chuỗi trị tuyệt đối $\\sum_{n=1}^{\\infty} |a_n|$ với $|a_n| = \\frac{|\\sin n|}{n^3}$.\n' +
+          '**Bước 2:** Vì $|\\sin n| \\le 1$ với mọi $n \\ge 1$, ta có $0 \\le |a_n| \\le \\frac{1}{n^3}$.\n' +
+          'Mà chuỗi Riemann $\\sum_{n=1}^{\\infty} \\frac{1}{n^3}$ hội tụ (do $p = 3 > 1$). Theo tiêu chuẩn so sánh 1, chuỗi $\\sum |a_n|$ hội tụ.\n' +
+          '**Kết luận:** Chuỗi đã cho **hội tụ tuyệt đối** (do đó hội tụ).',
+      },
+      {
+        title: 'Đề thi CK 2024.2 (Đ2) · Bán hội tụ (Leibniz)',
+        body: 'Xét sự hội tụ tuyệt đối, bán hội tụ hay phân kỳ của $\\sum_{n=1}^{\\infty} (-1)^n \\frac{\\ln^3 n}{n}$.',
+        hint: 'So sánh $|a_n|$ với $\\frac{1}{n}$ để loại HTTĐ, rồi xét đạo hàm $f(x) = \\frac{\\ln^3 x}{x}$ cho Leibniz.',
+        sol:
+          '**Bước 1 (Xét HTTĐ):** Với $n \\ge 3$ thì $\\ln n > 1 \\Rightarrow |a_n| = \\frac{\\ln^3 n}{n} > \\frac{1}{n}$.\n' +
+          'Vì chuỗi điều hòa $\\sum \\frac{1}{n}$ phân kỳ nên theo TCSS 1, $\\sum |a_n|$ **phân kỳ** (không HTTĐ).\n' +
+          '**Bước 2 (Xét Leibniz):** Đặt $b_n = \\frac{\\ln^3 n}{n} > 0$ ($n \\ge 2$) và $f(x) = \\frac{\\ln^3 x}{x}$:\n' +
+          "• $f'(x) = \\frac{3\\ln^2 x - \\ln^3 x}{x^2} = \\frac{\\ln^2 x(3 - \\ln x)}{x^2} < 0$ với $x > e^3 \\approx 20{,}09$, nên $(b_n)$ giảm kể từ $n \\ge 21$.\n" +
+          "• Dùng L'Hôpital: $\\lim_{x\\to+\\infty} \\frac{\\ln^3 x}{x} = 0$.\n" +
+          'Theo tiêu chuẩn Leibniz, chuỗi gốc hội tụ.\n' +
+          '**Kết luận:** Chuỗi đã cho **bán hội tụ**.',
+      },
+      {
+        title: 'Đề thi CK 2023.2 (Đ5) · Bán hội tụ (Leibniz)',
+        body: 'Xét sự hội tụ tuyệt đối, bán hội tụ hay phân kỳ của $\\sum_{n=1}^{\\infty} (-1)^n \\frac{n + 5}{5n^2 - 1}$.',
+        hint: 'So sánh $|a_n|$ với $\\frac{1}{5n}$ và xét đạo hàm $f(x) = \\frac{x + 5}{5x^2 - 1}$.',
+        sol:
+          '**Bước 1 (Xét HTTĐ):** Với mọi $n \\ge 1$, $|a_n| = \\frac{n + 5}{5n^2 - 1} \\sim \\frac{1}{5n}$.\n' +
+          'Vì chuỗi $\\sum \\frac{1}{n}$ phân kỳ nên theo TCSS 2, $\\sum |a_n|$ **phân kỳ** (không HTTĐ).\n' +
+          '**Bước 2 (Xét Leibniz):** Đặt $b_n = \\frac{n + 5}{5n^2 - 1} > 0$ và $f(x) = \\frac{x + 5}{5x^2 - 1}$:\n' +
+          "• $f'(x) = \\frac{(5x^2 - 1) - 10x(x + 5)}{(5x^2 - 1)^2} = \\frac{-5x^2 - 50x - 1}{(5x^2 - 1)^2} < 0$ với mọi $x \\ge 1$, nên $(b_n)$ giảm.\n" +
+          '• $\\lim_{n\\to\\infty} b_n = 0$.\n' +
+          'Theo tiêu chuẩn Leibniz, chuỗi gốc hội tụ.\n' +
+          '**Kết luận:** Chuỗi đã cho **bán hội tụ**.',
+      },
+      {
+        title: 'Đề thi CK 2022.2 (Đ7) · Tách tổng 2 chuỗi',
+        body: 'Xét sự hội tụ tuyệt đối, bán hội tụ hay phân kỳ của $\\sum_{n=1}^{\\infty} \\frac{(-1)^n n + 1}{n^2 + 1}$.',
+        hint: 'Tách thành tổng hai chuỗi $\\sum (-1)^n\\frac{n}{n^2+1} + \\sum \\frac{1}{n^2+1}$, và chú ý $|a_n| \\ge \\frac{n-1}{n^2+1}$.',
+        sol:
+          '**Bước 1 (Xét HTTĐ):** Với $n \\ge 2$, $|(-1)^n n + 1| \\ge n - 1$, suy ra $|a_n| \\ge \\frac{n - 1}{n^2 + 1} \\sim \\frac{1}{n}$.\n' +
+          'Vì $\\sum \\frac{1}{n}$ phân kỳ nên $\\sum |a_n|$ **phân kỳ** (không HTTĐ).\n' +
+          '**Bước 2 (Xét hội tụ gốc):** Tách số hạng tổng quát:\n' +
+          '$$a_n = \\underbrace{\\frac{(-1)^n n}{n^2 + 1}}_{u_n} + \\underbrace{\\frac{1}{n^2 + 1}}_{v_n}.$$\n' +
+          '• Chuỗi $\\sum u_n$ hội tụ theo Leibniz (vì $f(x) = \\frac{x}{x^2+1}$ có $f\'(x) = \\frac{1-x^2}{(x^2+1)^2} < 0$ với $x > 1$ và $\\lim = 0$).\n' +
+          '• Chuỗi $\\sum v_n$ hội tụ (vì $0 < \\frac{1}{n^2+1} < \\frac{1}{n^2}$, Riemann $p = 2 > 1$).\n' +
+          'Tổng hai chuỗi hội tụ là một chuỗi hội tụ.\n' +
+          '**Kết luận:** Chuỗi đã cho **bán hội tụ**.',
+      },
     ],
   },
   {
@@ -538,6 +631,64 @@ export const TOPICS: Topic[] = [
           '• **Tại $x = \\pm 3$:** $|u_n| = \\frac{3^n}{2^n + 3^n} = \\frac{1}{(2/3)^n + 1} \\xrightarrow{n\\to\\infty} 1 \\ne 0$.\n' +
           'Vi phạm điều kiện cần nên chuỗi **phân kỳ** tại cả $x = 3$ và $x = -3$.\n' +
           '**Kết luận:** Miền hội tụ là $D = (-3; 3)$.',
+      },
+      {
+        title: 'Đề cương I.3m · Miền hội tụ',
+        body: 'Tìm miền hội tụ của $\\sum_{n=1}^{\\infty} \\frac{n^2}{1 + n^3} x^n$.',
+        hint: 'Tìm $R = 1$, rồi xét riêng hai đầu mút $x = 1$ (so sánh $\\frac{1}{n}$) và $x = -1$ (Leibniz).',
+        sol:
+          '**Bước 1 (Bán kính hội tụ):** Đặt $a_n = \\frac{n^2}{1 + n^3}$. Tính $R = \\lim_{n\\to\\infty} \\left|\\frac{a_n}{a_{n+1}}\\right| = \\lim_{n\\to\\infty} \\frac{n^2[1+(n+1)^3]}{(1+n^3)(n+1)^2} = 1$.\n' +
+          'Khoảng hội tụ là $(-1; 1)$.\n' +
+          '**Bước 2 (Xét đầu mút):**\n' +
+          '• Tại $x = 1$: chuỗi $\\sum_{n=1}^{\\infty} \\frac{n^2}{1 + n^3}$ có $\\frac{n^2}{1 + n^3} \\sim \\frac{1}{n}$ nên **phân kỳ**.\n' +
+          "• Tại $x = -1$: chuỗi đan dấu $\\sum_{n=1}^{\\infty} (-1)^n \\frac{n^2}{1 + n^3}$. Hàm $f(x) = \\frac{x^2}{1+x^3}$ có $f'(x) = \\frac{x(2-x^3)}{(1+x^3)^2} < 0$ với $x > \\sqrt[3]{2}$, và $\\lim = 0 \\Rightarrow$ **hội tụ** theo Leibniz.\n" +
+          '**Kết luận:** Miền hội tụ là $D = [-1;\\, 1)$.',
+      },
+      {
+        title: 'Đề thi CK 2024.3 (Đ2) · Chuỗi lũy thừa chẵn',
+        body: 'Tìm miền hội tụ của $\\sum_{n=1}^{\\infty} \\frac{n^2 x^{2n}}{9^n}$.',
+        hint: "Đặt $t = x^2$ hoặc dùng trực tiếp D'Alembert $\\lim |u_{n+1}/u_n| < 1$.",
+        sol:
+          '**Bước 1:** Với $x \\ne 0$, đặt $u_n(x) = \\frac{n^2 x^{2n}}{9^n}$. Áp dụng D\'Alembert:\n' +
+          '$$\\lim_{n\\to\\infty} \\left|\\frac{u_{n+1}(x)}{u_n(x)}\\right| = \\lim_{n\\to\\infty} \\frac{(n+1)^2}{n^2} \\cdot \\frac{x^2}{9} = \\frac{x^2}{9}.$$\n' +
+          'Chuỗi hội tụ khi $\\frac{x^2}{9} < 1 \\iff -3 < x < 3$ (và hiển nhiên hội tụ tại $x = 0$), phân kỳ khi $|x| > 3$.\n' +
+          '**Bước 2 (Xét đầu mút $x = \\pm 3$):** Chuỗi trở thành $\\sum_{n=1}^{\\infty} n^2$. Vì $\\lim_{n\\to\\infty} n^2 = +\\infty \\ne 0$ nên chuỗi **phân kỳ**.\n' +
+          '**Kết luận:** Miền hội tụ là $D = (-3;\\, 3)$.',
+      },
+      {
+        title: 'Đề thi CK 2023.2 (Đ5) · Miền hội tụ',
+        body: 'Tìm miền hội tụ của $\\sum_{n=1}^{\\infty} \\frac{5^n}{(2023n - 5)^2} x^{n+1}$.',
+        hint: 'Đưa nhân tử $x$ ra ngoài, tìm $R = \\frac{1}{5}$. Cả hai đầu mút đều hội tụ tuyệt đối theo Riemann $p = 2$.',
+        sol:
+          '**Bước 1:** Tách $x$ ra ngoài: $x\\sum_{n=1}^{\\infty} \\frac{5^n}{(2023n - 5)^2} x^n$. Tính bán kính hội tụ:\n' +
+          '$$R = \\lim_{n\\to\\infty} \\left|\\frac{a_n}{a_{n+1}}\\right| = \\frac{1}{5}\\lim_{n\\to\\infty} \\left(\\frac{2023(n+1) - 5}{2023n - 5}\\right)^2 = \\frac{1}{5}.$$\n' +
+          'Khoảng hội tụ: $\\left(-\\frac{1}{5};\\, \\frac{1}{5}\\right)$.\n' +
+          '**Bước 2 (Xét hai đầu mút $x = \\pm \\frac{1}{5}$):** Ta có $|u_n| = \\frac{1}{5(2023n - 5)^2} \\sim \\frac{1}{5\\cdot 2023^2 \\cdot n^2}$.\n' +
+          'Vì chuỗi Riemann $\\sum \\frac{1}{n^2}$ hội tụ ($p = 2 > 1$) nên chuỗi **hội tụ tuyệt đối** tại cả hai đầu mút.\n' +
+          '**Kết luận:** Miền hội tụ là $D = \\left[-\\frac{1}{5};\\, \\frac{1}{5}\\right]$.',
+      },
+      {
+        title: 'Đề thi CK 2023.1 (Đ2) · Lũy thừa bậc $3n$',
+        body: 'Tìm miền hội tụ của $\\sum_{n=1}^{\\infty} \\frac{(3x + 1)^{3n}}{9^n \\sqrt{3n + 1}}$.',
+        hint: 'Đặt $X = \\frac{(3x+1)^3}{9}$, tìm $R = 1$, xét $X = \\pm 1$ rồi lấy căn bậc 3.',
+        sol:
+          '**Bước 1:** Đặt $X = \\frac{(3x + 1)^3}{9}$. Chuỗi trở thành $\\sum_{n=1}^{\\infty} \\frac{X^n}{\\sqrt{3n + 1}}$, có $R = \\lim_{n\\to\\infty} \\sqrt{\\frac{3n + 4}{3n + 1}} = 1$.\n' +
+          '**Bước 2 (Xét đầu mút $X = \\pm 1$):**\n' +
+          '• Tại $X = 1$: $\\sum \\frac{1}{\\sqrt{3n+1}}$ phân kỳ (so sánh $\\frac{1}{\\sqrt{n}}, p = \\frac{1}{2} < 1$).\n' +
+          '• Tại $X = -1$: $\\sum \\frac{(-1)^n}{\\sqrt{3n+1}}$ hội tụ theo tiêu chuẩn Leibniz.\n' +
+          '**Bước 3 (Trả về $x$):** $-1 \\le \\frac{(3x + 1)^3}{9} < 1 \\iff -9 \\le (3x + 1)^3 < 9 \\iff -\\sqrt[3]{9} \\le 3x + 1 < \\sqrt[3]{9}$.\n' +
+          '**Kết luận:** Miền hội tụ là $D = \\left[\\frac{-1 - \\sqrt[3]{9}}{3};\\, \\frac{\\sqrt[3]{9} - 1}{3}\\right)$.',
+      },
+      {
+        title: 'Đề thi CK 2021.2 (Đ5) · Chuỗi lũy thừa theo $\\tan x$',
+        body: 'Tìm miền hội tụ của $\\sum_{n=1}^{\\infty} \\sqrt{2n + 2021}\\,\\tan^n x$.',
+        hint: 'Đặt $X = \\tan x$, nhớ điều kiện xác định $x \\ne \\frac{\\pi}{2} + k\\pi$ và xét $X = \\pm 1$.',
+        sol:
+          '**Bước 1:** Điều kiện xác định: $x \\ne \\frac{\\pi}{2} + k\\pi$ ($k \\in \\mathbb{Z}$). Đặt $X = \\tan x$.\n' +
+          'Chuỗi $\\sum_{n=1}^{\\infty} \\sqrt{2n + 2021}\\,X^n$ có bán kính hội tụ $R = \\lim_{n\\to\\infty} \\sqrt{\\frac{2n + 2021}{2n + 2023}} = 1$.\n' +
+          '**Bước 2 (Xét $X = \\pm 1$):** $|u_n| = \\sqrt{2n + 2021} \\to +\\infty \\ne 0$ (vi phạm điều kiện cần) $\\Rightarrow$ phân kỳ cả hai đầu mút.\n' +
+          '**Bước 3 (Trả về $x$):** $-1 < \\tan x < 1 \\iff -\\frac{\\pi}{4} + k\\pi < x < \\frac{\\pi}{4} + k\\pi$ ($k \\in \\mathbb{Z}$).\n' +
+          '**Kết luận:** Miền hội tụ là $D = \\bigcup_{k\\in\\mathbb{Z}} \\left(-\\frac{\\pi}{4} + k\\pi;\\, \\frac{\\pi}{4} + k\\pi\\right)$.',
       },
     ],
   },
@@ -718,6 +869,65 @@ export const TOPICS: Topic[] = [
           'Giao miền hội tụ: $|t| < 1 \\iff |x-2| < 1 \\iff 1 < x < 3$.\n' +
           '**Kết luận:** $f(x) = \\frac{1}{4}\\sum_{n=0}^{\\infty} (-1)^n\\left(1 - \\frac{1}{5^{n+1}}\\right)(x-2)^n$, hội tụ khi $x \\in (1; 3)$.',
       },
+      {
+        title: 'Đề cương I.6h · Maclaurin (Logarit)',
+        body: 'Khai triển Maclaurin hàm $f(x) = x\\ln(x + 2)$ và nêu miền hội tụ.',
+        hint: 'Đặt nhân tử $2$ trong logarit: $\\ln(x + 2) = \\ln 2 + \\ln\\left(1 + \\frac{x}{2}\\right)$.',
+        sol:
+          '**Bước 1:** Với $x > -2$, tách $\\ln(x + 2) = \\ln\\left[2\\left(1 + \\frac{x}{2}\\right)\\right] = \\ln 2 + \\ln\\left(1 + \\frac{x}{2}\\right)$.\n' +
+          '**Bước 2:** Áp dụng $\\ln(1 + u) = \\sum_{n=1}^{\\infty} \\frac{(-1)^{n-1}}{n} u^n$ (hội tụ với $-1 < u \\le 1$), thay $u = \\frac{x}{2}$:\n' +
+          '$$\\ln\\left(1 + \\frac{x}{2}\\right) = \\sum_{n=1}^{\\infty} \\frac{(-1)^{n-1}}{n \\cdot 2^n} x^n, \\quad -2 < x \\le 2.$$\n' +
+          '**Bước 3:** Nhân hai vế với $x$ và cộng $x\\ln 2$:\n' +
+          '$$f(x) = x\\ln 2 + \\sum_{n=1}^{\\infty} \\frac{(-1)^{n-1}}{n \\cdot 2^n} x^{n+1}, \\quad x \\in (-2;\\, 2].$$\n' +
+          '**Kết luận:** $f(x) = x\\ln 2 + \\sum_{n=1}^{\\infty} \\frac{(-1)^{n-1}}{n \\cdot 2^n} x^{n+1}$, miền hội tụ $(-2;\\, 2]$.',
+      },
+      {
+        title: 'Đề thi CK 2024.3 (Đ2) · Maclaurin lượng giác',
+        body: 'Khai triển Maclaurin hàm $y = x^2 \\cos(3x)$ và nêu miền hội tụ.',
+        hint: 'Thay $u = 3x$ vào khai triển chuẩn $\\cos u = \\sum_{n=0}^{\\infty} \\frac{(-1)^n}{(2n)!} u^{2n}$.',
+        sol:
+          '**Bước 1:** Dùng khai triển chuẩn $\\cos u = \\sum_{n=0}^{\\infty} \\frac{(-1)^n}{(2n)!} u^{2n}$, đúng với mọi $u \\in \\mathbb{R}$.\n' +
+          '**Bước 2:** Thay $u = 3x$: $\\cos(3x) = \\sum_{n=0}^{\\infty} \\frac{(-1)^n 9^n}{(2n)!} x^{2n}$ ($\\forall x \\in \\mathbb{R}$).\n' +
+          '**Bước 3:** Nhân hai vế với $x^2$:\n' +
+          '**Kết luận:** $y = \\sum_{n=0}^{\\infty} \\frac{(-1)^n 9^n}{(2n)!} x^{2n+2}$, miền hội tụ $\\mathbb{R}$.',
+      },
+      {
+        title: 'Đề thi CK 2024.2 (Đ2) · Taylor quanh $x_0 = 1$',
+        body: 'Khai triển Taylor hàm $y = \\frac{1}{x^2 + 4x + 3}$ trong lân cận $x_0 = 1$ và tìm miền hội tụ.',
+        hint: 'Phân tích $\\frac{1}{2}\\left(\\frac{1}{x+1} - \\frac{1}{x+3}\\right)$ rồi đặt $t = x - 1$.',
+        sol:
+          '**Bước 1:** Phân tích phân thức: $y = \\frac{1}{(x + 1)(x + 3)} = \\frac{1}{2}\\left(\\frac{1}{x + 1} - \\frac{1}{x + 3}\\right)$.\n' +
+          '**Bước 2:** Đặt $t = x - 1 \\Rightarrow x = t + 1$:\n' +
+          '$$y = \\frac{1}{2}\\left(\\frac{1}{2 + t} - \\frac{1}{4 + t}\\right) = \\frac{1}{2}\\left(\\frac{1}{2}\\cdot\\frac{1}{1 + t/2} - \\frac{1}{4}\\cdot\\frac{1}{1 + t/4}\\right).$$\n' +
+          '**Bước 3:** Áp dụng $\\frac{1}{1 + u} = \\sum_{n=0}^{\\infty} (-1)^n u^n$ ($|u| < 1$):\n' +
+          '• $\\frac{1}{2(1+t/2)} = \\sum_{n=0}^{\\infty} \\frac{(-1)^n}{2^{n+1}} t^n$, $|t| < 2$.\n' +
+          '• $\\frac{1}{4(1+t/4)} = \\sum_{n=0}^{\\infty} \\frac{(-1)^n}{4^{n+1}} t^n$, $|t| < 4$.\n' +
+          'Giao miền: $|t| < 2 \\iff |x - 1| < 2 \\iff -1 < x < 3$.\n' +
+          '**Kết luận:** $y = \\sum_{n=0}^{\\infty} \\frac{(-1)^n}{2}\\left(\\frac{1}{2^{n+1}} - \\frac{1}{4^{n+1}}\\right)(x - 1)^n$, miền hội tụ $(-1;\\, 3)$.',
+      },
+      {
+        title: 'Đề thi CK 2023.2 (Đ5) · Maclaurin hàm mũ',
+        body: 'Khai triển Maclaurin hàm $f(x) = \\frac{(1 - e^{5x})^2}{e^{5x}}$ và nêu miền hội tụ.',
+        hint: 'Rút gọn tử mẫu thành $e^{-5x} + e^{5x} - 2$ để các số hạng bậc lẻ tự triệt tiêu.',
+        sol:
+          '**Bước 1:** Khai triển tử số và chia $e^{5x}$:\n' +
+          '$$f(x) = \\frac{1 - 2e^{5x} + e^{10x}}{e^{5x}} = e^{-5x} + e^{5x} - 2.$$\n' +
+          '**Bước 2:** Dùng $e^u = \\sum_{k=0}^{\\infty} \\frac{u^k}{k!}$ ($\\forall u \\in \\mathbb{R}$):\n' +
+          '$$e^{5x} + e^{-5x} = \\sum_{k=0}^{\\infty} \\frac{5^k + (-5)^k}{k!} x^k = 2 + \\sum_{n=1}^{\\infty} \\frac{2\\cdot 25^n}{(2n)!} x^{2n}.$$\n' +
+          '**Bước 3:** Trừ $2$ đi, số hạng $n = 0$ triệt tiêu.\n' +
+          '**Kết luận:** $f(x) = \\sum_{n=1}^{\\infty} \\frac{2\\cdot 25^n}{(2n)!} x^{2n}$, miền hội tụ $\\mathbb{R}$.',
+      },
+      {
+        title: 'Đề thi CK 2022.2 (Đ5) · Maclaurin phân thức',
+        body: 'Khai triển Maclaurin hàm $f(x) = \\frac{1}{x^2 - 7x + 12}$ và nêu miền hội tụ.',
+        hint: 'Tách thành $\\frac{1}{3 - x} - \\frac{1}{4 - x}$ rồi đưa về $\\frac{1}{1 - u}$.',
+        sol:
+          '**Bước 1:** $f(x) = \\frac{1}{(x - 3)(x - 4)} = \\frac{1}{x - 4} - \\frac{1}{x - 3} = \\frac{1}{3 - x} - \\frac{1}{4 - x}$.\n' +
+          '**Bước 2:** Đưa về dạng chuẩn $\\frac{1}{1 - u} = \\sum_{n=0}^{\\infty} u^n$ ($|u| < 1$):\n' +
+          '$$f(x) = \\frac{1}{3}\\cdot\\frac{1}{1 - x/3} - \\frac{1}{4}\\cdot\\frac{1}{1 - x/4} = \\sum_{n=0}^{\\infty} \\frac{x^n}{3^{n+1}} - \\sum_{n=0}^{\\infty} \\frac{x^n}{4^{n+1}}.$$\n' +
+          'Giao miền hội tụ: $|x| < 3$ và $|x| < 4 \\Rightarrow |x| < 3$.\n' +
+          '**Kết luận:** $f(x) = \\sum_{n=0}^{\\infty} \\left(\\frac{1}{3^{n+1}} - \\frac{1}{4^{n+1}}\\right) x^n$, miền hội tụ $(-3;\\, 3)$.',
+      },
     ],
   },
   {
@@ -849,6 +1059,78 @@ export const TOPICS: Topic[] = [
           'Thay cận (lưu ý $\\int_0^\\pi \\cos nx\\,dx = 0$ với $n \\ge 1$):\n' +
           '$b_n = \\frac{2}{\\pi}\\left[-\\frac{(\\pi-1)(-1)^n}{n} - \\frac{1}{n}\\right] = \\frac{2\\left[(1-\\pi)(-1)^n - 1\\right]}{\\pi n}$.\n' +
           '**Kết luận:** $f(x) = \\frac{2}{\\pi}\\sum_{n=1}^{\\infty} \\frac{(1-\\pi)(-1)^n - 1}{n}\\sin(nx)$ (với $x \\in (0; \\pi)$).',
+      },
+      {
+        title: 'Đề cương I.8.1a · Sóng vuông chu kỳ $T = 4$',
+        body: 'Khai triển Fourier hàm tuần hoàn chu kỳ $T = 4$ xác định bởi $f(x) = \\begin{cases} 4, & 0 < x < 2 \\\\ -4, & 2 < x < 4 \\end{cases}$ và nêu giá trị chuỗi tại điểm gián đoạn.',
+        hint: 'Nửa chu kỳ $l = 2$. Hàm mở rộng lẻ trên $(-2; 2)$ nên $a_0 = a_n = 0$.',
+        sol:
+          '**Bước 1:** Với $T = 4 \\Rightarrow l = 2$. Do tính tuần hoàn, trên $(-2; 0)$ ta có $f(x) = -4$, nên $f(x)$ là **hàm lẻ** trên $(-2; 2) \\Rightarrow a_0 = a_n = 0$.\n' +
+          '**Bước 2 (Tính $b_n$):**\n' +
+          '$$b_n = \\frac{2}{2}\\int_0^2 4\\sin\\frac{n\\pi x}{2}\\,dx = \\left[-\\frac{8}{n\\pi}\\cos\\frac{n\\pi x}{2}\\right]_0^2 = \\frac{8\\left(1 - (-1)^n\\right)}{n\\pi}.$$\n' +
+          'Với $n$ chẵn: $b_n = 0$; với $n = 2k + 1$ ($k \\ge 0$): $b_{2k+1} = \\frac{16}{(2k + 1)\\pi}$.\n' +
+          '**Bước 3 (Dirichlet):** Tại các điểm gián đoạn $x = 2k$ ($k \\in \\mathbb{Z}$), chuỗi hội tụ về $\\frac{4 + (-4)}{2} = 0$.\n' +
+          '**Kết luận:** $f(x) \\sim \\frac{16}{\\pi}\\sum_{k=0}^{\\infty} \\frac{1}{2k + 1}\\sin\\frac{(2k + 1)\\pi x}{2}$; tại $x = 2k$ tổng bằng $0$.',
+      },
+      {
+        title: 'Đề cương I.8.1c · Hàm dấu chu kỳ $2\\pi$',
+        body: 'Khai triển Fourier hàm tuần hoàn chu kỳ $T = 2\\pi$: $f(x) = \\begin{cases} 1, & -\\pi \\le x < 0 \\\\ -1, & 0 \\le x < \\pi \\end{cases}$ và nêu giá trị chuỗi tại $x = k\\pi$.',
+        hint: 'Hàm lẻ trên $(-\\pi; \\pi)$ (trừ $x=0$), nên $a_0 = a_n = 0$, chỉ tính $b_n$.',
+        sol:
+          '**Bước 1:** Trên $(-\\pi; 0)$ và $(0; \\pi)$, $f(-x) = -f(x)$ (hàm lẻ) nên $a_0 = a_n = 0$.\n' +
+          '**Bước 2 (Tính $b_n$):**\n' +
+          '$$b_n = \\frac{2}{\\pi}\\int_0^\\pi (-1)\\sin(nx)\\,dx = \\left[\\frac{2}{n\\pi}\\cos(nx)\\right]_0^\\pi = \\frac{2\\left((-1)^n - 1\\right)}{n\\pi}.$$\n' +
+          'Với $n$ chẵn: $b_n = 0$; với $n = 2k + 1$: $b_{2k+1} = -\\frac{4}{(2k + 1)\\pi}$.\n' +
+          '**Bước 3 (Dirichlet):** Tại các điểm gián đoạn $x = k\\pi$ ($k \\in \\mathbb{Z}$), chuỗi hội tụ về $\\frac{1 + (-1)}{2} = 0$.\n' +
+          '**Kết luận:** $f(x) \\sim -\\frac{4}{\\pi}\\sum_{k=0}^{\\infty} \\frac{\\sin[(2k + 1)x]}{2k + 1}$; tại $x = k\\pi$ tổng bằng $0$.',
+      },
+      {
+        title: 'Đề thi CK 2023.2 (Đ2) · Mở rộng theo cos',
+        body: 'Khai triển hàm $f(x) = \\sin 3x$ trên $(0; \\pi)$ thành chuỗi Fourier chỉ chứa hàm $\\cos$.',
+        hint: 'Mở rộng chẵn ($b_n = 0$), dùng công thức tích thành tổng $\\sin 3x\\cos nx = \\frac{1}{2}[\\sin(3+n)x + \\sin(3-n)x]$, chú ý xét riêng $n = 3$.',
+        sol:
+          '**Bước 1:** Mở rộng chẵn chu kỳ $2\\pi$ ($l = \\pi$), suy ra $b_n = 0$.\n' +
+          '**Bước 2 (Tính $a_0$):** $a_0 = \\frac{2}{\\pi}\\int_0^\\pi \\sin 3x\\,dx = \\frac{2}{\\pi}\\left[-\\frac{\\cos 3x}{3}\\right]_0^\\pi = \\frac{4}{3\\pi} \\Rightarrow \\frac{a_0}{2} = \\frac{2}{3\\pi}$.\n' +
+          '**Bước 3 (Tính $a_n$):**\n' +
+          '• Với $n = 3$: $a_3 = \\frac{2}{\\pi}\\int_0^\\pi \\sin 3x\\cos 3x\\,dx = \\frac{1}{\\pi}\\int_0^\\pi \\sin 6x\\,dx = 0$.\n' +
+          '• Với $n \\ne 3$: $a_n = \\frac{1}{\\pi}\\int_0^\\pi [\\sin(3 + n)x + \\sin(3 - n)x]\\,dx = \\frac{1}{\\pi}\\left[\\frac{1 - (-1)^{3+n}}{3 + n} + \\frac{1 - (-1)^{3-n}}{3 - n}\\right]$.\n' +
+          'Khi $n$ lẻ: $a_n = 0$. Khi $n = 2k$ ($k \\ge 1$): $a_{2k} = \\frac{2}{\\pi}\\left(\\frac{1}{3 + 2k} + \\frac{1}{3 - 2k}\\right) = \\frac{12}{\\pi(9 - 4k^2)}$.\n' +
+          '**Kết luận:** $\\sin 3x = \\frac{2}{3\\pi} + \\sum_{k=1}^{\\infty} \\frac{12}{\\pi(9 - 4k^2)}\\cos(2kx)$ với $x \\in (0; \\pi)$.',
+      },
+      {
+        title: 'Đề thi CK 2021.2 (Đ5) · Chu kỳ $2\\pi$',
+        body: 'Khai triển Fourier hàm $f(x) = \\pi - 2x$ trên $(-\\pi; \\pi)$, tuần hoàn chu kỳ $2\\pi$.',
+        hint: 'Tách phần hằng $\\pi$ (đi thẳng vào $a_0/2$) và phần lẻ $-2x$ (chỉ sinh $b_n$).',
+        sol:
+          '**Bước 1:** Vì $g(x) = -2x$ là hàm lẻ trên $(-\\pi; \\pi)$, ta có $a_n = 0$ ($\\forall n \\ge 1$) và:\n' +
+          '$$a_0 = \\frac{1}{\\pi}\\int_{-\\pi}^\\pi (\\pi - 2x)\\,dx = 2\\pi \\Rightarrow \\frac{a_0}{2} = \\pi.$$\n' +
+          '**Bước 2 (Tính $b_n$):** Tích phân từng phần:\n' +
+          '$$b_n = \\frac{2}{\\pi}\\int_0^\\pi (-2x)\\sin(nx)\\,dx = -\\frac{4}{\\pi}\\left[\\left.-\\frac{x\\cos nx}{n}\\right|_0^\\pi + \\frac{1}{n}\\int_0^\\pi \\cos(nx)\\,dx\\right] = \\frac{4(-1)^n}{n}.$$\n' +
+          '**Kết luận:** $f(x) \\sim \\pi + 4\\sum_{n=1}^{\\infty} \\frac{(-1)^n}{n}\\sin(nx)$ với $x \\in (-\\pi; \\pi)$.',
+      },
+      {
+        title: 'Đề thi CK 2017.2 (Đ1) · Hàm chẵn chu kỳ $2\\pi$',
+        body: 'Khai triển Fourier hàm tuần hoàn $T = 2\\pi$: $f(x) = \\begin{cases} 1 + x, & -\\pi \\le x \\le 0 \\\\ 1 - x, & 0 < x < \\pi \\end{cases}$.',
+        hint: 'Nhận xét $f(x) = 1 - |x|$ là hàm chẵn trên $[-\\pi; \\pi]$ nên $b_n = 0$.',
+        sol:
+          '**Bước 1:** Hàm $f(x) = 1 - |x|$ là **hàm chẵn** trên $[-\\pi; \\pi] \\Rightarrow b_n = 0$.\n' +
+          '**Bước 2 (Tính $a_0$):** $a_0 = \\frac{2}{\\pi}\\int_0^\\pi (1 - x)\\,dx = \\frac{2}{\\pi}\\left(\\pi - \\frac{\\pi^2}{2}\\right) = 2 - \\pi \\Rightarrow \\frac{a_0}{2} = 1 - \\frac{\\pi}{2}$.\n' +
+          '**Bước 3 (Tính $a_n$):** Vì $\\int_0^\\pi \\cos(nx)\\,dx = 0$ ($n \\ge 1$), tích phân từng phần:\n' +
+          '$$a_n = -\\frac{2}{\\pi}\\int_0^\\pi x\\cos(nx)\\,dx = -\\frac{2}{\\pi}\\left[\\frac{x\\sin nx}{n} + \\frac{\\cos nx}{n^2}\\right]_0^\\pi = \\frac{2\\left(1 - (-1)^n\\right)}{\\pi n^2}.$$\n' +
+          'Với $n$ chẵn: $a_n = 0$; với $n = 2k + 1$: $a_{2k+1} = \\frac{4}{\\pi(2k + 1)^2}$.\n' +
+          '**Kết luận:** $f(x) = 1 - \\frac{\\pi}{2} + \\frac{4}{\\pi}\\sum_{k=0}^{\\infty} \\frac{\\cos[(2k + 1)x]}{(2k + 1)^2}$ (liên tục nên đúng $\\forall x \\in [-\\pi; \\pi]$).',
+      },
+      {
+        title: 'Đề thi CK 2016.3 (Đ1) · Mở rộng theo sin + Dirichlet',
+        body: 'Khai triển $f(x) = \\begin{cases} 1, & 0 \\le x \\le \\frac{\\pi}{2} \\\\ 2, & \\frac{\\pi}{2} < x \\le \\pi \\end{cases}$ thành chuỗi Fourier chỉ chứa hàm $\\sin$ trên $[0; \\pi]$ và nêu tổng tại $x = \\frac{\\pi}{2}$.',
+        hint: 'Mở rộng lẻ chu kỳ $2\\pi$ ($a_0 = a_n = 0$), tách tích phân tính $b_n$ tại $\\frac{\\pi}{2}$.',
+        sol:
+          '**Bước 1:** Mở rộng lẻ chu kỳ $2\\pi$ ($l = \\pi$), suy ra $a_0 = a_n = 0$.\n' +
+          '**Bước 2 (Tính $b_n$):**\n' +
+          '$$b_n = \\frac{2}{\\pi}\\left(\\int_0^{\\pi/2} \\sin(nx)\\,dx + 2\\int_{\\pi/2}^\\pi \\sin(nx)\\,dx\\right) = \\frac{2}{\\pi n}\\left[\\left(1 - \\cos\\frac{n\\pi}{2}\\right) + 2\\left(\\cos\\frac{n\\pi}{2} - (-1)^n\\right)\\right].$$\n' +
+          'Rút gọn: $b_n = \\frac{2}{\\pi n}\\left(1 + \\cos\\frac{n\\pi}{2} - 2(-1)^n\\right)$.\n' +
+          '**Bước 3 (Dirichlet tại $x = \\frac{\\pi}{2}$):** $S\\left(\\frac{\\pi}{2}\\right) = \\frac{f(\\frac{\\pi}{2}^-) + f(\\frac{\\pi}{2}^+)}{2} = \\frac{1 + 2}{2} = \\frac{3}{2}$.\n' +
+          '**Kết luận:** $f(x) \\sim \\sum_{n=1}^{\\infty} \\frac{2}{\\pi n}\\left(1 + \\cos\\frac{n\\pi}{2} - 2(-1)^n\\right)\\sin(nx)$; tại $x = \\frac{\\pi}{2}$ tổng bằng $\\frac{3}{2}$.',
       },
     ],
   },
@@ -1024,6 +1306,64 @@ export const TOPICS: Topic[] = [
           '$\\sqrt{1+8} + \\ln 1 + \\frac{1}{2} = C \\Rightarrow C = 3 + 0 + \\frac{1}{2} = \\frac{7}{2}$.\n' +
           '**Kết luận:** Nghiệm riêng là $\\sqrt{1+x^2} + \\ln y + \\frac{y^2}{2} = \\frac{7}{2}$ ($y > 0$).',
       },
+      {
+        title: 'Đề cương II.2.1f · Đưa về phân ly',
+        body: "Giải phương trình vi phân $y'(2x + y) = 1$.",
+        hint: "Đặt $u = 2x + y \\Rightarrow u' = 2 + y'$, hoặc đảo biến xem $x$ là hàm theo $y$.",
+        sol:
+          "**Bước 1 (Đổi biến):** Đặt $u = 2x + y \\Rightarrow u' = 2 + y' \\Rightarrow y' = u' - 2$. Thay vào PT:\n" +
+          "$$(u' - 2)u = 1 \\iff uu' = 2u + 1.$$\n" +
+          '**Bước 2 (Xét nghiệm kỳ dị & tách biến):** Nếu $2u + 1 = 0 \\iff 2x + y = -\\frac{1}{2}$ thì thỏa mãn PT (nghiệm kỳ dị).\n' +
+          'Với $2u + 1 \\ne 0$, tách biến:\n' +
+          '$$\\frac{u\\,du}{2u + 1} = dx \\iff \\left(\\frac{1}{2} - \\frac{1}{2(2u + 1)}\\right)du = dx.$$\n' +
+          'Tích phân: $\\frac{1}{2}u - \\frac{1}{4}\\ln|2u + 1| = x + C_1 \\iff 2u - 4x - \\ln|2u + 1| = 4C_1$.\n' +
+          'Thay $u = 2x + y$ (nên $2u - 4x = 2y$): $2y - \\ln|4x + 2y + 1| = C_2 \\iff 4x + 2y + 1 = Ce^{2y}$ ($C \\ne 0$).\n' +
+          '**Kết luận:** Nghiệm tổng quát (gộp cả nghiệm kỳ dị với $C = 0$): $4x + 2y + 1 = Ce^{2y}$ ($C \\in \\mathbb{R}$).',
+      },
+      {
+        title: 'Đề thi CK 2024.3 (Đ2) · Phân ly có căn',
+        body: "Giải phương trình vi phân $yy' = 4x\\sqrt{y^2 + 5}$.",
+        hint: 'Vì $y^2 + 5 > 0$, chia trực tiếp cho $\\sqrt{y^2 + 5}$ và nhận xét $d(y^2 + 5) = 2y\\,dy$.',
+        sol:
+          '**Bước 1:** Vì $\\sqrt{y^2 + 5} > 0$ với mọi $y \\in \\mathbb{R}$, tách biến an toàn (không có nghiệm kỳ dị):\n' +
+          '$$\\frac{2y\\,dy}{2\\sqrt{y^2 + 5}} = 4x\\,dx \\iff \\frac{d(y^2 + 5)}{2\\sqrt{y^2 + 5}} = 4x\\,dx.$$\n' +
+          '**Bước 2:** Lấy nguyên hàm hai vế:\n' +
+          '$$\\sqrt{y^2 + 5} = 2x^2 + C \\quad (2x^2 + C \\ge \\sqrt{5}).$$\n' +
+          '**Kết luận:** $y^2 = (2x^2 + C)^2 - 5$ trên miền $2x^2 + C \\ge \\sqrt{5}$.',
+      },
+      {
+        title: 'Đề thi CK 2023.3 (Đ2) · Phân ly hàm mũ',
+        body: 'Giải phương trình vi phân $e^{-\\sin x}\\,dy = (y + 1)\\cos x\\,dx$.',
+        hint: 'Đừng quên xét riêng nghiệm kỳ dị $y = -1$ trước khi chia cho $y + 1$.',
+        sol:
+          '**Bước 1 (Xét nghiệm kỳ dị):** Kiểm tra $y \\equiv -1$: hai vế đều bằng $0 \\Rightarrow y = -1$ là một nghiệm.\n' +
+          '**Bước 2 (Tách biến với $y \\ne -1$):** Nhân hai vế với $e^{\\sin x}$ và chia cho $y + 1$:\n' +
+          '$$\\frac{dy}{y + 1} = e^{\\sin x}\\cos x\\,dx = e^{\\sin x}\\,d(\\sin x).$$\n' +
+          'Tích phân hai vế: $\\ln|y + 1| = e^{\\sin x} + C_1 \\iff y + 1 = Ce^{e^{\\sin x}}$ ($C \\ne 0$).\n' +
+          '**Kết luận:** Gộp cả $y = -1$ (ứng với $C = 0$): $y = Ce^{e^{\\sin x}} - 1$ ($C \\in \\mathbb{R}$).',
+      },
+      {
+        title: 'Đề thi CK 2017.2 (Đ5) · Phân ly cơ bản',
+        body: 'Giải phương trình vi phân $2y(x^2 + 4)\\,dy = (y^2 + 1)\\,dx$.',
+        hint: 'Nhớ công thức nguyên hàm $\\int \\frac{dx}{x^2 + a^2} = \\frac{1}{a}\\arctan\\frac{x}{a} + C$.',
+        sol:
+          '**Bước 1:** Vì $x^2 + 4 > 0$ và $y^2 + 1 > 0$ với mọi $x, y \\in \\mathbb{R}$, tách biến:\n' +
+          '$$\\frac{2y\\,dy}{y^2 + 1} = \\frac{dx}{x^2 + 4}.$$\n' +
+          '**Bước 2:** Lấy nguyên hàm hai vế:\n' +
+          '$$\\int \\frac{d(y^2 + 1)}{y^2 + 1} = \\int \\frac{dx}{x^2 + 2^2} \\Rightarrow \\ln(y^2 + 1) = \\frac{1}{2}\\arctan\\frac{x}{2} + C.$$\n' +
+          '**Kết luận:** Tích phân tổng quát là $\\ln(y^2 + 1) = \\frac{1}{2}\\arctan\\frac{x}{2} + C$ ($C \\in \\mathbb{R}$).',
+      },
+      {
+        title: 'Đề thi CK 2016.1 (Đ2) · Đưa về phân ly (ĐK đầu)',
+        body: "Giải bài toán Cauchy: $y' = (x + y + 1)^2$, $y(0) = 0$.",
+        hint: "Đặt $u = x + y + 1 \\Rightarrow u' = 1 + u^2$, suy ra $u = \\tan(x + C)$.",
+        sol:
+          "**Bước 1:** Đặt $u = x + y + 1 \\Rightarrow u' = 1 + y' = 1 + u^2$. Điều kiện đầu: $u(0) = 0 + 0 + 1 = 1$.\n" +
+          '**Bước 2:** Vì $1 + u^2 > 0$, tách biến:\n' +
+          '$$\\frac{du}{1 + u^2} = dx \\Rightarrow \\arctan u = x + C.$$\n' +
+          'Thay $x = 0, u = 1 \\Rightarrow C = \\arctan 1 = \\frac{\\pi}{4}$. Suy ra $u = \\tan\\left(x + \\frac{\\pi}{4}\\right)$.\n' +
+          '**Kết luận:** $y = \\tan\\left(x + \\frac{\\pi}{4}\\right) - x - 1$ (với $-\\frac{3\\pi}{4} < x < \\frac{\\pi}{4}$).',
+      },
     ],
   },
   {
@@ -1155,6 +1495,66 @@ export const TOPICS: Topic[] = [
           'Thay $x = 1,\\ y = 1 \\Rightarrow u = 1$: $\\ln 1 - 1 = C\\cdot 1 \\Rightarrow C = -1$.\n' +
           'Suy ra $\\ln\\frac{y}{x} = 1 - x \\iff y = x e^{1-x}$ ($x > 0$).\n' +
           '**Kết luận:** Nghiệm riêng là $y = x e^{1-x}$ ($x > 0$).',
+      },
+      {
+        title: 'Đề cương II.2.3h · Đẳng cấp (Điều kiện đầu)',
+        body: 'Giải bài toán Cauchy: $(\\sqrt{xy} - x)\\,dy + y\\,dx = 0$, $y(1) = 1$.',
+        hint: 'Trong lân cận $(1; 1)$, $x > 0, y > 0$. Đặt $y = ux$ ($u > 0$) để tách biến.',
+        sol:
+          '**Bước 1:** Xét lân cận $(1; 1)$ nên $x > 0, y > 0$. Đặt $y = ux \\Rightarrow dy = u\\,dx + x\\,du$ ($u > 0$). Thay vào PT:\n' +
+          '$$x(\\sqrt{u} - 1)(u\\,dx + x\\,du) + ux\\,dx = 0 \\iff u\\sqrt{u}\\,dx + x(\\sqrt{u} - 1)\\,du = 0.$$\n' +
+          '**Bước 2 (Tách biến):** Chia cho $xu\\sqrt{u} > 0$:\n' +
+          '$$\\frac{dx}{x} + \\left(\\frac{1}{u} - u^{-3/2}\\right)du = 0 \\Rightarrow \\ln x + \\ln u + \\frac{2}{\\sqrt{u}} = C.$$\n' +
+          'Trả về $u = \\frac{y}{x}$ (chú ý $\\ln x + \\ln u = \\ln y$): $\\ln y + 2\\sqrt{\\frac{x}{y}} = C$.\n' +
+          '**Bước 3:** Thay $x = 1, y = 1 \\Rightarrow 0 + 2 = C \\Rightarrow C = 2$.\n' +
+          '**Kết luận:** Nghiệm riêng là $\\ln y + 2\\sqrt{\\frac{x}{y}} = 2$.',
+      },
+      {
+        title: 'Đề thi CK 2022.2 (Đ5) · Đẳng cấp cơ bản',
+        body: 'Giải phương trình vi phân $\\frac{dy}{dx} = \\frac{x^2 + 6xy + y^2}{6x^2}$.',
+        hint: 'Chia tử mẫu cho $x^2$ rồi đặt $u = \\frac{y}{x}$ — hai số hạng $u$ sẽ triệt tiêu gọn!',
+        sol:
+          "**Bước 1 ($x \\ne 0$):** Đặt $y = ux \\Rightarrow y' = u + xu'$. Phương trình trở thành:\n" +
+          "$$u + xu' = \\frac{1}{6} + u + \\frac{u^2}{6} \\iff xu' = \\frac{1 + u^2}{6}.$$\n" +
+          '**Bước 2 (Tách biến):** Vì $1 + u^2 > 0$, tách biến:\n' +
+          '$$\\frac{du}{1 + u^2} = \\frac{dx}{6x} \\Rightarrow \\arctan u = \\frac{\\ln|x|}{6} + C \\Rightarrow u = \\tan\\left(\\frac{\\ln|x|}{6} + C\\right).$$\n' +
+          '**Kết luận:** $y = x\\tan\\left(\\frac{\\ln|x|}{6} + C\\right)$ ($x \\ne 0$).',
+      },
+      {
+        title: 'Đề thi CK 2016.2 (Đ3) · Đẳng cấp',
+        body: "Giải phương trình vi phân $2y' + \\left(\\frac{y}{x}\\right)^2 = -1$.",
+        hint: "Đặt $u = \\frac{y}{x} \\Rightarrow 2xu' = -(u + 1)^2$. Đừng quên nghiệm kỳ dị $u = -1$.",
+        sol:
+          "**Bước 1 ($x \\ne 0$):** Đặt $y = ux \\Rightarrow y' = u + xu'$. Thay vào PT:\n" +
+          "$$2(u + xu') + u^2 = -1 \\iff 2xu' = -(u + 1)^2.$$\n" +
+          '**Bước 2:** Xét nghiệm kỳ dị $u = -1 \\iff y = -x$ (thỏa mãn PT).\n' +
+          'Với $u \\ne -1$, tách biến:\n' +
+          '$$-\\frac{2\\,du}{(u + 1)^2} = \\frac{dx}{x} \\Rightarrow \\frac{2}{u + 1} = \\ln|x| + C \\Rightarrow u = \\frac{2}{\\ln|x| + C} - 1.$$\n' +
+          '**Kết luận:** $y = x\\left(\\frac{2}{\\ln|x| + C} - 1\\right)$ ($x \\ne 0$) và nghiệm kỳ dị $y = -x$.',
+      },
+      {
+        title: 'Đề thi CK 2016.2 (Đ5) · Đẳng cấp lượng giác',
+        body: "Giải phương trình vi phân $xy' = y + 2x^3 \\sin^2\\left(\\frac{y}{x}\\right)$.",
+        hint: 'Đặt $u = \\frac{y}{x} \\Rightarrow u\' = 2x\\sin^2 u$. Chú ý họ nghiệm kỳ dị $\\sin u = 0$.',
+        sol:
+          "**Bước 1 ($x \\ne 0$):** Đặt $y = ux \\Rightarrow y' = u + xu'$. Thay vào PT và rút gọn $u$:\n" +
+          "$$x(u + xu') = ux + 2x^3\\sin^2 u \\iff u' = 2x\\sin^2 u.$$\n" +
+          '**Bước 2:** Xét nghiệm kỳ dị $\\sin u = 0 \\iff u = k\\pi \\iff y = k\\pi x$ ($k \\in \\mathbb{Z}$).\n' +
+          'Với $\\sin u \\ne 0$, tách biến:\n' +
+          '$$\\frac{du}{\\sin^2 u} = 2x\\,dx \\Rightarrow -\\cot u = x^2 - C \\Rightarrow \\cot\\left(\\frac{y}{x}\\right) = C - x^2.$$\n' +
+          '**Kết luận:** $\\cot\\left(\\frac{y}{x}\\right) = C - x^2$ ($x \\ne 0$) và họ nghiệm kỳ dị $y = k\\pi x$ ($k \\in \\mathbb{Z}$).',
+      },
+      {
+        title: 'Đề thi CK 2015.2 (Đ3) · Đẳng cấp hàm mũ',
+        body: "Giải phương trình vi phân $xy' = xe^{y/x} + y$.",
+        hint: "Đặt $u = \\frac{y}{x} \\Rightarrow xu' = e^u \\Rightarrow e^{-u}\\,du = \\frac{dx}{x}$.",
+        sol:
+          "**Bước 1 ($x \\ne 0$):** Đặt $y = ux \\Rightarrow y' = u + xu'$. Thay vào PT:\n" +
+          "$$x(u + xu') = xe^u + ux \\iff xu' = e^u.$$\n" +
+          '**Bước 2 (Tách biến):** Vì $e^u > 0$, tách biến:\n' +
+          '$$e^{-u}\\,du = \\frac{dx}{x} \\Rightarrow -e^{-u} = \\ln|x| - C \\Rightarrow e^{-u} = C - \\ln|x|.$$\n' +
+          'Lấy logarit hai vế (điều kiện $C - \\ln|x| > 0$): $-u = \\ln(C - \\ln|x|) \\Rightarrow y = -x\\ln(C - \\ln|x|)$.\n' +
+          '**Kết luận:** $y = -x\\ln(C - \\ln|x|)$ (với $x \\ne 0$ và $C > \\ln|x|$).',
       },
     ],
   },
@@ -1340,6 +1740,54 @@ export const TOPICS: Topic[] = [
           'Lắp công thức: $u = y\\left(\\int y\\cdot\\frac{1}{y}\\,dy + C\\right) = y(y + C) = y^2 + Cy$.\n' +
           '**Kết luận:** $\\frac{1}{x} = y^2 + Cy$ ($C \\in \\mathbb{R}$) và các nghiệm kỳ dị $x = 0,\\ y = 0$.',
       },
+      {
+        title: 'Đề thi CK 2024.3 (Đ2) · Tuyến tính cấp 1',
+        body: "Giải phương trình vi phân $y' + \\frac{2y}{x} = 7x^4$.",
+        hint: 'Nhân tử tích phân $\\mu(x) = e^{\\int \\frac{2}{x}\\,dx} = x^2$.',
+        sol:
+          '**Bước 1 ($x \\ne 0$):** Phương trình tuyến tính cấp 1 với $p(x) = \\frac{2}{x}$, $q(x) = 7x^4$.\n' +
+          '**Bước 2 (Thừa số tích phân):** $\\mu(x) = e^{\\int \\frac{2}{x}\\,dx} = x^2$. Nhân hai vế với $x^2$:\n' +
+          "$$x^2 y' + 2xy = 7x^6 \\iff (x^2 y)' = 7x^6.$$\n" +
+          '**Bước 3 (Tích phân):** $x^2 y = x^7 + C \\Rightarrow y = x^5 + \\frac{C}{x^2}$.\n' +
+          '**Kết luận:** Nghiệm tổng quát là $y = x^5 + \\frac{C}{x^2}$ ($x \\ne 0,\\ C \\in \\mathbb{R}$).',
+      },
+      {
+        title: 'Đề thi CK 2022.2 (Đ5) · Tuyến tính cấp 1',
+        body: "Giải phương trình vi phân $x^2 y' - y = x^2 e^{-1/x}$ ($x \\ne 0$).",
+        hint: 'Chia cho $x^2$, sau đó dùng $\\mu(x) = e^{\\int -\\frac{1}{x^2}\\,dx} = e^{1/x}$.',
+        sol:
+          "**Bước 1:** Chia hai vế cho $x^2 \\ne 0$: $y' - \\frac{1}{x^2}y = e^{-1/x}$.\n" +
+          '**Bước 2 (Thừa số tích phân):** $\\mu(x) = e^{\\int -\\frac{1}{x^2}\\,dx} = e^{1/x}$. Nhân hai vế với $e^{1/x}$:\n' +
+          "$$\\left(y\\,e^{1/x}\\right)' = e^{1/x} \\cdot e^{-1/x} = 1.$$\n" +
+          '**Bước 3 (Tích phân):** $y\\,e^{1/x} = x + C \\Rightarrow y = (x + C)e^{-1/x}$.\n' +
+          '**Kết luận:** Nghiệm tổng quát là $y = (x + C)e^{-1/x}$ ($x \\ne 0,\\ C \\in \\mathbb{R}$).',
+      },
+      {
+        title: 'Đề thi CK 2021.2 (Đ1) · Tuyến tính đảo biến $x(y)$',
+        body: "Giải phương trình vi phân $(e^{2y} - x)y' = 1$.",
+        hint: "Đảo vai trò biến: $y' = \\frac{1}{x'(y)}$ đưa về PT tuyến tính theo $x(y)$: $x' + x = e^{2y}$.",
+        sol:
+          "**Bước 1 (Đảo biến):** Xem $x$ là hàm theo $y$ ($y' = \\frac{dy}{dx} = \\frac{1}{x'(y)}$). Phương trình trở thành:\n" +
+          "$$x'(y) = e^{2y} - x \\iff x'(y) + x = e^{2y}.$$\n" +
+          '**Bước 2 (Thừa số tích phân):** $\\mu(y) = e^{\\int 1\\,dy} = e^y$. Nhân hai vế với $e^y$:\n' +
+          "$$(x\\,e^y)' = e^{3y} \\Rightarrow x\\,e^y = \\frac{e^{3y}}{3} + C.$$\n" +
+          '**Kết luận:** $x = \\frac{e^{2y}}{3} + Ce^{-y}$ ($C \\in \\mathbb{R}$).',
+      },
+      {
+        title: 'Đề thi CK 2017.2 (Đ1) · Bernoulli',
+        body: "Giải phương trình vi phân $xy' + y = y^2\\ln x$ ($x > 0$).",
+        hint: "Đặt $z = \\frac{1}{y}$ sau khi xét nghiệm kỳ dị $y \\equiv 0$, đưa về $z' - \\frac{z}{x} = -\\frac{\\ln x}{x}$.",
+        sol:
+          '**Bước 1:** Xét nghiệm kỳ dị $y \\equiv 0$ (thỏa mãn PT). Với $y \\ne 0$, chia cho $xy^2$ ($x > 0$):\n' +
+          "$$\\frac{y'}{y^2} + \\frac{1}{xy} = \\frac{\\ln x}{x}.$$\n" +
+          "**Bước 2:** Đặt $z = \\frac{1}{y} \\Rightarrow z' = -\\frac{y'}{y^2}$, ta được PT tuyến tính:\n" +
+          "$$z' - \\frac{1}{x}z = -\\frac{\\ln x}{x}.$$\n" +
+          'Nhân thừa số tích phân $\\mu(x) = e^{\\int -\\frac{1}{x}\\,dx} = \\frac{1}{x}$:\n' +
+          "$$\\left(\\frac{z}{x}\\right)' = -\\frac{\\ln x}{x^2}.$$\n" +
+          'Tích phân từng phần vế phải ($u = \\ln x, dv = -x^{-2}\\,dx \\Rightarrow v = x^{-1}$):\n' +
+          '$$\\frac{z}{x} = \\frac{\\ln x}{x} - \\int \\frac{dx}{x^2} = \\frac{\\ln x + 1}{x} + C \\Rightarrow z = 1 + \\ln x + Cx.$$\n' +
+          '**Kết luận:** $y = \\frac{1}{1 + \\ln x + Cx}$ ($x > 0,\\ C \\in \\mathbb{R}$) và nghiệm kỳ dị $y \\equiv 0$.',
+      },
     ],
   },
   {
@@ -1506,6 +1954,52 @@ export const TOPICS: Topic[] = [
           "Đạo hàm theo $y$: $u'_y = \\frac{x}{y^2} + C'(y) = 1 + \\frac{x}{y^2} + \\frac{1}{y} \\Rightarrow C'(y) = 1 + \\frac{1}{y} \\Rightarrow C(y) = y + \\ln y$.\n" +
           '**Kết luận:** Nghiệm tổng quát là $x^2 - \\frac{x}{y} + y + \\ln y = C$ ($y > 0,\\ C \\in \\mathbb{R}$).',
       },
+      {
+        title: 'Đề cương II.2.7b · Toàn phần',
+        body: 'Giải phương trình vi phân $\\left(y + \\frac{2}{x^2}\\right)dx + \\left(x - \\frac{3}{y^2}\\right)dy = 0$.',
+        hint: "Kiểm tra $P'_y = Q'_x = 1$, rồi tìm hàm thế vị $U(x, y)$.",
+        sol:
+          "**Bước 1 (Kiểm tra toàn phần):** Đặt $P = y + \\frac{2}{x^2}$, $Q = x - \\frac{3}{y^2}$ ($x, y \\ne 0$). Ta có $P'_y = 1 = Q'_x$ nên đây là PTVP toàn phần.\n" +
+          '**Bước 2 (Tìm hàm thế vị):**\n' +
+          '$$U(x, y) = \\int \\left(y + \\frac{2}{x^2}\\right)dx = xy - \\frac{2}{x} + \\varphi(y).$$\n' +
+          "Đạo hàm theo $y$: $U'_y = x + \\varphi'(y) = x - \\frac{3}{y^2} \\Rightarrow \\varphi'(y) = -\\frac{3}{y^2} \\Rightarrow \\varphi(y) = \\frac{3}{y}$.\n" +
+          '**Kết luận:** Tích phân tổng quát là $xy - \\frac{2}{x} + \\frac{3}{y} = C$ ($x, y \\ne 0$).',
+      },
+      {
+        title: 'Đề thi CK 2023.3 (Đ2) · Toàn phần',
+        body: 'Giải phương trình vi phân $e^{x^2}\\,dy + (2xye^{x^2} + 3x)\\,dx = 0$.',
+        hint: "Nhận xét $d(ye^{x^2}) = e^{x^2}\\,dy + 2xye^{x^2}\\,dx$ để đọc ngay nghiệm!",
+        sol:
+          "**Bước 1 (Kiểm tra toàn phần):** Đặt $P = 2xye^{x^2} + 3x$, $Q = e^{x^2}$. Ta có $P'_y = 2xe^{x^2} = Q'_x$ (PTVP toàn phần).\n" +
+          '**Bước 2 (Tìm hàm thế vị):**\n' +
+          '$$U(x, y) = \\int e^{x^2}\\,dy = ye^{x^2} + \\varphi(x).$$\n' +
+          "Đạo hàm theo $x$: $U'_x = 2xye^{x^2} + \\varphi'(x) = 2xye^{x^2} + 3x \\Rightarrow \\varphi'(x) = 3x \\Rightarrow \\varphi(x) = \\frac{3}{2}x^2$.\n" +
+          '**Kết luận:** Tích phân tổng quát là $ye^{x^2} + \\frac{3}{2}x^2 = C$, hay $y = \\left(C - \\frac{3}{2}x^2\\right)e^{-x^2}$.',
+      },
+      {
+        title: 'Đề thi CK 2023.2 (Đ3) · Thừa số tích phân $\\mu(y)$',
+        body: 'Giải $(y - 8\\cos 2x)\\,dx + \\left(3x - \\frac{8\\sin 2x}{y}\\right)dy = 0$ bằng thừa số tích phân.',
+        hint: "Tính $\\frac{Q'_x - P'_y}{P} = \\frac{2}{y} \\Rightarrow \\mu(y) = y^2$.",
+        sol:
+          "**Bước 1 (Tìm TSTP):** Đặt $P = y - 8\\cos 2x$, $Q = 3x - \\frac{8\\sin 2x}{y}$. Ta có:\n" +
+          "$$P'_y = 1, \\quad Q'_x = 3 - \\frac{16\\cos 2x}{y} \\Rightarrow \\frac{Q'_x - P'_y}{P} = \\frac{2 - \\frac{16\\cos 2x}{y}}{y - 8\\cos 2x} = \\frac{2}{y}.$$\n" +
+          'Biểu thức chỉ phụ thuộc $y$ nên $\\mu(y) = e^{\\int \\frac{2}{y}\\,dy} = y^2$ ($y \\ne 0$).\n' +
+          '**Bước 2 (Giải PTVP toàn phần):** Nhân hai vế với $y^2$:\n' +
+          '$$(y^3 - 8y^2\\cos 2x)\\,dx + (3xy^2 - 8y\\sin 2x)\\,dy = 0 \\iff d(xy^3 - 4y^2\\sin 2x) = 0.$$\n' +
+          '**Kết luận:** $xy^3 - 4y^2\\sin 2x = C$ ($y \\ne 0$; kiểm tra thêm $y \\equiv 0$ cũng không xác định trong PT gốc).',
+      },
+      {
+        title: 'Đề thi CK 2021.2 (Đ5) · Toàn phần (ĐK đầu)',
+        body: 'Giải bài toán Cauchy: $(2xy + \\cos y)\\,dx + (x^2 - x\\sin y)\\,dy = 0$, $y(1) = 0$.',
+        hint: "Kiểm tra $P'_y = Q'_x = 2x - \\sin y$ và thay $(1; 0)$ để chốt $C = 1$.",
+        sol:
+          "**Bước 1:** Đặt $P = 2xy + \\cos y$, $Q = x^2 - x\\sin y$. Ta có $P'_y = 2x - \\sin y = Q'_x$ (PTVP toàn phần).\n" +
+          '**Bước 2 (Tìm hàm thế vị):** $U(x, y) = \\int (2xy + \\cos y)\\,dx = x^2 y + x\\cos y + \\varphi(y)$.\n' +
+          "Đạo hàm theo $y$: $U'_y = x^2 - x\\sin y + \\varphi'(y) = Q \\Rightarrow \\varphi'(y) = 0 \\Rightarrow \\varphi(y) = \\text{const}$.\n" +
+          'Tích phân tổng quát: $x^2 y + x\\cos y = C$.\n' +
+          '**Bước 3:** Thay $x = 1, y = 0 \\Rightarrow 0 + 1\\cdot\\cos 0 = C \\Rightarrow C = 1$.\n' +
+          '**Kết luận:** Nghiệm riêng là $x^2 y + x\\cos y = 1$.',
+      },
     ],
   },
   {
@@ -1666,6 +2160,54 @@ export const TOPICS: Topic[] = [
           'Thay $x = 1,\\ y = 0$: $0 = 1 - \\frac{1}{2} + C_2 \\Rightarrow C_2 = -\\frac{1}{2}$.\n' +
           'Quy đồng: $y^2 = 2x - x^2 - 1 = -(x - 1)^2 \\iff y^2 + (x - 1)^2 = 0$.\n' +
           '**Kết luận:** Hệ thức nghiệm là $y^2 + (x-1)^2 = 0$ (trên tập số thực chỉ gồm duy nhất điểm $(1;0)$ — khả năng đề cương gốc gõ nhầm dấu ở hằng số $1$ hoặc hạng tử $y\'\'$).',
+      },
+      {
+        title: 'Đề cương II.3.1c · Khuyết $y$',
+        body: "Giải phương trình vi phân $(1 - x^2)y'' - xy' = 2$ ($|x| < 1$).",
+        hint: "Đặt $p = y'$, nhân thừa số tích phân $\\mu(x) = \\sqrt{1 - x^2}$ để gom thành $(p\\sqrt{1-x^2})'$.",
+        sol:
+          "**Bước 1 (Hạ bậc):** Đặt $p = y' \\Rightarrow p' = y''$. Phương trình tuyến tính cấp 1 theo $p$:\n" +
+          "$$p' - \\frac{x}{1 - x^2}p = \\frac{2}{1 - x^2}.$$\n" +
+          'Thừa số tích phân $\\mu(x) = e^{\\int -\\frac{x}{1-x^2}\\,dx} = e^{\\frac{1}{2}\\ln(1-x^2)} = \\sqrt{1 - x^2}$.\n' +
+          '**Bước 2:** Nhân hai vế với $\\sqrt{1 - x^2}$:\n' +
+          "$$\\left(p\\sqrt{1 - x^2}\\right)' = \\frac{2}{\\sqrt{1 - x^2}} \\Rightarrow p\\sqrt{1 - x^2} = 2\\arcsin x + C_1.$$\n" +
+          '**Bước 3 (Tìm $y$):** $y\' = \\frac{2\\arcsin x + C_1}{\\sqrt{1 - x^2}} = (2\\arcsin x + C_1)(\\arcsin x)\'$.\n' +
+          '**Kết luận:** $y = (\\arcsin x)^2 + C_1\\arcsin x + C_2$ ($|x| < 1$).',
+      },
+      {
+        title: 'Đề cương II.3.1e · Khuyết $y$',
+        body: "Giải phương trình vi phân $2xy'y'' = (y')^2 - 1$.",
+        hint: "Đặt $p = y'$, chú ý nghiệm kỳ dị $p = \\pm 1$ trước khi chia cho $p^2 - 1$.",
+        sol:
+          "**Bước 1 (Hạ bậc):** Đặt $p = y' \\Rightarrow 2xpp' = p^2 - 1$.\n" +
+          '**Bước 2:** Xét nghiệm kỳ dị $p = \\pm 1 \\Rightarrow y = \\pm x + C$.\n' +
+          'Với $p \\ne \\pm 1$, $x \\ne 0$, tách biến:\n' +
+          '$$\\frac{2p\\,dp}{p^2 - 1} = \\frac{dx}{x} \\Rightarrow \\ln|p^2 - 1| = \\ln|x| + \\ln|C_1| \\Rightarrow p^2 - 1 = C_1 x.$$\n' +
+          '**Bước 3 (Tìm $y$):** Với $C_1 \\ne 0$, $p = y\' = \\pm\\sqrt{C_1 x + 1}$ ($C_1 x + 1 \\ge 0$):\n' +
+          '$$y = \\pm\\frac{2}{3C_1}(C_1 x + 1)^{3/2} + C_2.$$\n' +
+          '**Kết luận:** $y = \\pm\\frac{2}{3C_1}(C_1 x + 1)^{3/2} + C_2$ ($C_1 \\ne 0$) và $y = \\pm x + C$.',
+      },
+      {
+        title: 'Đề cương II.3.2e · Khuyết $x$',
+        body: "Giải phương trình vi phân $yy'' + 1 = (y')^2$.",
+        hint: "Đặt $p(y) = y' \\Rightarrow y'' = p\\frac{dp}{dy}$, đưa về $\\frac{2p\\,dp}{p^2 - 1} = \\frac{2\\,dy}{y}$.",
+        sol:
+          "**Bước 1 (Hạ bậc):** Đặt $p = y'$ (xem là hàm theo $y$), suy ra $y'' = p\\frac{dp}{dy}$. Thay vào PT:\n" +
+          '$$yp\\frac{dp}{dy} = p^2 - 1.$$\n' +
+          '**Bước 2:** Nghiệm kỳ dị $p = \\pm 1 \\Rightarrow y = \\pm x + C$. Với $p \\ne \\pm 1, y \\ne 0$, tách biến:\n' +
+          '$$\\frac{2p\\,dp}{p^2 - 1} = \\frac{2\\,dy}{y} \\Rightarrow \\ln|p^2 - 1| = \\ln(y^2) + \\ln|C_1| \\Rightarrow p^2 = C_1 y^2 + 1.$$\n' +
+          '**Bước 3 (Tách biến lần 2):** $y\' = \\pm\\sqrt{C_1 y^2 + 1} \\Rightarrow \\int \\frac{dy}{\\sqrt{C_1 y^2 + 1}} = \\pm x + C_2$ (chẳng hạn khi $C_1 = a^2 > 0$: $y = \\frac{1}{a}\\sinh(ax + C_2)$).\n' +
+          '**Kết luận:** $\\int \\frac{dy}{\\sqrt{C_1 y^2 + 1}} = \\pm x + C_2$ ($C_1 \\in \\mathbb{R}$) và các đường thẳng $y = \\pm x + C$.',
+      },
+      {
+        title: 'Đề thi CK 2016.2 (Đ3) · Khuyết $y$',
+        body: "Giải phương trình vi phân $xy'' + 4y' = 0$ ($x \\ne 0$).",
+        hint: "Đặt $p = y'$, giải nhanh $p = \\frac{A}{x^4}$ rồi lấy nguyên hàm thêm một lần.",
+        sol:
+          "**Bước 1 (Hạ bậc):** Đặt $p = y' \\Rightarrow xp' + 4p = 0$.\n" +
+          'Nhân $x^3$: $(x^4 p)\' = 0 \\Rightarrow x^4 p = A \\Rightarrow y\' = \\frac{A}{x^4}$ ($A \\in \\mathbb{R}$).\n' +
+          '**Bước 2 (Tích phân lần 2):** $y = -\\frac{A}{3x^3} + C_1$. Đặt $C_2 = -\\frac{A}{3}$.\n' +
+          '**Kết luận:** $y = C_1 + \\frac{C_2}{x^3}$ ($x \\ne 0,\\ C_1, C_2 \\in \\mathbb{R}$).',
       },
     ],
   },
@@ -1869,6 +2411,52 @@ export const TOPICS: Topic[] = [
           'Đồng nhất hệ số: $\\begin{cases} -A - B = 0 \\\\ A - B = 1 \\end{cases} \\iff \\begin{cases} A = \\frac{1}{2} \\\\ B = -\\frac{1}{2} \\end{cases}$.\n' +
           '**Kết luận:** $y = C_1 e^x + C_2 e^{2x} + \\frac{1}{2}e^x(\\cos x - \\sin x)$ ($C_1, C_2 \\in \\mathbb{R}$).',
       },
+      {
+        title: 'Đề thi CK 2024.3 (Đ2) · Vế phải đa thức × mũ',
+        body: "Giải phương trình vi phân $y'' + 3y' + 2y = e^x(6x + 17)$.",
+        hint: '$\\alpha = 1$ không là nghiệm PTĐT $k^2 + 3k + 2 = 0$, nên thử $Y = (ax + b)e^x$.',
+        sol:
+          '**Bước 1 (Nghiệm thuần nhất):** PTĐT $k^2 + 3k + 2 = 0 \\iff k = -1, k = -2 \\Rightarrow \\bar{y} = C_1 e^{-x} + C_2 e^{-2x}$.\n' +
+          "**Bước 2 (Nghiệm riêng):** $\\alpha = 1$ không trùng nghiệm PTĐT, đặt $Y = (ax + b)e^x$.\n" +
+          "Ta có $Y' = (ax + a + b)e^x$, $Y'' = (ax + 2a + b)e^x$. Thay vào PT và rút gọn $e^x$:\n" +
+          '$$6ax + (5a + 6b) = 6x + 17 \\Rightarrow \\begin{cases} 6a = 6 \\\\ 5a + 6b = 17 \\end{cases} \\Rightarrow \\begin{cases} a = 1 \\\\ b = 2 \\end{cases}.$$\n' +
+          '**Kết luận:** $y = C_1 e^{-x} + C_2 e^{-2x} + (x + 2)e^x$ ($C_1, C_2 \\in \\mathbb{R}$).',
+      },
+      {
+        title: 'Đề thi CK 2023.3 (Đ2) · Nghiệm kép + đa thức',
+        body: "Giải phương trình vi phân $y'' - 4y' + 4y = 4x^2 - 8x + 2$.",
+        hint: 'PTĐT có nghiệm kép $k = 2$; vế phải là đa thức ($\\alpha = 0$) không trùng nên thử $Y = ax^2 + bx + c$.',
+        sol:
+          '**Bước 1:** PTĐT $(k - 2)^2 = 0 \\iff k = 2$ (kép) $\\Rightarrow \\bar{y} = (C_1 + C_2 x)e^{2x}$.\n' +
+          "**Bước 2:** Thử $Y = ax^2 + bx + c \\Rightarrow Y' = 2ax + b, Y'' = 2a$. Thay vào PT:\n" +
+          '$$4ax^2 + (4b - 8a)x + (2a - 4b + 4c) = 4x^2 - 8x + 2.$$\n' +
+          'Đồng nhất hệ số: $a = 1$, $4b - 8 = -8 \\Rightarrow b = 0$, $2 + 4c = 2 \\Rightarrow c = 0$. Vậy $Y = x^2$.\n' +
+          '**Kết luận:** $y = (C_1 + C_2 x)e^{2x} + x^2$ ($C_1, C_2 \\in \\mathbb{R}$).',
+      },
+      {
+        title: 'Đề thi CK 2023.2 (Đ3) · Cộng hưởng lượng giác',
+        body: "Giải phương trình vi phân $y'' + 4y = 4\\cos 2x$.",
+        hint: 'PTĐT có nghiệm $\\pm 2i$ trùng $\\alpha \\pm i\\beta = \\pm 2i$, phải nhân thêm $x$: $Y = x(A\\cos 2x + B\\sin 2x)$.',
+        sol:
+          '**Bước 1:** PTĐT $k^2 + 4 = 0 \\iff k = \\pm 2i \\Rightarrow \\bar{y} = C_1\\cos 2x + C_2\\sin 2x$.\n' +
+          '**Bước 2 (Cộng hưởng):** Vì $\\pm 2i$ là nghiệm đơn của PTĐT, thử $Y = x(A\\cos 2x + B\\sin 2x)$.\n' +
+          'Tính $Y\'\' = -4x(A\\cos 2x + B\\sin 2x) - 4A\\sin 2x + 4B\\cos 2x$. Thay vào PT:\n' +
+          '$$Y\'\' + 4Y = 4B\\cos 2x - 4A\\sin 2x = 4\\cos 2x \\Rightarrow A = 0,\\ B = 1.$$\n' +
+          '**Kết luận:** $y = C_1\\cos 2x + C_2\\sin 2x + x\\sin 2x$ ($C_1, C_2 \\in \\mathbb{R}$).',
+      },
+      {
+        title: 'Đề thi CK 2022.2 (Đ5) · Biện luận cộng hưởng theo $m$',
+        body: "Giải phương trình vi phân $y'' + m^2 y = 4\\cos 3x$ với tham số $m \\ne 0$.",
+        hint: 'Xét hai trường hợp: $|m| \\ne 3$ (không cộng hưởng) và $|m| = 3$ (cộng hưởng, nhân thêm $x$).',
+        sol:
+          '**Bước 1:** PTĐT $k^2 + m^2 = 0 \\iff k = \\pm |m|i \\Rightarrow \\bar{y} = C_1\\cos(mx) + C_2\\sin(mx)$.\n' +
+          '**Bước 2 (Biện luận nghiệm riêng):**\n' +
+          '• **TH1 ($|m| \\ne 3$):** Không cộng hưởng, thử $Y = A\\cos 3x \\Rightarrow (m^2 - 9)A\\cos 3x = 4\\cos 3x \\Rightarrow A = \\frac{4}{m^2 - 9}$.\n' +
+          'Nghiệm: $y = C_1\\cos(mx) + C_2\\sin(mx) + \\frac{4\\cos 3x}{m^2 - 9}$.\n' +
+          '• **TH2 ($|m| = 3$):** Cộng hưởng, thử $Y = x(A\\cos 3x + B\\sin 3x) \\Rightarrow Y\'\' + 9Y = 6B\\cos 3x - 6A\\sin 3x = 4\\cos 3x \\Rightarrow A = 0, B = \\frac{2}{3}$.\n' +
+          'Nghiệm: $y = C_1\\cos 3x + C_2\\sin 3x + \\frac{2}{3}x\\sin 3x$.\n' +
+          '**Kết luận:** Hai công thức nghiệm như trên tương ứng với $|m| \\ne 3$ và $|m| = 3$.',
+      },
     ],
   },
   {
@@ -2041,6 +2629,64 @@ export const TOPICS: Topic[] = [
           '$z = \\frac{e^{-2x}}{5}[(4C_1 - 3C_2)\\cos 3x + (3C_1 + 4C_2)\\sin 3x]$.\n' +
           '**Kết luận:** $\\begin{cases} y = e^{-2x}(C_1\\cos 3x + C_2\\sin 3x) \\\\ z = \\frac{e^{-2x}}{5}[(4C_1 - 3C_2)\\cos 3x + (3C_1 + 4C_2)\\sin 3x] \\end{cases}$ ($C_1, C_2 \\in \\mathbb{R}$).',
       },
+      {
+        title: 'Đề cương II.3.11c (BTHS) · Biến thiên hằng số',
+        body: "Giải phương trình vi phân $y'' - 2y' + y = \\frac{e^x}{x}$ ($x \\ne 0$).",
+        hint: "Vế phải chứa $\\frac{1}{x}$ nên dùng biến thiên hằng số Lagrange với $y_1 = e^x, y_2 = xe^x$.",
+        sol:
+          '**Bước 1:** PTĐT $(k - 1)^2 = 0 \\Rightarrow y_1 = e^x, y_2 = xe^x$. Nghiệm dạng $y = C_1(x)e^x + C_2(x)xe^x$.\n' +
+          '**Bước 2 (Hệ Lagrange):**\n' +
+          "$$\\begin{cases} C_1' e^x + C_2' xe^x = 0 \\\\ C_1' e^x + C_2'(x + 1)e^x = \\frac{e^x}{x} \\end{cases} \\iff \\begin{cases} C_2' = \\frac{1}{x} \\\\ C_1' = -1 \\end{cases}.$$\n" +
+          '**Bước 3 (Tích phân):** $C_1(x) = -x + K_1$, $C_2(x) = \\ln|x| + K_2$.\n' +
+          'Thay lại và gộp $-xe^x$ vào $K_2 xe^x$:\n' +
+          '**Kết luận:** $y = (K_1 + K_2 x)e^x + x\\ln|x|\\,e^x$ ($x \\ne 0,\\ K_1, K_2 \\in \\mathbb{R}$).',
+      },
+      {
+        title: 'Đề thi CK 2024.2 (Đ2) · Hệ PTVP đối xứng',
+        body: 'Giải hệ phương trình vi phân $\\begin{cases} y\' = 5y + 3z \\\\ z\' = 3y + 5z \\end{cases}$.',
+        hint: 'Rút $z$ từ phương trình đầu (hoặc cộng/trừ hai phương trình để tách ngay!).',
+        sol:
+          '**Cách nhanh (Cộng/trừ):** Đặt $u = y + z$ và $v = y - z$:\n' +
+          "• Cộng hai PT: $u' = 8u \\Rightarrow u = 2C_1 e^{8x}$.\n" +
+          "• Trừ hai PT: $v' = 2v \\Rightarrow v = 2C_2 e^{2x}$.\n" +
+          '**Bước 2 (Giải lại $y, z$):** $y = \\frac{u + v}{2} = C_1 e^{8x} + C_2 e^{2x}$ và $z = \\frac{u - v}{2} = C_1 e^{8x} - C_2 e^{2x}$.\n' +
+          '**Kết luận:** $\\begin{cases} y = C_1 e^{8x} + C_2 e^{2x} \\\\ z = C_1 e^{8x} - C_2 e^{2x} \\end{cases}$ ($C_1, C_2 \\in \\mathbb{R}$).',
+      },
+      {
+        title: 'Đề thi CK 2023.2 (Đ5) · Phương trình Euler',
+        body: "Giải phương trình Euler $x^2 y'' + 5xy' - 5y = 0$ ($x \\ne 0$).",
+        hint: 'Thử $y = x^r$ hoặc đặt $|x| = e^t$ đưa về $r(r - 1) + 5r - 5 = 0$.',
+        sol:
+          '**Bước 1:** Đặt $|x| = e^t$ ($t = \\ln|x|$), đưa $xy\' = \\dot{y}$, $x^2 y\'\' = \\ddot{y} - \\dot{y}$:\n' +
+          '$$(\\ddot{y} - \\dot{y}) + 5\\dot{y} - 5y = 0 \\iff \\ddot{y} + 4\\dot{y} - 5y = 0.$$\n' +
+          '**Bước 2:** PTĐT $r^2 + 4r - 5 = 0 \\iff r = 1,\\ r = -5$.\n' +
+          'Vậy $y = \\tilde{C}_1 e^t + \\tilde{C}_2 e^{-5t} = \\tilde{C}_1|x| + \\frac{\\tilde{C}_2}{|x|^5}$. Gộp dấu của $x$ vào hằng số.\n' +
+          '**Kết luận:** $y = C_1 x + \\frac{C_2}{x^5}$ ($x \\ne 0,\\ C_1, C_2 \\in \\mathbb{R}$).',
+      },
+      {
+        title: 'Đề thi CK 2021.2 (Đ5) · Công thức Liouville',
+        body: "Giải $(x^2 + 1)y'' + 2xy' - 2y = 0$, biết một nghiệm riêng $y_1 = x$.",
+        hint: "Chia cho $(x^2+1)$ để lấy $p(x) = \\frac{2x}{x^2+1}$, rồi áp dụng $y_2 = y_1\\int \\frac{e^{-\\int p\\,dx}}{y_1^2}\\,dx$.",
+        sol:
+          "**Bước 1 (Chuẩn hóa hệ số $y''$):** Chia cho $x^2 + 1 > 0$: $y'' + \\frac{2x}{x^2 + 1}y' - \\frac{2}{x^2 + 1}y = 0$, suy ra $p(x) = \\frac{2x}{x^2 + 1}$.\n" +
+          '**Bước 2 (Công thức Liouville):** Tính $e^{-\\int p(x)\\,dx} = e^{-\\ln(x^2 + 1)} = \\frac{1}{x^2 + 1}$.\n' +
+          '$$y_2 = x\\int \\frac{dx}{x^2(x^2 + 1)} = x\\int \\left(\\frac{1}{x^2} - \\frac{1}{x^2 + 1}\\right)dx = x\\left(-\\frac{1}{x} - \\arctan x\\right) = -(1 + x\\arctan x).$$\n' +
+          'Đổi dấu $y_2$ thành $1 + x\\arctan x$ (vẫn đúng với cả $x = 0$).\n' +
+          '**Kết luận:** $y = C_1 x + C_2(1 + x\\arctan x)$ ($C_1, C_2 \\in \\mathbb{R}$).',
+      },
+      {
+        title: 'Đề thi CK 2021.2 (Đ7) · Biến thiên hằng số',
+        body: "Giải $y'' + 4y = \\frac{4}{\\cos 2x}$ với $x \\in \\left(0;\\, \\frac{\\pi}{4}\\right)$.",
+        hint: 'Dùng hệ Lagrange với $y_1 = \\cos 2x, y_2 = \\sin 2x$ (định thức Wronski $W = 2$).',
+        sol:
+          '**Bước 1:** PTĐT $k^2 + 4 = 0 \\Rightarrow y_1 = \\cos 2x, y_2 = \\sin 2x$. Nghiệm dạng $y = C_1(x)\\cos 2x + C_2(x)\\sin 2x$.\n' +
+          '**Bước 2 (Hệ Lagrange):**\n' +
+          "$$\\begin{cases} C_1'\\cos 2x + C_2'\\sin 2x = 0 \\\\ -2C_1'\\sin 2x + 2C_2'\\cos 2x = \\frac{4}{\\cos 2x} \\end{cases}.$$\n" +
+          'Wronski $W = 2$. Giải hệ:\n' +
+          "• $C_1' = \\frac{-4\\sin 2x}{2\\cos 2x} = -2\\tan 2x \\Rightarrow C_1(x) = \\ln(\\cos 2x) + K_1$ (do $\\cos 2x > 0$).\n" +
+          "• $C_2' = \\frac{4\\cos 2x}{2\\cos 2x} = 2 \\Rightarrow C_2(x) = 2x + K_2$.\n" +
+          '**Kết luận:** $y = K_1\\cos 2x + K_2\\sin 2x + \\cos 2x\\ln(\\cos 2x) + 2x\\sin 2x$.',
+      },
     ],
   },
 
@@ -2200,6 +2846,60 @@ export const TOPICS: Topic[] = [
           'Tính $F(s) = \\mathcal{L}\\{t^2 + 6t + 9\\} = \\frac{2!}{s^3} + 6\\cdot\\frac{1!}{s^2} + \\frac{9}{s} = \\frac{2}{s^3} + \\frac{6}{s^2} + \\frac{9}{s}$ ($s > 0$).\n' +
           'Áp dụng định lý tịnh tiến $t$: $\\mathcal{L}\\{u(t - 3)f(t - 3)\\} = e^{-3s} F(s)$.\n' +
           '**Kết luận:** $\\mathcal{L}\\{g(t)\\} = e^{-3s}\\left(\\frac{2}{s^3} + \\frac{6}{s^2} + \\frac{9}{s}\\right)$ ($s > 0$).',
+      },
+      {
+        title: 'Đề cương III.4.4e · Nhân $t$ & Tịnh tiến $s$',
+        body: 'Tính $\\mathcal{L}\\{te^{2t}\\cos 3t\\}$.',
+        hint: 'Tính $G(s) = \\mathcal{L}\\{\\cos 3t\\}$, dùng $\\mathcal{L}\\{tg(t)\\} = -G\'(s)$ rồi tịnh tiến $s \\to s - 2$.',
+        sol:
+          '**Bước 1:** Đặt $g(t) = \\cos 3t \\Rightarrow G(s) = \\frac{s}{s^2 + 9}$ ($s > 0$).\n' +
+          "**Bước 2 (Nhân $t$):** $\\mathcal{L}\\{t\\cos 3t\\} = -G'(s) = -\\frac{(s^2 + 9) - 2s^2}{(s^2 + 9)^2} = \\frac{s^2 - 9}{(s^2 + 9)^2}$ ($s > 0$).\n" +
+          '**Bước 3 (Tịnh tiến $s \\to s - 2$):**\n' +
+          '**Kết luận:** $\\mathcal{L}\\{te^{2t}\\cos 3t\\} = \\frac{(s - 2)^2 - 9}{[(s - 2)^2 + 9]^2}$ ($s > 2$).',
+      },
+      {
+        title: 'Đề thi CK 2024.2 (Đ2) · Hạ bậc & Nhân $t$',
+        body: 'Tính $\\mathcal{L}\\{t\\cos^2 t\\}$.',
+        hint: 'Hạ bậc $\\cos^2 t = \\frac{1 + \\cos 2t}{2}$ trước khi nhân $t$.',
+        sol:
+          '**Bước 1 (Hạ bậc):** $t\\cos^2 t = \\frac{t}{2} + \\frac{1}{2}t\\cos 2t$.\n' +
+          '**Bước 2:** Tính từng thành phần:\n' +
+          '• $\\mathcal{L}\\{t\\} = \\frac{1}{s^2}$ ($s > 0$).\n' +
+          '• $\\mathcal{L}\\{t\\cos 2t\\} = -\\frac{d}{ds}\\left(\\frac{s}{s^2 + 4}\\right) = \\frac{s^2 - 4}{(s^2 + 4)^2}$ ($s > 0$).\n' +
+          '**Kết luận:** $\\mathcal{L}\\{t\\cos^2 t\\} = \\frac{1}{2s^2} + \\frac{s^2 - 4}{2(s^2 + 4)^2}$ ($s > 0$).',
+      },
+      {
+        title: 'Đề thi CK 2023.2 (Đ5) · Cộng góc & Tịnh tiến $s$',
+        body: 'Tính $\\mathcal{L}\\left\\{e^{-5t}\\sin\\left(5t + \\frac{\\pi}{3}\\right)\\right\\}$.',
+        hint: 'Dùng công thức cộng góc $\\sin(5t + \\frac{\\pi}{3}) = \\frac{1}{2}\\sin 5t + \\frac{\\sqrt{3}}{2}\\cos 5t$ rồi tịnh tiến $s \\to s + 5$.',
+        sol:
+          '**Bước 1 (Khai triển lượng giác):** $\\sin\\left(5t + \\frac{\\pi}{3}\\right) = \\frac{1}{2}\\sin 5t + \\frac{\\sqrt{3}}{2}\\cos 5t$.\n' +
+          '**Bước 2 (Biến đổi Laplace cơ bản):**\n' +
+          '$$\\mathcal{L}\\left\\{\\sin\\left(5t + \\frac{\\pi}{3}\\right)\\right\\} = \\frac{1}{2}\\cdot\\frac{5}{s^2 + 25} + \\frac{\\sqrt{3}}{2}\\cdot\\frac{s}{s^2 + 25} = \\frac{5 + \\sqrt{3}\\,s}{2(s^2 + 25)} \\quad (s > 0).$$\n' +
+          '**Bước 3 (Tịnh tiến $s \\to s + 5$):**\n' +
+          '**Kết luận:** $\\mathcal{L}\\left\\{e^{-5t}\\sin\\left(5t + \\frac{\\pi}{3}\\right)\\right\\} = \\frac{5 + \\sqrt{3}(s + 5)}{2[(s + 5)^2 + 25]}$ ($s > -5$).',
+      },
+      {
+        title: 'Đề thi CK 2022.2 (Đ5) · Tuyến tính & Tịnh tiến $s$',
+        body: 'Tính $\\mathcal{L}\\{7e^{2t}\\sin 3t + t^4 e^{3t}\\}$.',
+        hint: 'Tách tuyến tính, nhớ $4! = 24$, và lấy giao miền hội tụ ($s > 3$).',
+        sol:
+          '**Bước 1:** $\\mathcal{L}\\{7e^{2t}\\sin 3t\\} = 7\\cdot\\frac{3}{(s - 2)^2 + 9} = \\frac{21}{(s - 2)^2 + 9}$ ($s > 2$).\n' +
+          '**Bước 2:** $\\mathcal{L}\\{t^4 e^{3t}\\} = \\frac{4!}{(s - 3)^5} = \\frac{24}{(s - 3)^5}$ ($s > 3$).\n' +
+          'Lấy giao miền hội tụ: $s > 3$.\n' +
+          '**Kết luận:** $\\frac{21}{(s - 2)^2 + 9} + \\frac{24}{(s - 3)^5}$ ($s > 3$).',
+      },
+      {
+        title: 'Đề thi CK 2016.3 (Đ1) · Hàm từng khúc (Heaviside)',
+        body: 'Tính $\\mathcal{L}\\{f(t)\\}$ với $f(t) = \\begin{cases} 1, & 0 \\le t < \\frac{\\pi}{2} \\\\ 0, & \\frac{\\pi}{2} \\le t < \\pi \\\\ \\sin 2t, & t \\ge \\pi \\end{cases}$.',
+        hint: 'Viết qua hàm Heaviside $u(t - \\frac{\\pi}{2})$ và $u(t - \\pi)$, để ý $\\sin 2t = \\sin 2(t - \\pi)$.',
+        sol:
+          '**Bước 1 (Biểu diễn qua Heaviside):**\n' +
+          '$$f(t) = 1 - u\\left(t - \\frac{\\pi}{2}\\right) + u(t - \\pi)\\sin 2t.$$\n' +
+          'Vì $\\sin 2t = \\sin[2(t - \\pi) + 2\\pi] = \\sin[2(t - \\pi)]$, áp dụng định lý tịnh tiến $t$:\n' +
+          '**Bước 2:**\n' +
+          '$$\\mathcal{L}\\{f(t)\\} = \\frac{1}{s} - \\frac{e^{-\\frac{\\pi}{2}s}}{s} + e^{-\\pi s}\\cdot\\frac{2}{s^2 + 4} \\quad (s > 0).$$\n' +
+          '**Kết luận:** $F(s) = \\frac{1 - e^{-\\pi s/2}}{s} + \\frac{2e^{-\\pi s}}{s^2 + 4}$ ($s > 0$).',
       },
     ],
   },
@@ -2393,6 +3093,61 @@ export const TOPICS: Topic[] = [
           'Do đó: $F(s) = \\frac{2}{5}\\left(\\frac{1}{s - 1} - \\frac{s}{s^2 + 2^2} - \\frac{1}{2}\\cdot\\frac{2}{s^2 + 2^2}\\right)$. Lấy $\\mathcal{L}^{-1}$:\n' +
           '**Kết luận:** $f(t) = \\frac{2}{5}\\left(e^t - \\cos 2t - \\frac{1}{2}\\sin 2t\\right)$.',
       },
+      {
+        title: 'Đề cương III.4.1b · Phân thức tích bậc 1 và bậc 2',
+        body: 'Tìm $\\mathcal{L}^{-1}\\left\\{\\frac{1}{s(s^2 + 4)}\\right\\}(t)$.',
+        hint: 'Mẹo nhanh: $\\frac{1}{s(s^2 + 4)} = \\frac{1}{4}\\left(\\frac{1}{s} - \\frac{s}{s^2 + 4}\\right)$ (hoặc dùng tích phân $\\int_0^t \\frac{1}{2}\\sin 2\\tau\\,d\\tau$).',
+        sol:
+          '**Bước 1 (Tách phân thức):**\n' +
+          '$$\\frac{1}{s(s^2 + 4)} = \\frac{1}{4}\\cdot\\frac{(s^2 + 4) - s^2}{s(s^2 + 4)} = \\frac{1}{4}\\left(\\frac{1}{s} - \\frac{s}{s^2 + 2^2}\\right).$$\n' +
+          '**Bước 2 (Laplace ngược):**\n' +
+          '**Kết luận:** $f(t) = \\frac{1 - \\cos 2t}{4}$.',
+      },
+      {
+        title: 'Đề thi CK 2023.3 (Đ2) · Mẹo tách lũy thừa',
+        body: 'Tìm $\\mathcal{L}^{-1}\\left\\{\\frac{3s^2 + 3s + 1}{(s^2 + s)^3}\\right\\}(t)$.',
+        hint: 'Để ý tử số $3s^2 + 3s + 1 = (s + 1)^3 - s^3$!',
+        sol:
+          '**Bước 1 (Biến đổi tử số):** Viết $(s^2 + s)^3 = s^3(s + 1)^3$ và $(s + 1)^3 - s^3 = 3s^2 + 3s + 1$:\n' +
+          '$$\\frac{3s^2 + 3s + 1}{s^3(s + 1)^3} = \\frac{(s + 1)^3 - s^3}{s^3(s + 1)^3} = \\frac{1}{s^3} - \\frac{1}{(s + 1)^3}.$$\n' +
+          '**Bước 2 (Laplace ngược):** Dùng $\\mathcal{L}^{-1}\\left\\{\\frac{2!}{s^3}\\right\\} = t^2$ và tịnh tiến $s \\to s + 1$:\n' +
+          '$$f(t) = \\frac{t^2}{2} - \\frac{t^2}{2}e^{-t} = \\frac{t^2}{2}(1 - e^{-t}).$$\n' +
+          '**Kết luận:** $f(t) = \\frac{t^2}{2}(1 - e^{-t})$.',
+      },
+      {
+        title: 'Đề thi CK 2023.2 (Đ8) · Gom bình phương',
+        body: 'Tìm $\\mathcal{L}^{-1}\\left\\{\\frac{s + 2024}{s^2 - 2s + 2}\\right\\}(t)$.',
+        hint: 'Gom mẫu $(s - 1)^2 + 1$, rồi tách tử số thành $(s - 1) + 2025$.',
+        sol:
+          '**Bước 1:** Gom bình phương mẫu số: $s^2 - 2s + 2 = (s - 1)^2 + 1$.\n' +
+          '**Bước 2:** Tách tử theo $(s - 1)$:\n' +
+          '$$\\frac{s + 2024}{(s - 1)^2 + 1} = \\frac{s - 1}{(s - 1)^2 + 1} + 2025\\cdot\\frac{1}{(s - 1)^2 + 1}.$$\n' +
+          '**Bước 3 (Tịnh tiến $s \\to s - 1$):**\n' +
+          '**Kết luận:** $f(t) = e^t(\\cos t + 2025\\sin t)$.',
+      },
+      {
+        title: 'Đề thi CK 2017.2 (Đ1) · Nghiệm bội bậc 2',
+        body: 'Tìm $\\mathcal{L}^{-1}\\left\\{\\frac{s}{(s - 2)^2(s + 1)}\\right\\}(t)$.',
+        hint: 'Phân tích $\\frac{A}{s - 2} + \\frac{B}{(s - 2)^2} + \\frac{C}{s + 1}$. Che tay tìm $B$ và $C$ trước.',
+        sol:
+          '**Bước 1 (Phân tích phân thức):**\n' +
+          '$$\\frac{s}{(s - 2)^2(s + 1)} = \\frac{A}{s - 2} + \\frac{B}{(s - 2)^2} + \\frac{C}{s + 1}.$$\n' +
+          '• Che $(s + 1)$, thay $s = -1$: $C = \\frac{-1}{(-3)^2} = -\\frac{1}{9}$.\n' +
+          '• Che $(s - 2)^2$, thay $s = 2$: $B = \\frac{2}{3}$.\n' +
+          '• Hệ số $s^2$ ở tử: $A + C = 0 \\Rightarrow A = -C = \\frac{1}{9}$.\n' +
+          '**Bước 2 (Laplace ngược):**\n' +
+          '**Kết luận:** $f(t) = \\frac{1}{9}e^{2t} + \\frac{2}{3}te^{2t} - \\frac{1}{9}e^{-t}$.',
+      },
+      {
+        title: 'Đề thi CK 2015.3 (Đ1) · Tịnh tiến $t$ (Heaviside)',
+        body: 'Tìm $\\mathcal{L}^{-1}\\left\\{\\frac{e^{-2s}}{s^2 - 2s + 5}\\right\\}(t)$.',
+        hint: 'Tìm gốc $g(t)$ của $\\frac{1}{(s - 1)^2 + 4}$, rồi áp dụng $\\mathcal{L}^{-1}\\{e^{-2s} G(s)\\} = u(t - 2)g(t - 2)$.',
+        sol:
+          '**Bước 1:** Đặt $G(s) = \\frac{1}{s^2 - 2s + 5} = \\frac{1}{2}\\cdot\\frac{2}{(s - 1)^2 + 2^2}$.\n' +
+          'Tìm gốc: $g(t) = \\mathcal{L}^{-1}\\{G(s)\\} = \\frac{1}{2}e^t\\sin 2t$.\n' +
+          '**Bước 2 (Định lý tịnh tiến $t$):** Nhân thêm $e^{-2s}$ tương ứng trễ $t \\to t - 2$ và nhân $u(t - 2)$:\n' +
+          '**Kết luận:** $f(t) = \\frac{1}{2}u(t - 2)e^{t - 2}\\sin[2(t - 2)]$.',
+      },
     ],
   },
   {
@@ -2565,6 +3320,68 @@ export const TOPICS: Topic[] = [
           'Áp dụng định lý tịnh tiến $t$ (lưu ý $\\cos[2(t - \\pi)] = \\cos(2t - 2\\pi) = \\cos 2t$):\n' +
           '$x(t) = g(t) - u(t - \\pi)g(t - \\pi) = \\frac{1}{4}(1 - \\cos 2t) - \\frac{1}{4}u(t - \\pi)(1 - \\cos 2t)$.\n' +
           '**Kết luận:** $x(t) = \\frac{1}{4}(1 - \\cos 2t)[1 - u(t - \\pi)] = \\begin{cases} \\frac{1}{4}(1 - \\cos 2t), & 0 \\le t < \\pi \\\\ 0, & t \\ge \\pi \\end{cases}$.',
+      },
+      {
+        title: 'Đề cương III.2.2c · Hệ PTVP cấp 1 bằng Laplace',
+        body: 'Dùng Laplace giải hệ $\\begin{cases} x\' = 2x + y \\\\ y\' = 6x + 3y \\end{cases}$ với $x(0) = 1,\\ y(0) = -2$.',
+        hint: 'Biến đổi hệ đại số theo $X(s), Y(s)$ rồi rút gọn — kết quả là nghiệm dừng cực đẹp!',
+        sol:
+          '**Bước 1 (Biến đổi Laplace):** Đặt $X = \\mathcal{L}\\{x\\}, Y = \\mathcal{L}\\{y\\}$. Hệ trở thành:\n' +
+          '$$\\begin{cases} (s - 2)X - Y = 1 \\\\ -6X + (s - 3)Y = -2 \\end{cases}.$$\n' +
+          '**Bước 2 (Giải bằng Cramer):** Định thức $\\Delta = (s - 2)(s - 3) - 6 = s^2 - 5s = s(s - 5)$.\n' +
+          '• $X(s) = \\frac{(s - 3) - 2}{s(s - 5)} = \\frac{s - 5}{s(s - 5)} = \\frac{1}{s} \\Rightarrow x(t) = 1$.\n' +
+          '• $Y(s) = \\frac{-2(s - 2) + 6}{s(s - 5)} = \\frac{-2(s - 5)}{s(s - 5)} = -\\frac{2}{s} \\Rightarrow y(t) = -2$.\n' +
+          '**Kết luận:** $x(t) = 1,\\ y(t) = -2$ ($\\forall t \\ge 0$).',
+      },
+      {
+        title: 'Đề thi CK 2023.2 (Đ3) · Cấp 3 với Heaviside',
+        body: "Dùng Laplace giải $y''' - 3y'' + 3y' - y = f(t)$, $y(0) = y'(0) = y''(0) = 0$, với $f(t) = \\begin{cases} 0, & 0 \\le t < 2 \\\\ (t - 2)e^t, & t \\ge 2 \\end{cases}$.",
+        hint: 'Viết $f(t) = e^2 u(t - 2)(t - 2)e^{t - 2}$ rồi dùng tịnh tiến $t$ và $s$.',
+        sol:
+          '**Bước 1 (Biến đổi vế phải):** Tách $e^t = e^2 e^{t - 2}$:\n' +
+          '$$f(t) = e^2 u(t - 2)(t - 2)e^{t - 2} \\Rightarrow F(s) = e^2 e^{-2s} \\cdot \\frac{1}{(s - 1)^2}.$$\n' +
+          '**Bước 2 (Tìm $Y(s)$):** Vì mọi điều kiện đầu bằng $0$ và $s^3 - 3s^2 + 3s - 1 = (s - 1)^3$:\n' +
+          '$$(s - 1)^3 Y(s) = \\frac{e^2 e^{-2s}}{(s - 1)^2} \\Rightarrow Y(s) = e^2 e^{-2s} \\cdot \\frac{1}{(s - 1)^5}.$$\n' +
+          '**Bước 3 (Laplace ngược):** Vì $\\mathcal{L}^{-1}\\left\\{\\frac{1}{(s - 1)^5}\\right\\} = \\frac{t^4}{4!}e^t$, áp dụng định lý tịnh tiến $t$:\n' +
+          '$$y(t) = e^2 u(t - 2)\\frac{(t - 2)^4}{24}e^{t - 2} = u(t - 2)\\frac{(t - 2)^4 e^t}{24}.$$\n' +
+          '**Kết luận:** $y(t) = \\begin{cases} 0, & 0 \\le t < 2 \\\\ \\frac{(t - 2)^4 e^t}{24}, & t \\ge 2 \\end{cases}$.',
+      },
+      {
+        title: 'Đề thi CK 2022.2 (Đ5) · Cấp 3 nghiệm bội ba',
+        body: "Dùng Laplace giải $y''' + 6y'' + 12y' + 8y = 0$, với $y(0) = 0,\\ y'(0) = 1,\\ y''(0) = 0$.",
+        hint: 'Mẫu số là $(s + 2)^3$, tách tử $s + 6 = (s + 2) + 4$ để lấy ngược ngay!',
+        sol:
+          '**Bước 1 (Biến đổi Laplace):** Thay $y(0) = 0, y\'(0) = 1, y\'\'(0) = 0$:\n' +
+          '$$(s^3 Y - s) + 6(s^2 Y - 1) + 12sY + 8Y = 0 \\iff (s + 2)^3 Y(s) = s + 6.$$\n' +
+          '**Bước 2 (Tách phân thức):**\n' +
+          '$$Y(s) = \\frac{(s + 2) + 4}{(s + 2)^3} = \\frac{1}{(s + 2)^2} + 4\\cdot\\frac{1}{(s + 2)^3}.$$\n' +
+          '**Bước 3 (Laplace ngược):**\n' +
+          '**Kết luận:** $y(t) = (t + 2t^2)e^{-2t}$.',
+      },
+      {
+        title: 'Đề thi CK 2021.2 (Đ5) · Hệ PTVP cấp 2 bằng Laplace',
+        body: "Dùng Laplace giải hệ $\\begin{cases} x'' = -3x + 2y \\\\ y'' = x - 2y \\end{cases}$ với $x(0) = y(0) = 0,\\ x'(0) = 2,\\ y'(0) = 1$.",
+        hint: 'Định thức $\\Delta = (s^2 + 3)(s^2 + 2) - 2 = (s^2 + 1)(s^2 + 4)$.',
+        sol:
+          '**Bước 1 (Biến đổi Laplace):**\n' +
+          '$$\\begin{cases} (s^2 + 3)X - 2Y = 2 \\\\ -X + (s^2 + 2)Y = 1 \\end{cases}.$$\n' +
+          '**Bước 2 (Cramer):** $\\Delta = (s^2 + 3)(s^2 + 2) - 2 = s^4 + 5s^2 + 4 = (s^2 + 1)(s^2 + 4)$.\n' +
+          '• $X(s) = \\frac{2(s^2 + 2) + 2}{(s^2 + 1)(s^2 + 4)} = \\frac{2s^2 + 6}{(s^2 + 1)(s^2 + 4)} = \\frac{4/3}{s^2 + 1} + \\frac{2/3}{s^2 + 4}$.\n' +
+          '• $Y(s) = \\frac{(s^2 + 3) + 2}{(s^2 + 1)(s^2 + 4)} = \\frac{s^2 + 5}{(s^2 + 1)(s^2 + 4)} = \\frac{4/3}{s^2 + 1} - \\frac{1/3}{s^2 + 4}$.\n' +
+          '**Bước 3 (Laplace ngược):**\n' +
+          '**Kết luận:** $x(t) = \\frac{4}{3}\\sin t + \\frac{1}{3}\\sin 2t,\\quad y(t) = \\frac{4}{3}\\sin t - \\frac{1}{6}\\sin 2t$.',
+      },
+      {
+        title: 'Đề thi CK 2017.2 (Đ1) · Hệ PTVP không thuần nhất',
+        body: "Dùng Laplace giải hệ $\\begin{cases} x' - 2y = 1 \\\\ y' + 2x = t \\end{cases}$ với $x(0) = y(0) = 0$.",
+        hint: 'Định thức $\\Delta = s^2 + 4$, giải $X(s)$ và $Y(s)$ rồi tách phân thức đơn giản.',
+        sol:
+          '**Bước 1 (Biến đổi Laplace):**\n' +
+          '$$\\begin{cases} sX - 2Y = \\frac{1}{s} \\\\ 2X + sY = \\frac{1}{s^2} \\end{cases}.$$\n' +
+          '**Bước 2 (Cramer):** $\\Delta = s^2 + 4$.\n' +
+          '• $X(s) = \\frac{1 + \\frac{2}{s^2}}{s^2 + 4} = \\frac{s^2 + 2}{s^2(s^2 + 4)} = \\frac{1}{2}\\left(\\frac{1}{s^2} + \\frac{1}{s^2 + 4}\\right) \\Rightarrow x(t) = \\frac{t}{2} + \\frac{\\sin 2t}{4}$.\n' +
+          '• $Y(s) = \\frac{\\frac{1}{s} - \\frac{2}{s}}{s^2 + 4} = \\frac{-1}{s(s^2 + 4)} = \\frac{1}{4}\\left(\\frac{s}{s^2 + 4} - \\frac{1}{s}\\right) \\Rightarrow y(t) = \\frac{\\cos 2t - 1}{4}$.\n' +
+          '**Kết luận:** $x(t) = \\frac{t}{2} + \\frac{\\sin 2t}{4},\\quad y(t) = \\frac{\\cos 2t - 1}{4}$.',
       },
     ],
   },

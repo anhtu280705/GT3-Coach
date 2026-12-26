@@ -36,6 +36,7 @@ export const LearnView: React.FC = () => {
   });
   const [showPractice, setShowPractice] = useState(true);
   const [exFilter, setExFilter] = useState<'all' | 'todo' | 'done'>('all');
+  const [exSource, setExSource] = useState<'all' | 'workbook' | 'exam'>('all');
   const [selectedAnswers, setSelectedAnswers] = useState<Record<string, number>>({});
   const [openHints, setOpenHints] = useState<Record<string, boolean>>({});
   const [openSols, setOpenSols] = useState<Record<string, boolean>>({});
@@ -544,7 +545,7 @@ export const LearnView: React.FC = () => {
             <div className="pt-4 border-t border-[var(--border-hairline)] space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="text-sm font-medium text-[var(--text-primary)]">
-                  Tự luyện ra giấy (Đề cương HUST)
+                  Tự luyện ra giấy (Đề cương &amp; Đề thi thật)
                 </h3>
                 <span className="text-xs font-mono tabular-nums text-[var(--text-muted)]">
                   {topic.exercises.filter((_, ei) => !!state.doneExercises?.[`${topic.id}-ex-${ei}`]).length}/{topic.exercises.length} bài
@@ -552,24 +553,45 @@ export const LearnView: React.FC = () => {
               </div>
 
               {/* Filter pills */}
-              <div className="inline-flex items-center gap-1 p-0.5 rounded-lg bg-[var(--bg-raised)] border border-[var(--border-hairline)]">
-                {([
-                  ['all', 'Tất cả'],
-                  ['todo', 'Chưa làm'],
-                  ['done', 'Đã làm'],
-                ] as const).map(([val, label]) => (
-                  <button
-                    key={val}
-                    onClick={() => setExFilter(val)}
-                    className={`h-6 px-2.5 rounded-md text-[11px] font-medium transition-colors cursor-pointer ${
-                      exFilter === val
-                        ? 'bg-[var(--bg-card)] text-[var(--text-primary)] border border-[var(--border-hairline)]'
-                        : 'text-[var(--text-muted)] hover:text-[var(--text-primary)] border border-transparent'
-                    }`}
-                  >
-                    {label}
-                  </button>
-                ))}
+              <div className="flex flex-wrap items-center gap-2">
+                <div className="inline-flex items-center gap-1 p-0.5 rounded-lg bg-[var(--bg-raised)] border border-[var(--border-hairline)]">
+                  {([
+                    ['all', 'Tất cả'],
+                    ['todo', 'Chưa làm'],
+                    ['done', 'Đã làm'],
+                  ] as const).map(([val, label]) => (
+                    <button
+                      key={val}
+                      onClick={() => setExFilter(val)}
+                      className={`h-6 px-2.5 rounded-md text-[11px] font-medium transition-colors cursor-pointer ${
+                        exFilter === val
+                          ? 'bg-[var(--bg-card)] text-[var(--text-primary)] border border-[var(--border-hairline)]'
+                          : 'text-[var(--text-muted)] hover:text-[var(--text-primary)] border border-transparent'
+                      }`}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+                <div className="inline-flex items-center gap-1 p-0.5 rounded-lg bg-[var(--bg-raised)] border border-[var(--border-hairline)]">
+                  {([
+                    ['all', 'Mọi nguồn'],
+                    ['workbook', 'Đề cương'],
+                    ['exam', 'Đề thi thật'],
+                  ] as const).map(([val, label]) => (
+                    <button
+                      key={val}
+                      onClick={() => setExSource(val)}
+                      className={`h-6 px-2.5 rounded-md text-[11px] font-medium transition-colors cursor-pointer ${
+                        exSource === val
+                          ? 'bg-[var(--bg-card)] text-[var(--accent)] border border-[var(--border-hairline)]'
+                          : 'text-[var(--text-muted)] hover:text-[var(--text-primary)] border border-transparent'
+                      }`}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
               </div>
 
               <div className="space-y-2.5">
@@ -578,9 +600,12 @@ export const LearnView: React.FC = () => {
                   const hintOpen = !!openHints[key];
                   const solOpen = !!openSols[key];
                   const exDone = !!state.doneExercises?.[key];
+                  const isExamSource = ex.title.startsWith('Đề thi');
 
                   if (exFilter === 'todo' && exDone) return null;
                   if (exFilter === 'done' && !exDone) return null;
+                  if (exSource === 'workbook' && isExamSource) return null;
+                  if (exSource === 'exam' && !isExamSource) return null;
 
                   return (
                     <div
@@ -648,14 +673,19 @@ export const LearnView: React.FC = () => {
                     </div>
                   );
                 })}
-                {topic.exercises.filter((_, ei) => {
+                {topic.exercises.filter((ex, ei) => {
                   const done = !!state.doneExercises?.[`${topic.id}-ex-${ei}`];
-                  if (exFilter === 'todo') return !done;
-                  if (exFilter === 'done') return done;
+                  const isExamSource = ex.title.startsWith('Đề thi');
+                  if (exFilter === 'todo' && done) return false;
+                  if (exFilter === 'done' && !done) return false;
+                  if (exSource === 'workbook' && isExamSource) return false;
+                  if (exSource === 'exam' && !isExamSource) return false;
                   return true;
                 }).length === 0 && (
                   <div className="text-center py-6 text-xs text-[var(--text-muted)] ui-raised rounded-xl">
-                    {exFilter === 'done'
+                    {exSource === 'exam'
+                      ? 'Không có bài đề thi thật khớp bộ lọc hiện tại.'
+                      : exFilter === 'done'
                       ? 'Chưa có bài nào được đánh dấu xong ở dạng này.'
                       : 'Tuyệt vời! Bạn đã hoàn thành hết bài tập ở dạng này.'}
                   </div>

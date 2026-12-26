@@ -24,6 +24,10 @@ function getLetterGrade(score: number): string {
   return 'F';
 }
 
+type ExamFilter = 'all' | '23-24' | '21-22' | 'classic';
+
+const CLASSIC_IDS = new Set(['ck232-d7', 'ck173-d1', 'tt242-n1', 'ck212-d3']);
+
 export const ExamView: React.FC = () => {
   const { state, setCurrentExam, setExamNote, setExamQuestionScore, showToast } = useApp();
 
@@ -36,7 +40,20 @@ export const ExamView: React.FC = () => {
   const [running, setRunning] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [onlyCore, setOnlyCore] = useState(true);
+  const [examFilter, setExamFilter] = useState<ExamFilter>('all');
   const celebratedRef = React.useRef<Record<string, boolean>>({});
+
+  const filteredExams = useMemo(() => {
+    if (examFilter === '23-24') return EXAMS.filter((e) => /(24|23)/.test(e.id));
+    if (examFilter === '21-22') return EXAMS.filter((e) => /(22|21)/.test(e.id));
+    if (examFilter === 'classic') return EXAMS.filter((e) => CLASSIC_IDS.has(e.id));
+    return EXAMS;
+  }, [examFilter]);
+
+  const gradedCount = useMemo(
+    () => EXAMS.filter((e) => state.doneExams[e.id] !== undefined).length,
+    [state.doneExams]
+  );
 
   // Reset timer when switching exam
   useEffect(() => {
@@ -123,7 +140,7 @@ export const ExamView: React.FC = () => {
             Phòng thi thử (90 phút)
           </h1>
           <p className="text-sm text-[var(--text-secondary)] mt-1">
-            6 đề thi thật &amp; đề thi thử Nhóm ngành 1 (MI1131) trích từ bộ tài liệu CLB HTHT (2021–2024).
+            {EXAMS.length} đề thi thật &amp; đề thi thử HUST (2017–2024), chọn lọc sát mục tiêu 7.0+ điểm B.
           </p>
         </div>
 
@@ -138,9 +155,37 @@ export const ExamView: React.FC = () => {
         </label>
       </div>
 
-      {/* 6-Exam Selector Grid */}
+      {/* Filter Bar & Progress */}
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-[var(--bg-raised)] border border-[var(--border-hairline)]">
+          {([
+            ['all', `Tất cả (${EXAMS.length})`],
+            ['23-24', '2023–2024'],
+            ['21-22', '2021–2022'],
+            ['classic', 'Khởi động & Kinh điển'],
+          ] as const).map(([val, label]) => (
+            <button
+              key={val}
+              type="button"
+              onClick={() => setExamFilter(val)}
+              className={`h-7 px-3 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
+                examFilter === val
+                  ? 'bg-[var(--bg-card)] text-[var(--text-primary)] border border-[var(--border-hairline)]'
+                  : 'text-[var(--text-muted)] hover:text-[var(--text-primary)] border border-transparent'
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+        <span className="text-xs font-mono tabular-nums text-[var(--text-muted)]">
+          Đã chấm: {gradedCount}/{EXAMS.length} đề
+        </span>
+      </div>
+
+      {/* Exam Selector Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-        {EXAMS.map((item) => {
+        {filteredExams.map((item) => {
           const active = item.id === exam.id;
           const best = state.doneExams[item.id];
           return (
