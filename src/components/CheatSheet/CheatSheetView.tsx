@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Search, X } from 'lucide-react';
 import { MathText } from '../MathText';
+import { Ode2QuickGuide } from '../Ode2QuickGuide';
 
 interface AntiderivativeRow {
   fn: string;
@@ -73,7 +74,7 @@ const SECTION_JUMP = [
   { id: 'cs-antideriv', label: 'Nguyên hàm', keywords: 'nguyên hàm tích phân từng phần hạ bậc đạo hàm vcb' },
   { id: 'cs-vcb', label: 'VCB', keywords: 'vcb vô cùng bé tương đương sin tan arcsin arctan ln' },
   { id: 'cs-mac', label: 'Maclaurin', keywords: 'maclaurin taylor khai triển chuỗi e cos sin ln' },
-  { id: 'cs-ptvp', label: 'PTVP', keywords: 'ptvp phân ly đẳng cấp tuyến tính bernoulli toàn phần thừa số tích phân khuyết liouville euler' },
+  { id: 'cs-ptvp', label: 'PTVP', keywords: 'ptvp phân ly đẳng cấp tuyến tính bernoulli toàn phần thừa số tích phân khuyết liouville euler lagrange biến thiên hệ số hằng phi tuyến cấp 2 phân biệt' },
   { id: 'cs-fourier', label: 'Fourier', keywords: 'fourier chu kỳ chẵn lẻ cos sin' },
   { id: 'cs-laplace', label: 'Laplace', keywords: 'laplace bảng 1 tính chất tịnh tiến heaviside đạo hàm che tay' },
 ];
@@ -300,6 +301,7 @@ export const CheatSheetView: React.FC = () => {
                 </tbody>
               </table>
             </div>
+            <Ode2QuickGuide />
           </div>
           )}
 

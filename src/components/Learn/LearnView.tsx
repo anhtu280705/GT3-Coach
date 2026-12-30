@@ -20,8 +20,10 @@ import {
 import { useApp } from '../../context/AppContext';
 import { TOPICS } from '../../data/topicsData';
 import { MathText } from '../MathText';
+import { Ode2QuickGuide } from '../Ode2QuickGuide';
 
 const TOPIC_PANEL_KEY = 'gt3_learn_topics_open';
+const ODE2_TOPIC_IDS = new Set(['c2-red2', 'c2-const', 'c2-var']);
 
 export const LearnView: React.FC = () => {
   const { state, setCurrentTopic, toggleTopicDone, toggleExerciseDone, markQuizCorrect, setActiveTab } = useApp();
@@ -263,6 +265,10 @@ export const LearnView: React.FC = () => {
                 <MathText text={topic.intuition} />
               </div>
             </div>
+
+            {ODE2_TOPIC_IDS.has(topic.id) && (
+              <Ode2QuickGuide collapsible defaultOpen activeTopicId={topic.id} />
+            )}
 
             {/* 2. Signs */}
             <section className="space-y-1.5">
