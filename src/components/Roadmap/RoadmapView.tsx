@@ -15,6 +15,7 @@ import { useApp } from '../../context/AppContext';
 import { ROADMAP_DAYS } from '../../data/roadmapData';
 import { TOPICS } from '../../data/topicsData';
 import { EXAMS } from '../../data/examsData';
+import { getTaskAutoProgress } from '../../utils/roadmapSync';
 
 export const RoadmapView: React.FC = () => {
   const { state, toggleDayTask, toggleWholeDay, setCurrentTopic, setActiveTab, resetAllProgress } =
@@ -71,7 +72,7 @@ export const RoadmapView: React.FC = () => {
             Lộ trình 10 ngày mục tiêu 7.0+ (Điểm B)
           </h1>
           <p className="text-sm text-[var(--text-secondary)] mt-1 max-w-2xl">
-            Bám sát đề cương Nhóm ngành 1 (MI1131) — toàn bộ ~100 bài tập trọng tâm từ PDF đã tích hợp sẵn trên web kèm gợi ý, lời giải &amp; nút tích đã làm.
+            Bám sát đề cương Nhóm ngành 1 (MI1131) — toàn bộ {totalExercises} bài tập chọn lọc (đề cương &amp; đề thi thật) đã tích hợp sẵn trên web kèm gợi ý, lời giải &amp; tự động tick vào lộ trình khi học xong.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2 self-start">
@@ -129,7 +130,7 @@ export const RoadmapView: React.FC = () => {
           <div className="mt-1 text-2xl font-semibold font-mono tabular-nums text-[var(--text-primary)]">
             {doneExams}/{EXAMS.length}
           </div>
-          <div className="mt-1 text-xs text-[var(--text-secondary)]">Đề thật 2021–2024</div>
+          <div className="mt-1 text-xs text-[var(--text-secondary)]">Đề thật 2017–2024</div>
         </div>
 
         <div className="ui-card rounded-xl p-4">
@@ -222,7 +223,16 @@ export const RoadmapView: React.FC = () => {
       </div>
 
       {/* 10 Day Grid */}
-      <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
+      <div className="space-y-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-sm font-medium text-[var(--text-primary)]">
+            Chi tiết từng ngày
+          </h2>
+          <span className="text-xs text-[var(--text-muted)]">
+            Tự động tick nhiệm vụ khi bạn đánh dấu xong dạng bài, bài tập hoặc chấm đề thi.
+          </span>
+        </div>
+        <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
         {ROADMAP_DAYS.map((d, idx) => {
           const allDone = d.tasks.every((_, i) => state.dayChecks[`${d.day}-${i}`]);
           const checkedCount = d.tasks.filter((_, i) => state.dayChecks[`${d.day}-${i}`]).length;
@@ -288,6 +298,7 @@ export const RoadmapView: React.FC = () => {
                   {d.tasks.map((task, ti) => {
                     const key = `${d.day}-${ti}`;
                     const checked = !!state.dayChecks[key];
+                    const auto = getTaskAutoProgress(state, key);
                     return (
                       <li key={key}>
                         <label className="flex items-start gap-2.5 text-sm cursor-pointer group">
@@ -304,14 +315,27 @@ export const RoadmapView: React.FC = () => {
                               <Circle className="w-4 h-4 text-[var(--text-muted)] group-hover:text-[var(--accent)] transition-colors" />
                             )}
                           </span>
-                          <span
-                            className={
-                              checked
-                                ? 'text-[var(--text-muted)] line-through'
-                                : 'text-[var(--text-secondary)]'
-                            }
-                          >
-                            {task}
+                          <span className="flex-1 flex items-start justify-between gap-2 min-w-0">
+                            <span
+                              className={
+                                checked
+                                  ? 'text-[var(--text-muted)] line-through'
+                                  : 'text-[var(--text-secondary)]'
+                              }
+                            >
+                              {task}
+                            </span>
+                            {auto?.label && (
+                              <span
+                                className={`shrink-0 font-mono text-[10px] px-1.5 py-0.5 rounded border mt-0.5 tabular-nums ${
+                                  auto.done || checked
+                                    ? 'bg-[var(--positive-soft)] border-[color-mix(in_srgb,var(--positive)_35%,transparent)] text-[var(--positive)]'
+                                    : 'bg-[var(--bg-raised)] border-[var(--border-hairline)] text-[var(--text-muted)]'
+                                }`}
+                              >
+                                {auto.label}
+                              </span>
+                            )}
                           </span>
                         </label>
                       </li>
@@ -359,6 +383,7 @@ export const RoadmapView: React.FC = () => {
             </div>
           );
         })}
+        </div>
       </div>
     </div>
   );

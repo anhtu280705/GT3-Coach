@@ -2462,26 +2462,30 @@ export const TOPICS: Topic[] = [
   {
     id: 'c2-var',
     chapter: 'Chương 2 · PTVP',
-    short: '2.7 Liouville, Euler & Hệ PTVP',
+    short: '2.7 Liouville, Euler, Lagrange & Hệ PTVP',
     priority: 'medium',
     tag: 'Chương 2 · Ôn chắc đạt 7.0+',
-    title: 'Liouville, PT Euler & Hệ PTVP cơ bản',
+    title: 'Liouville, PT Euler, Biến thiên hằng số & Hệ PTVP',
     intuition:
-      'Ba "mẹo biến đổi" gọn nhẹ: **Liouville** dùng 1 nghiệm đã biết để lôi ra nghiệm thứ 2; **Euler** đổi biến $|x|=e^t$ biến phương trình có $x^2 y\'\'$ về hệ số hằng; **Hệ PTVP** rút 1 biến thế vào phương trình còn lại để giải như cấp 2.',
+      'Bốn công cụ cốt lõi chốt trọn Chương 2: **Liouville** dùng 1 nghiệm đã biết để tìm nghiệm thứ 2; **Euler** đổi biến $|x|=e^t$ đưa PT có $x^2 y\'\'$ về hệ số hằng; **Biến thiên hằng số Lagrange** thay hằng số $C_1, C_2$ thành hàm $C_1(x), C_2(x)$ để giải vế phải lạ hoặc hệ số biến thiên; **Hệ PTVP** rút 1 biến thế vào PT còn lại (hoặc cộng/trừ khi đối xứng).',
     signs:
-      'Đề cho sẵn 1 nghiệm riêng $y_1$, hoặc dạng $x^2y\'\' + axy\' + by = 0$, hoặc hệ 2 phương trình vi phân cấp 1 đơn giản.',
+      "Đề cho sẵn 1 nghiệm riêng $y_1$, dạng $x^2y'' + axy' + by = f(x)$, PTVP cấp 2 có vế phải lạ ($\\tan x, \\frac{1}{\\cos x}, \\frac{e^x}{x}$), hoặc hệ 2 PTVP cấp 1.",
     decisionGuide: [
       {
         cue: "Cho $y'' + p(x)y' + q(x)y = 0$ và biết sẵn 1 nghiệm $y_1$",
-        action: 'Chia hệ số trước $y\'\'$ về $1$, rồi dùng công thức **Liouville** tìm $y_2$.',
+        action: "Chia hệ số trước $y''$ về $1$, rồi dùng công thức **Liouville** tìm $y_2$.",
       },
       {
-        cue: "Dạng **Euler** $x^2 y'' + axy' + by = 0$",
-        action: "Đặt $|x| = e^t \\Rightarrow xy' = y'_t,\\ x^2y'' = y''_t - y'_t$ đưa về hệ số hằng (mục 2.6).",
+        cue: "Dạng **Euler** $x^2 y'' + axy' + by = f(x)$",
+        action: "Đặt $|x| = e^t \\Rightarrow xy' = y'_t,\\ x^2y'' = y''_t - y'_t$ đưa về hệ số hằng theo $t$ (mục 2.6).",
+      },
+      {
+        cue: "PTVP cấp 2 có vế phải lạ ($\\tan x, \\frac{1}{\\cos x}, \\frac{e^x}{x}$) hoặc hệ số biến thiên sau khi có $y_1, y_2$",
+        action: "Chuẩn hóa hệ số trước $y''$ về $1$, rồi dùng **Biến thiên hằng số Lagrange** giải hệ 2 ẩn $C_1'(x), C_2'(x)$.",
       },
       {
         cue: 'Hệ 2 PTVP cấp 1 theo $y(x), z(x)$',
-        action: 'Từ PT(1) rút $z$ theo $y, y\'$, đạo hàm PT(1) rồi thay vào PT(2) để giải $y(x)$ trước.',
+        action: "Từ PT(1) rút $z$ theo $y, y'$, đạo hàm PT(1) rồi thay vào PT(2) để giải $y(x)$ trước (hoặc cộng/trừ khi hệ đối xứng).",
       },
     ],
     formulaItems: [
@@ -2495,18 +2499,26 @@ export const TOPICS: Topic[] = [
           "Với $x > 0$: $xy' = y'_t$, $\\quad x^2 y'' = y''_t - y'_t$ $\\Rightarrow$ PT đặc trưng nhanh: $k(k-1) + ak + b = 0$.",
       },
       {
+        label: 'Biến thiên hằng số Lagrange (tìm nghiệm tổng quát từ $y_1, y_2$)',
+        content:
+          "Chuẩn hóa PT về $y'' + p(x)y' + q(x)y = f(x)$ (nhớ chia hệ số trước $y''$ về $1$). Đặt $y = C_1(x)y_1 + C_2(x)y_2$, giải hệ:\n" +
+          "$$\\begin{cases} C_1' y_1 + C_2' y_2 = 0 \\\\ C_1' y_1' + C_2' y_2' = f(x) \\end{cases} \\implies C_1' = -\\frac{y_2 f(x)}{W},\\quad C_2' = \\frac{y_1 f(x)}{W}$$\n" +
+          "với định thức Wronski $W = y_1 y_2' - y_2 y_1' \\ne 0$, rồi lấy nguyên hàm tìm $C_1(x), C_2(x)$ và thay ngược lại vào $y$.",
+      },
+      {
         label: 'Hệ 2 PTVP tuyến tính cấp 1',
         content:
-          'Khử để đưa về 1 PT cấp 2 theo $y(x)$. Nghiệm của cả hệ **chỉ có đúng 2 hằng số $C_1, C_2$** dùng chung cho $y$ và $z$.',
+          'Khử để đưa về 1 PT cấp 2 theo $y(x)$ (nếu hệ đối xứng $y\' = ay+bz, z\' = by+az$ có thể đặt $u = y+z, v = y-z$ để tách ngay). Nghiệm của cả hệ **chỉ có đúng 2 hằng số $C_1, C_2$** dùng chung cho $y$ và $z$.',
       },
     ],
     steps: [
-      'Với Liouville: luôn chia hai vế cho hệ số của $y\'\'$ trước khi lấy $p(x)$.',
+      "Với Liouville: luôn chia hai vế cho hệ số của $y''$ trước khi lấy $p(x)$.",
       'Với Euler: giải PT hệ số hằng theo $t$, rồi đổi ngược $t = \\ln|x|$ ($e^{kt} = |x|^k$).',
+      "Với Biến thiên hằng số Lagrange: tìm cặp nghiệm độc lập tuyến tính $y_1, y_2$ của PT thuần nhất, chia hệ số $y''$ về $1$ để lấy đúng $f(x)$, giải hệ tìm $C_1', C_2'$ rồi tích phân thay vào $y = C_1(x)y_1 + C_2(x)y_2$.",
       'Với hệ PTVP: tìm $y(x)$ xong phải **thay ngược** vào biểu thức rút $z$ (không giải riêng sinh thêm $C_3, C_4$).',
     ],
     traps:
-      "Quên chia hệ số trước $y''$ khi áp dụng Liouville là lỗi sai phổ biến nhất (ví dụ $x^2 y'' + xy' - y = 0$ thì $p(x) = 1/x$, không phải $x$!).",
+      "Hai lỗi hay mất điểm nhất: (1) Quên chia hệ số trước $y''$ khi áp dụng Liouville hoặc Lagrange (phải chia cả vế phải $f(x)$ cho hệ số của $y''$!); (2) Trong hệ PTVP, giải riêng sinh ra 4 hằng số thay vì chỉ 2 hằng số $C_1, C_2$ dùng chung.",
     examples: [
       {
         title: 'Ví dụ 1 · Liouville từng bước (Đề cương II.3.4b)',
@@ -2530,8 +2542,31 @@ export const TOPICS: Topic[] = [
         ],
         conclusion: 'Nghiệm tổng quát: $y = C_1 |x| + C_2 |x|^{-5}$.',
       },
+      {
+        title: 'Ví dụ 3 · Biến thiên hằng số Lagrange',
+        problem: "Giải $y'' + y = \\frac{1}{\\cos x}$ với $x \\in \\left(-\\frac{\\pi}{2};\\, \\frac{\\pi}{2}\\right)$.",
+        steps: [
+          'Giải PT thuần nhất $k^2 + 1 = 0 \\Rightarrow k = \\pm i$, chọn $y_1 = \\cos x,\\ y_2 = \\sin x$.',
+          'Tính định thức Wronski: $W = y_1 y_2\' - y_2 y_1\' = \\cos^2 x + \\sin^2 x = 1$.',
+          "Lập hệ Lagrange (hệ số $y''$ đã là $1$): $\\begin{cases} C_1'\\cos x + C_2'\\sin x = 0 \\\\ -C_1'\\sin x + C_2'\\cos x = \\frac{1}{\\cos x} \\end{cases}$.",
+          "Giải hệ Cramer: $C_1' = -\\frac{\\sin x}{\\cos x} = -\\tan x \\Rightarrow C_1(x) = \\ln(\\cos x) + K_1$; $C_2' = \\frac{\\cos x}{\\cos x} = 1 \\Rightarrow C_2(x) = x + K_2$.",
+          'Thay $C_1(x), C_2(x)$ vào $y = C_1(x)\\cos x + C_2(x)\\sin x$.',
+        ],
+        conclusion: '$y = K_1\\cos x + K_2\\sin x + \\cos x\\ln(\\cos x) + x\\sin x$ ($K_1, K_2 \\in \\mathbb{R}$).',
+      },
+      {
+        title: 'Ví dụ 4 · Hệ PTVP tuyến tính cấp 1 (Đề CK 2024.2 Đ1)',
+        problem: "Giải hệ $\\begin{cases} y' = 3y + 4z \\\\ z' = 4y + 3z \\end{cases}$.",
+        steps: [
+          "Từ PT(1) rút $z = \\frac{1}{4}(y' - 3y)$, lấy đạo hàm được $z' = \\frac{1}{4}(y'' - 3y')$.",
+          "Thay $z$ và $z'$ vào PT(2): $\\frac{1}{4}(y'' - 3y') = 4y + \\frac{3}{4}(y' - 3y) \\iff y'' - 6y' - 7y = 0$.",
+          'Giải PTĐT $k^2 - 6k - 7 = 0 \\Rightarrow k = 7,\\ k = -1 \\Rightarrow y = C_1 e^{7x} + C_2 e^{-x}$.',
+          "Thay ngược tìm $z = \\frac{1}{4}(y' - 3y) = C_1 e^{7x} - C_2 e^{-x}$ *(Mẹo: hệ đối xứng có thể đặt $u = y+z,\\ v = y-z$ để tách 2 PT riêng cực nhanh)*.",
+        ],
+        conclusion: '$y = C_1 e^{7x} + C_2 e^{-x},\\ z = C_1 e^{7x} - C_2 e^{-x}$ ($C_1, C_2 \\in \\mathbb{R}$).',
+      },
     ],
-    skippedNote: 'Đã lược bỏ chứng minh Wronsky lý thuyết và dạng biến thiên hằng số Lagrange phức tạp (mức 8.5–10đ).',
+    skippedNote: 'Đã lược bỏ chứng minh lý thuyết định thức Wronski và giải hệ PTVP bằng trị riêng/vector riêng ma trận (mức 8.5–10đ).',
     quizzes: [
       {
         q: "Áp dụng Liouville cho $x^2 y'' + xy' - y = 0$ (biết $y_1 = x$), hàm $p(x)$ bằng:",
@@ -2544,6 +2579,17 @@ export const TOPICS: Topic[] = [
         opts: ['1', '2', '3', '4'],
         ans: 1,
         exp: 'Hệ 2 PT cấp 1 tương đương 1 PT cấp 2 nên chỉ có đúng 2 hằng số $C_1, C_2$ dùng chung cho cả $y$ và $z$.',
+      },
+      {
+        q: "Khi dùng biến thiên hằng số Lagrange cho $y'' + p(x)y' + q(x)y = f(x)$ với $y = C_1(x)y_1 + C_2(x)y_2$, hệ phương trình đúng là:",
+        opts: [
+          "$C_1' y_1 + C_2' y_2 = f(x)$ và $C_1' y_1' + C_2' y_2' = 0$",
+          "$C_1' y_1 + C_2' y_2 = 0$ và $C_1' y_1' + C_2' y_2' = f(x)$",
+          "$C_1 y_1 + C_2 y_2 = 0$ và $C_1' y_1 + C_2' y_2 = f(x)$",
+          "$C_1' y_1' + C_2' y_2' = 0$ và $C_1' y_1'' + C_2' y_2'' = f(x)$",
+        ],
+        ans: 1,
+        exp: "Phương trình đầu đặt bằng $0$ để khử đạo hàm $C_1', C_2'$ khi tính $y'$; phương trình hai bằng $f(x)$ (nhớ chia hệ số trước $y''$ về $1$).",
       },
     ],
     exercises: [
@@ -3153,13 +3199,13 @@ export const TOPICS: Topic[] = [
   {
     id: 'c3-ode',
     chapter: 'Chương 3 · Laplace',
-    short: '3.3 Giải PTVP bằng Laplace',
+    short: '3.3 Giải PTVP & Hệ bằng Laplace',
     priority: 'core',
     tag: 'Chương 3 · 1.0–1.5đ chắc chắn',
-    title: 'Giải PTVP bằng biến đổi Laplace',
+    title: 'Giải PTVP & Hệ PTVP bằng biến đổi Laplace',
     intuition:
       'Laplace biến phép đạo hàm khó chịu thành phép nhân với $s$: từ một phương trình vi phân, ta chỉ cần giải phương trình đại số tìm $X(s)$ rồi tra ngược lại là ra luôn nghiệm riêng (không cần tìm $C_1, C_2$!).',
-    signs: "Đề cho PTVP cấp 1–3 hệ số hằng kèm điều kiện đầu $x(0), x'(0), \\dots$ và yêu cầu giải bằng Laplace.",
+    signs: "Đề cho PTVP cấp 1–3 hệ số hằng kèm điều kiện đầu $x(0), x'(0), \\dots$, hoặc hệ 2 PTVP tuyến tính kèm điều kiện đầu $x(0), y(0)$, và yêu cầu giải bằng Laplace.",
     formulaItems: [
       {
         label: 'Sơ đồ 3 bước giải',
@@ -3173,12 +3219,19 @@ export const TOPICS: Topic[] = [
           "• $\\mathcal{L}\\{x''\\} = s^2 X(s) - sx(0) - x'(0)$\n" +
           "• $\\mathcal{L}\\{x'''\\} = s^3 X(s) - s^2 x(0) - sx'(0) - x''(0)$",
       },
+      {
+        label: 'Giải hệ 2 PTVP bằng Laplace (Cramer theo $X(s), Y(s)$)',
+        content:
+          'Biến đổi Laplace cả 2 phương trình về hệ đại số tuyến tính:\n' +
+          '$$\\begin{cases} A(s)X + B(s)Y = P(s) \\\\ C(s)X + D(s)Y = Q(s) \\end{cases}$$\n' +
+          'Tính định thức $\\Delta = AD - BC$, suy ra $X(s) = \\frac{PD - BQ}{\\Delta}$, $Y(s) = \\frac{AQ - PC}{\\Delta}$, tách phân thức rồi lấy $\\mathcal{L}^{-1}$.',
+      },
     ],
     steps: [
       'Đặt $X(s) = \\mathcal{L}\\{x(t)\\}$, tác động $\\mathcal{L}$ vào cả 2 vế và thay điều kiện đầu.',
       'Gom tất cả số hạng có $X(s)$ sang vế trái, chuyển số hạng còn lại sang vế phải.',
-      'Chia để rút $X(s) = \\frac{P(s)}{Q(s)}$.',
-      'Tách phân thức (dùng mẹo Che tay mục 3.2) rồi lấy $\\mathcal{L}^{-1}$ ra nghiệm $x(t)$.',
+      'Chia để rút $X(s) = \\frac{P(s)}{Q(s)}$ (với hệ 2 PT thì dùng định thức Cramer tìm $X(s), Y(s)$).',
+      'Tách phân thức (dùng mẹo Che tay mục 3.2) rồi lấy $\\mathcal{L}^{-1}$ ra nghiệm $x(t)$ (và $y(t)$).',
     ],
     traps:
       "Cẩn thận 2 lỗi hay mất điểm nhất: (1) Sai dấu khi thay điều kiện đầu âm ($x'(0) = -3 \\Rightarrow -x'(0) = +3$); (2) Quên nhân hệ số trước $x''$ vào cả cụm điều kiện đầu ($4x'' \\to 4[s^2 X - sx(0) - x'(0)]$).",
@@ -3207,8 +3260,19 @@ export const TOPICS: Topic[] = [
         ],
         conclusion: 'Nghiệm: $y(t) = -e^{-t} + te^{-t} + e^{-2t}$.',
       },
+      {
+        title: 'Ví dụ 3 · Giải hệ PTVP bằng Laplace',
+        problem: "Giải hệ $\\begin{cases} x' = y \\\\ y' = -x \\end{cases}$ với $x(0) = 1,\\ y(0) = 0$.",
+        steps: [
+          'Biến đổi Laplace hai phương trình: $\\begin{cases} sX - 1 = Y \\\\ sY = -X \\end{cases} \\iff \\begin{cases} sX - Y = 1 \\\\ X + sY = 0 \\end{cases}$.',
+          'Tính định thức: $\\Delta = s\\cdot s - (-1)\\cdot 1 = s^2 + 1$.',
+          'Áp dụng quy tắc Cramer: $X(s) = \\frac{1\\cdot s - (-1)\\cdot 0}{s^2 + 1} = \\frac{s}{s^2 + 1}$; $Y(s) = \\frac{s\\cdot 0 - 1\\cdot 1}{s^2 + 1} = \\frac{-1}{s^2 + 1}$.',
+          'Lấy biến đổi Laplace ngược từng hàm.',
+        ],
+        conclusion: '$x(t) = \\cos t,\\ y(t) = -\\sin t$.',
+      },
     ],
-    skippedNote: 'Đã bỏ dạng PTVP hệ số chứa $t$ ($\\mathcal{L}\\{tx^{(n)}\\}$) và hệ PTVP phức tạp bằng Laplace (mức 9–10 điểm).',
+    skippedNote: 'Đã bỏ dạng PTVP hệ số chứa $t$ ($\\mathcal{L}\\{tx^{(n)}\\}$ — mức 9–10 điểm).',
     quizzes: [
       {
         q: "Với $x(0) = 2, x'(0) = -3$, biến đổi Laplace $\\mathcal{L}\\{x''(t)\\}$ là:",

@@ -2,6 +2,7 @@ import React, { createContext, useCallback, useContext, useEffect, useMemo, useS
 import { StudyState, TabId } from '../types';
 import { ROADMAP_DAYS } from '../data/roadmapData';
 import { createDefaultState, loadLocalState, saveLocalState } from '../utils/storage';
+import { applyAutoRoadmapChecks } from '../utils/roadmapSync';
 import { triggerCelebration } from '../components/CelebrationBurst';
 
 export type ToastTone = 'positive' | 'accent' | 'info';
@@ -35,7 +36,11 @@ interface AppContextValue {
 const AppContext = createContext<AppContextValue | null>(null);
 
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [state, setState] = useState<StudyState>(() => loadLocalState());
+  const [state, setState] = useState<StudyState>(() => {
+    const initial = loadLocalState();
+    const { dayChecks } = applyAutoRoadmapChecks(initial);
+    return { ...initial, dayChecks };
+  });
   const [activeTab, setActiveTab] = useState<TabId>('roadmap');
   const [toasts, setToasts] = useState<ToastItem[]>([]);
 
@@ -129,22 +134,44 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     [updateState, showToast]
   );
 
+  const syncRoadmapChecks = useCallback(
+    (nextState: StudyState, baseToast?: string): StudyState => {
+      const { dayChecks, newlyCheckedKeys, newlyCompletedDays } =
+        applyAutoRoadmapChecks(nextState);
+      if (newlyCompletedDays.length > 0) {
+        triggerCelebration();
+        const label = newlyCompletedDays.map((n) => `Ngày ${n}`).join(', ');
+        showToast(`Tự động hoàn thành ${label} trong lộ trình!`, 'positive');
+      } else if (newlyCheckedKeys.length > 0) {
+        showToast(
+          baseToast ? `${baseToast} · Đã tick Lộ trình` : 'Đã tự động tick vào Lộ trình 10 ngày',
+          'positive'
+        );
+      } else if (baseToast) {
+        showToast(baseToast, 'positive');
+      }
+      return newlyCheckedKeys.length > 0 ? { ...nextState, dayChecks } : nextState;
+    },
+    [showToast]
+  );
+
   const toggleTopicDone = useCallback(
     (topicId: string) => {
       updateState((prev) => {
         const wasDone = !!prev.doneTopics[topicId];
-        if (!wasDone) {
-          triggerCelebration();
-          showToast('+50 XP · Đã nắm vững dạng bài', 'positive');
-        }
-        return {
+        const next: StudyState = {
           ...prev,
           xp: !wasDone ? prev.xp + 50 : prev.xp,
           doneTopics: { ...prev.doneTopics, [topicId]: !wasDone },
         };
+        if (!wasDone) {
+          triggerCelebration();
+          return syncRoadmapChecks(next, '+50 XP · Đã nắm vững dạng bài');
+        }
+        return next;
       });
     },
-    [updateState, showToast]
+    [updateState, syncRoadmapChecks]
   );
 
   const toggleExerciseDone = useCallback(
@@ -152,30 +179,33 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       updateState((prev) => {
         const map = prev.doneExercises ?? {};
         const wasDone = !!map[exKey];
-        if (!wasDone) showToast('+15 XP · Đã xong bài tự luyện', 'positive');
-        return {
+        const next: StudyState = {
           ...prev,
           xp: !wasDone ? prev.xp + 15 : prev.xp,
           doneExercises: { ...map, [exKey]: !wasDone },
         };
+        if (!wasDone) {
+          return syncRoadmapChecks(next, '+15 XP · Đã xong bài tự luyện');
+        }
+        return next;
       });
     },
-    [updateState, showToast]
+    [updateState, syncRoadmapChecks]
   );
 
   const markQuizCorrect = useCallback(
     (quizKey: string) => {
       updateState((prev) => {
         if (prev.answeredQuiz[quizKey]) return prev;
-        showToast('+20 XP · Chính xác', 'positive');
-        return {
+        const next: StudyState = {
           ...prev,
           xp: prev.xp + 20,
           answeredQuiz: { ...prev.answeredQuiz, [quizKey]: true },
         };
+        return syncRoadmapChecks(next, '+20 XP · Chính xác');
       });
     },
-    [updateState, showToast]
+    [updateState, syncRoadmapChecks]
   );
 
   const setCurrentTopic = useCallback(
@@ -206,16 +236,19 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const setExamQuestionScore = useCallback(
     (examId: string, qIdx: number, score: number, total: number) => {
-      updateState((prev) => ({
-        ...prev,
-        examScores: {
-          ...prev.examScores,
-          [examId]: { ...(prev.examScores[examId] ?? {}), [qIdx]: score },
-        },
-        doneExams: { ...prev.doneExams, [examId]: total },
-      }));
+      updateState((prev) => {
+        const next: StudyState = {
+          ...prev,
+          examScores: {
+            ...prev.examScores,
+            [examId]: { ...(prev.examScores[examId] ?? {}), [qIdx]: score },
+          },
+          doneExams: { ...prev.doneExams, [examId]: total },
+        };
+        return syncRoadmapChecks(next);
+      });
     },
-    [updateState]
+    [updateState, syncRoadmapChecks]
   );
 
   const resetAllProgress = useCallback(() => {
@@ -228,7 +261,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   }, [showToast]);
 
   const replaceState = useCallback((next: StudyState) => {
-    setState(next);
+    const { dayChecks } = applyAutoRoadmapChecks(next);
+    setState({ ...next, dayChecks });
   }, []);
 
   const value = useMemo<AppContextValue>(
