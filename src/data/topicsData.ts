@@ -2740,64 +2740,121 @@ export const TOPICS: Topic[] = [
   {
     id: 'c3-fwd',
     chapter: 'Chương 3 · Laplace',
-    short: '3.1 Laplace thuận & Tịnh tiến',
+    short: '3.1 Laplace thuận, Hạ bậc & Tịnh tiến',
     priority: 'core',
     tag: 'Chương 3 · 1.0đ dễ ăn (Câu 5a)',
-    title: 'Biến đổi Laplace thuận & các phép tịnh tiến',
+    title: 'Biến đổi Laplace thuận, Biến đổi lượng giác & Phép tịnh tiến',
     intuition:
       'Laplace giống như một "cỗ máy đổi ngôn ngữ": nó biến các hàm theo thời gian $t$ (khó lấy đạo hàm) thành các phân thức đơn giản theo biến $s$.',
-    signs: 'Đề yêu cầu tính $\\mathcal{L}\\{f(t)\\}(s)$ bằng bảng cơ bản, tịnh tiến $s$, nhân $t^n$ hoặc hàm nhánh Heaviside.',
+    signs:
+      'Đề yêu cầu tính $\\mathcal{L}\\{f(t)\\}(s)$ bằng tính chất tuyến tính, hạ bậc/nhân đôi/cộng góc lượng giác, tịnh tiến $s$, nhân $t^n$ hoặc hàm nhánh Heaviside.',
+    decisionGuide: [
+      {
+        cue: 'Gặp $\\sin^2 kt, \\cos^2 kt, \\sin kt\\cos kt, \\sin(kt + \\varphi)$ hoặc $(a + t)^n$',
+        action: '**Khai triển / hạ bậc / cộng góc trước**, tách tuyến tính rồi tra bảng 7 công thức gốc.',
+      },
+      {
+        cue: 'Gặp nhân với $e^{at}$',
+        action: 'Che $e^{at}$ lại, tính $F(s)$ phần còn lại trước; **bước cuối cùng** thay $s \\to s - a$ (tịnh tiến $s$).',
+      },
+      {
+        cue: 'Gặp nhân với $t$ hoặc $t^n$ (đi kèm $\\sin, \\cos$)',
+        action: "Tính $F(s)$ phần còn lại rồi áp $(-1)^n F^{(n)}(s)$ (với $n = 1$: $-F'(s)$).",
+      },
+      {
+        cue: 'Gặp hàm nhánh từng khúc $\\begin{cases}\\dots\\end{cases}$',
+        action: 'Chuyển sang hàm Heaviside $u(t - a)$, đổi **mọi** chữ $t$ về cụm $(t - a)$ rồi áp $e^{-as} F(s)$.',
+      },
+      {
+        cue: 'Kết hợp cả $t^n$ và $e^{at}$ (vd: $te^{2t}\\cos 3t$)',
+        action: 'Làm theo đúng thứ tự: **Lượng giác → Nhân $t^n$ → Tịnh tiến $s$ cuối cùng**, chốt giao miền $s > \\max(a_i)$.',
+      },
+    ],
     formulaItems: [
       {
+        label: 'Tính chất tuyến tính & Biến đổi sơ cấp (luôn làm trước khi tra bảng)',
+        content:
+          '• Tuyến tính: $\\mathcal{L}\\{\\alpha f + \\beta g\\} = \\alpha\\mathcal{L}\\{f\\} + \\beta\\mathcal{L}\\{g\\}$ (miền hội tụ: giao các miền $s > \\max$).\n' +
+          '• Hạ bậc: $\\sin^2 u = \\frac{1 - \\cos 2u}{2}$, $\\ \\cos^2 u = \\frac{1 + \\cos 2u}{2}$; Nhân đôi: $\\sin u\\cos u = \\frac{1}{2}\\sin 2u$.\n' +
+          '• Cộng góc: $\\sin(kt \\pm \\varphi) = \\sin kt\\cos\\varphi \\pm \\cos kt\\sin\\varphi$, $\\ \\cos(kt \\pm \\varphi) = \\cos kt\\cos\\varphi \\mp \\sin kt\\sin\\varphi$.',
+      },
+      {
         label: 'Tịnh tiến $s$ (gặp $e^{at}$)',
-        content: '$\\mathcal{L}\\{e^{at} f(t)\\}(s) = F(s - a)$ (nhớ **làm sau cùng**: thay mọi $s$ thành $s - a$).',
+        content: '$\\mathcal{L}\\{e^{at} f(t)\\}(s) = F(s - a)$ (nhớ **làm sau cùng**: thay mọi $s$ thành $s - a$; miền hội tụ dịch sang $s > s_0 + a$).',
       },
       {
         label: 'Nhân với $t^n$',
-        content: "$\\mathcal{L}\\{t^n f(t)\\}(s) = (-1)^n F^{(n)}(s)$ (với $n=1$: $-F'(s)$).",
+        content: "$\\mathcal{L}\\{t^n f(t)\\}(s) = (-1)^n F^{(n)}(s)$ (với $n = 1$: $-F'(s)$).",
       },
       {
-        label: 'Tịnh tiến $t$ (hàm Heaviside $u(t-a)$)',
-        content: '$\\mathcal{L}\\{u(t-a)f(t-a)\\}(s) = e^{-as} F(s)$ (phải đổi **mọi** chữ $t$ trong ngoặc về $(t-a)$!).',
+        label: 'Chuyển hàm từng khúc sang Heaviside $u(t - a)$',
+        content:
+          '• Bật từ $a$: $f(t) = \\begin{cases} 0, & t < a \\\\ g(t), & t \\ge a \\end{cases} \\implies f(t) = u(t - a)g(t)$.\n' +
+          '• Bật trên $[a, b)$: $g(t)$ trên $[a, b)$ và $0$ ngoài đoạn $\\implies g(t)[u(t - a) - u(t - b)]$.',
+      },
+      {
+        label: 'Tịnh tiến $t$ (hàm Heaviside $u(t - a)$)',
+        content: '$\\mathcal{L}\\{u(t - a)f(t - a)\\}(s) = e^{-as} F(s)$ (phải đổi **mọi** chữ $t$ trong ngoặc về $(t - a)$!).',
       },
     ],
     quickRef: {
-      title: 'Bảng 7 công thức Laplace gốc phải thuộc lòng',
+      title: 'Bảng 7 công thức Laplace gốc kèm điều kiện hội tụ $s$',
       rows: [
-        ['$\\mathcal{L}\\{1\\} = \\frac{1}{s}$', '$\\mathcal{L}\\{t^n\\} = \\frac{n!}{s^{n+1}}$ ($n \\in \\mathbb{N}$)'],
-        ['$\\mathcal{L}\\{e^{at}\\} = \\frac{1}{s - a}$', '$\\mathcal{L}\\{u(t-a)\\} = \\frac{e^{-as}}{s}$'],
-        ['$\\mathcal{L}\\{\\cos kt\\} = \\frac{s}{s^2 + k^2}$', '$\\mathcal{L}\\{\\sin kt\\} = \\frac{k}{s^2 + k^2}$'],
-        ['$\\mathcal{L}\\{e^{at}\\cos kt\\} = \\frac{s-a}{(s-a)^2+k^2}$', '$\\mathcal{L}\\{e^{at}\\sin kt\\} = \\frac{k}{(s-a)^2+k^2}$'],
+        ['$\\mathcal{L}\\{1\\} = \\frac{1}{s}$ ($s > 0$)', '$\\mathcal{L}\\{t^n\\} = \\frac{n!}{s^{n+1}}$ ($n \\in \\mathbb{N},\\ s > 0$)'],
+        ['$\\mathcal{L}\\{e^{at}\\} = \\frac{1}{s - a}$ ($s > a$)', '$\\mathcal{L}\\{u(t - a)\\} = \\frac{e^{-as}}{s}$ ($s > 0,\\ a > 0$)'],
+        ['$\\mathcal{L}\\{\\cos kt\\} = \\frac{s}{s^2 + k^2}$ ($s > 0$)', '$\\mathcal{L}\\{\\sin kt\\} = \\frac{k}{s^2 + k^2}$ ($s > 0$)'],
+        ['$\\mathcal{L}\\{e^{at}\\cos kt\\} = \\frac{s - a}{(s - a)^2 + k^2}$ ($s > a$)', '$\\mathcal{L}\\{e^{at}\\sin kt\\} = \\frac{k}{(s - a)^2 + k^2}$ ($s > a$)'],
       ],
     },
     steps: [
-      'Khai triển hằng đẳng thức / hạ bậc lượng giác để tách thành tổng các hàm quen.',
-      'Nếu có $e^{at}$, tính Laplace của phần còn lại trước rồi mới thay $s \\to s - a$ **ở bước cuối cùng**.',
-      'Nếu có $u(t-a)$, cộng trừ $a$ để ép mọi chữ $t$ thành cụm $(t-a)$ trước khi áp công thức.',
+      'Khai triển hằng đẳng thức, hạ bậc, nhân đôi hoặc cộng góc lượng giác để tách thành tổng các hàm quen.',
+      'Nếu là hàm từng khúc, biểu diễn qua hàm Heaviside $u(t - a)$ và cộng trừ $a$ để ép mọi chữ $t$ thành cụm $(t - a)$.',
+      "Tra bảng 7 công thức gốc; nếu có nhân $t^n$ thì áp $(-1)^n F^{(n)}(s)$ (với $n = 1$: $-F'(s)$).",
+      'Nếu có nhân $e^{at}$, thay $s \\to s - a$ **ở bước cuối cùng**, rồi ghi rõ giao điều kiện hội tụ ($s > \\max$).',
     ],
     traps:
-      'Quên đổi $t$ thành $(t-a) + a$ khi gặp Heaviside: $u(t-2)e^{-t}$ **không phải** $\\frac{e^{-2s}}{s+1}$ mà phải tách $e^{-t} = e^{-2}e^{-(t-2)}$ để ra $\\frac{e^{-2}e^{-2s}}{s+1}$!',
+      'Quên đổi $t$ thành $(t-a) + a$ khi gặp Heaviside: $u(t-2)e^{-t}$ **không phải** $\\frac{e^{-2s}}{s+1}$ mà phải tách $e^{-t} = e^{-2}e^{-(t-2)}$ để ra $\\frac{e^{-2}e^{-2s}}{s+1}$! Ngoài ra, quên ghi giao điều kiện hội tụ (vd: $s > 2$ và $s > 0$ thì lấy $s > 2$) dễ bị trừ điểm trình bày.',
     examples: [
       {
-        title: 'Ví dụ 1 · Tịnh tiến $s$ (Đề CK 2023.2 NN1 Kíp 2)',
+        title: 'Ví dụ 1 · Tuyến tính, Hạ bậc & Nhân đôi lượng giác',
+        problem: 'Tính $\\mathcal{L}\\{2\\sin^2 2t + \\sin t\\cos t\\}$.',
+        steps: [
+          'Dùng hạ bậc $2\\sin^2 2t = 1 - \\cos 4t$ và nhân đôi $\\sin t\\cos t = \\frac{1}{2}\\sin 2t$.',
+          'Hàm trở thành: $1 - \\cos 4t + \\frac{1}{2}\\sin 2t$.',
+          'Tách tuyến tính và tra bảng gốc ($s > 0$): $\\frac{1}{s} - \\frac{s}{s^2 + 16} + \\frac{1}{2}\\cdot\\frac{2}{s^2 + 4}$.',
+        ],
+        conclusion: '$F(s) = \\frac{1}{s} - \\frac{s}{s^2 + 16} + \\frac{1}{s^2 + 4}$ ($s > 0$).',
+      },
+      {
+        title: 'Ví dụ 2 · Tịnh tiến $s$ (Đề CK 2023.2 NN1 Kíp 2)',
         problem: 'Tính $\\mathcal{L}\\{(e^{-t}+1)^2 \\sin 3t\\}$.',
         steps: [
           'Khai triển bình phương: $(e^{-t}+1)^2\\sin 3t = e^{-2t}\\sin 3t + 2e^{-t}\\sin 3t + \\sin 3t$.',
           'Nhớ công thức gốc: $\\mathcal{L}\\{\\sin 3t\\} = \\frac{3}{s^2 + 9}$.',
           'Áp tịnh tiến $s$ cho từng số hạng: thay $s \\to s+2$ ở hạng đầu, $s \\to s+1$ ở hạng hai.',
         ],
-        conclusion: '$F(s) = \\frac{3}{(s+2)^2+9} + \\frac{6}{(s+1)^2+9} + \\frac{3}{s^2+9}$.',
+        conclusion: '$F(s) = \\frac{3}{(s+2)^2+9} + \\frac{6}{(s+1)^2+9} + \\frac{3}{s^2+9}$ ($s > 0$).',
       },
       {
-        title: 'Ví dụ 2 · Hàm Heaviside (Đổi $t$ về $t-a$)',
-        problem: 'Tính $\\mathcal{L}\\{u(t - 2) e^{-t}\\}$.',
+        title: 'Ví dụ 3 · Nhân $t$ kết hợp Tịnh tiến $s$',
+        problem: 'Tính $\\mathcal{L}\\{te^{-t}\\sin 2t\\}$.',
         steps: [
-          'Cần đưa biểu thức đi cùng $u(t-2)$ về hàm theo $(t-2)$.',
-          'Viết $t = (t - 2) + 2 \\Rightarrow e^{-t} = e^{-(t-2) - 2} = e^{-2} \\cdot e^{-(t-2)}$.',
-          'Đưa hằng số $e^{-2}$ ra ngoài: $e^{-2}\\mathcal{L}\\{u(t-2)e^{-(t-2)}\\}$.',
-          'Áp công thức tịnh tiến $t$ với $f(t) = e^{-t} \\Rightarrow F(s) = \\frac{1}{s+1}$.',
+          'Che $e^{-t}$ lại, đặt $g(t) = \\sin 2t \\Rightarrow G(s) = \\frac{2}{s^2 + 4}$ ($s > 0$).',
+          "Áp tính chất nhân $t$: $\\mathcal{L}\\{t\\sin 2t\\} = -G'(s) = -\\frac{-4s}{(s^2 + 4)^2} = \\frac{4s}{(s^2 + 4)^2}$ ($s > 0$).",
+          'Bước cuối cùng: áp tịnh tiến $s \\to s + 1$ (ứng với $e^{-t}$), điều kiện $s + 1 > 0 \\iff s > -1$.',
         ],
-        conclusion: '$\\mathcal{L}\\{u(t-2)e^{-t}\\} = e^{-2} \\cdot e^{-2s} \\cdot \\frac{1}{s+1} = \\frac{e^{-2(s+1)}}{s+1}$.',
+        conclusion: '$F(s) = \\frac{4(s + 1)}{[(s + 1)^2 + 4]^2}$ ($s > -1$).',
+      },
+      {
+        title: 'Ví dụ 4 · Hàm từng khúc & Heaviside (Đổi $t$ về $t-a$)',
+        problem: 'Tính $\\mathcal{L}\\{g(t)\\}$ với $g(t) = \\begin{cases} 0, & t < 2 \\\\ e^{-t}, & t \\ge 2 \\end{cases}$.',
+        steps: [
+          'Chuyển sang hàm Heaviside: $g(t) = u(t - 2)e^{-t}$.',
+          'Ép $t$ thành $(t - 2)$: viết $t = (t - 2) + 2 \\Rightarrow e^{-t} = e^{-2} \\cdot e^{-(t - 2)}$.',
+          'Đưa hằng số $e^{-2}$ ra ngoài: $e^{-2}\\mathcal{L}\\{u(t - 2)e^{-(t - 2)}\\}$.',
+          'Áp công thức tịnh tiến $t$ với $f(t) = e^{-t} \\Rightarrow F(s) = \\frac{1}{s + 1}$ ($s > -1$).',
+        ],
+        conclusion: '$\\mathcal{L}\\{g(t)\\} = e^{-2} \\cdot e^{-2s} \\cdot \\frac{1}{s + 1} = \\frac{e^{-2(s + 1)}}{s + 1}$ ($s > -1$).',
       },
     ],
     skippedNote: 'Đã bỏ công thức chia $t$ ($\\int_s^\\infty F(\\lambda)\\,d\\lambda$) vì ít ra ở mức 7.0 điểm.',
@@ -2965,8 +3022,16 @@ export const TOPICS: Topic[] = [
         action: 'Dùng **mẹo Che tay** tìm hệ số $A$ trong 5 giây.',
       },
       {
+        cue: 'Mẫu có **nghiệm bội** $(s - a)^2$ hoặc $s^n$',
+        action: 'Tách đủ bậc $\\frac{A_1}{s-a} + \\frac{A_2}{(s-a)^2}$; che tay lấy bậc cao nhất $A_2$, rồi đồng nhất hệ số bậc cao nhất ở tử (hoặc thay $s = 0$) lấy $A_1$. Tra ngược $\\frac{1}{(s-a)^{n+1}} \\to \\frac{t^n}{n!}e^{at}$.',
+      },
+      {
         cue: 'Mẫu bậc 2 vô nghiệm $s^2 + ps + q$',
         action: 'Gom hằng đẳng thức $(s - a)^2 + b^2$, tách tử thành $M(s-a) + N$ để ra $\\cos bt$ và $\\sin bt$.',
+      },
+      {
+        cue: 'Mẫu dạng $\\frac{1}{s(s^2+k^2)}$ hoặc tử dạng $(s+1)^n - s^n$',
+        action: 'Dùng **mẹo tách nhanh** tử theo mẫu thay vì lập hệ phương trình dài.',
       },
       {
         cue: 'Có nhân $e^{-as}$ ở tử',
@@ -2975,13 +3040,22 @@ export const TOPICS: Topic[] = [
     ],
     formulaItems: [
       {
-        label: 'Tách phân thức mẫu bậc 1 lặp',
-        content: '$(s-a)^n \\to \\frac{A_1}{s-a} + \\frac{A_2}{(s-a)^2} + \\dots + \\frac{A_n}{(s-a)^n}$.',
+        label: 'Tách phân thức mẫu bậc 1 lặp & công thức tra ngược',
+        content:
+          '$(s-a)^n \\to \\frac{A_1}{s-a} + \\frac{A_2}{(s-a)^2} + \\dots + \\frac{A_n}{(s-a)^n}$.\n' +
+          'Tra ngược từng hạng (nhớ chia $n!$):\n' +
+          '$$\\mathcal{L}^{-1}\\left\\{\\frac{1}{(s - a)^{n+1}}\\right\\} = \\frac{t^n}{n!}e^{at} \\quad (n \\in \\mathbb{N})$$',
       },
       {
         label: 'Tách phân thức mẫu bậc 2 vô nghiệm',
         content:
           '$\\frac{Ms+N}{(s-a)^2+b^2} = M\\frac{s-a}{(s-a)^2+b^2} + \\frac{Ma+N}{b}\\cdot\\frac{b}{(s-a)^2+b^2} \\xrightarrow{\\mathcal{L}^{-1}} e^{at}\\left(M\\cos bt + \\frac{Ma+N}{b}\\sin bt\\right)$.',
+      },
+      {
+        label: 'Mẹo tách nhanh không cần giải hệ',
+        content:
+          '• $\\frac{1}{s(s^2 + k^2)} = \\frac{1}{k^2}\\left(\\frac{1}{s} - \\frac{s}{s^2 + k^2}\\right) \\xrightarrow{\\mathcal{L}^{-1}} \\frac{1 - \\cos kt}{k^2}$.\n' +
+          '• Tử dạng hiệu lũy thừa: $\\frac{2s + 1}{(s^2 + s)^2} = \\frac{1}{s^2} - \\frac{1}{(s + 1)^2}$; $\\ \\frac{3s^2 + 3s + 1}{(s^2 + s)^3} = \\frac{1}{s^3} - \\frac{1}{(s + 1)^3}$.',
       },
       {
         label: 'Tịnh tiến $t$ (gặp $e^{-as}$)',
@@ -2998,12 +3072,12 @@ export const TOPICS: Topic[] = [
     },
     steps: [
       'Phân tích mẫu $Q(s)$ thành nhân tử bậc 1 và tam thức bậc 2 vô nghiệm.',
-      'Dùng mẹo **Che tay** lấy ngay các hệ số của nghiệm đơn.',
+      'Dùng mẹo **Che tay** lấy ngay các hệ số của nghiệm đơn (và bậc cao nhất của nghiệm bội).',
       'Thay $s = 0$ hoặc $s = 1$ (hoặc đồng nhất hệ số) để tìm các hệ số còn lại.',
-      'Gom bình phương $(s-a)^2 + b^2$ và kiểm tra kỹ phép chia $b$ trước hàm $\\sin bt$.',
+      'Gom bình phương $(s-a)^2 + b^2$ và kiểm tra kỹ phép chia $b$ trước $\\sin bt$ và chia $n!$ ở lũy thừa $(s-a)^{n+1}$.',
     ],
     traps:
-      'Quên chia lại $b$ trước hàm $\\sin bt$: $\\mathcal{L}^{-1}\\left\\{\\frac{3}{s^2+25}\\right\\} = \\frac{3}{5}\\sin 5t$ (không phải $3\\sin 5t$!).',
+      'Hai lỗi hay mất điểm nhất: (1) Quên chia lại $b$ trước hàm $\\sin bt$ ($\\mathcal{L}^{-1}\\{\\frac{3}{s^2+25}\\} = \\frac{3}{5}\\sin 5t$); (2) Quên chia $n!$ khi lấy ngược $\\frac{1}{(s-a)^{n+1}}$ (vd: $\\mathcal{L}^{-1}\\{\\frac{1}{(s+1)^3}\\} = \\frac{t^2}{2!}e^{-t}$, không phải $t^2 e^{-t}$!).',
     examples: [
       {
         title: 'Ví dụ 1 · Tách phân thức đủ từng bước (Đề CTTT 2023.2)',
@@ -3027,6 +3101,18 @@ export const TOPICS: Topic[] = [
           'Mở $e^{-2s}$ ($a = 2$): nhân $u(t-2)$ và thay **mọi** chữ $t$ thành $(t-2)$.',
         ],
         conclusion: '$u(t-2)(t-2)e^{t-2}$.',
+      },
+      {
+        title: 'Ví dụ 3 · Mẫu có nghiệm bội $(s - a)^2$',
+        problem: 'Tính $\\mathcal{L}^{-1}\\left\\{\\frac{3s - 1}{(s - 1)^2(s + 1)}\\right\\}$.',
+        steps: [
+          'Đặt dạng tách đủ bậc: $\\frac{3s - 1}{(s - 1)^2(s + 1)} = \\frac{A}{s - 1} + \\frac{B}{(s - 1)^2} + \\frac{C}{s + 1}$.',
+          'Che $(s + 1)$, thay $s = -1$: $C = \\frac{3(-1) - 1}{(-1 - 1)^2} = \\frac{-4}{4} = -1$.',
+          'Che $(s - 1)^2$, thay $s = 1$: $B = \\frac{3(1) - 1}{1 + 1} = \\frac{2}{2} = 1$.',
+          'Đồng nhất hệ số $s^2$ ở tử: $A + C = 0 \\Rightarrow A = -C = 1$.',
+          'Lấy Laplace ngược từng mảnh: $\\frac{1}{s-1} + \\frac{1}{(s-1)^2} - \\frac{1}{s+1}$.',
+        ],
+        conclusion: '$f(t) = e^t + te^t - e^{-t}$.',
       },
     ],
     skippedNote: 'Đã bỏ Tích chập (Convolution) và Laplace ngược hàm $\\ln, \\arctan$ để tập trung mức 7.0 điểm.',
@@ -3206,11 +3292,27 @@ export const TOPICS: Topic[] = [
     intuition:
       'Laplace biến phép đạo hàm khó chịu thành phép nhân với $s$: từ một phương trình vi phân, ta chỉ cần giải phương trình đại số tìm $X(s)$ rồi tra ngược lại là ra luôn nghiệm riêng (không cần tìm $C_1, C_2$!).',
     signs: "Đề cho PTVP cấp 1–3 hệ số hằng kèm điều kiện đầu $x(0), x'(0), \\dots$, hoặc hệ 2 PTVP tuyến tính kèm điều kiện đầu $x(0), y(0)$, và yêu cầu giải bằng Laplace.",
+    decisionGuide: [
+      {
+        cue: '1 PTVP cấp 1–3, vế phải sơ cấp ($1, t, e^{at}, \\sin kt, \\cos kt$)',
+        action: 'Lấy $\\mathcal{L}$ cả 2 vế, thay đúng ĐK đầu, rút $X(s)$ rồi tách phân thức (mục 3.2).',
+      },
+      {
+        cue: '1 PTVP cấp 2–3, vế phải là **hàm nhánh từng khúc**',
+        action: 'Viết $f(t)$ qua Heaviside $u(t - a)$ (mục 3.1), **giữ nguyên $e^{-as}$ ở ngoài** khi tách phân thức rồi mới dịch $t \\to t - a$.',
+      },
+      {
+        cue: '**Hệ 2 PTVP** theo $x(t), y(t)$ kèm ĐK đầu',
+        action: 'Lấy $\\mathcal{L}$ cả 2 PT thành hệ đại số theo $X(s), Y(s)$, giải bằng **Cramer** rồi lấy $\\mathcal{L}^{-1}$.',
+      },
+    ],
     formulaItems: [
       {
-        label: 'Sơ đồ 3 bước giải',
+        label: 'Sơ đồ 3 bước giải & Mẹo tách mẫu bậc 4',
         content:
-          '$$\\text{PTVP} \\xrightarrow{\\mathcal{L}} \\text{PT đại số} \\xrightarrow{\\text{Rút } X(s)} X(s) = \\frac{P(s)}{Q(s)} \\xrightarrow{\\mathcal{L}^{-1}} x(t)$$',
+          '$$\\text{PTVP} \\xrightarrow{\\mathcal{L}} \\text{PT đại số} \\xrightarrow{\\text{Rút } X(s)} X(s) = \\frac{P(s)}{Q(s)} \\xrightarrow{\\mathcal{L}^{-1}} x(t)$$\n' +
+          'Mẹo tách nhanh khi vế phải $\\sin/\\cos$ hoặc hệ cấp 2 ($a \\ne b$):\n' +
+          '$$\\frac{1}{(s^2 + a^2)(s^2 + b^2)} = \\frac{1}{b^2 - a^2}\\left(\\frac{1}{s^2 + a^2} - \\frac{1}{s^2 + b^2}\\right)$$',
       },
       {
         label: 'Công thức biến đổi đạo hàm (thay đúng điều kiện đầu)',
@@ -3270,6 +3372,17 @@ export const TOPICS: Topic[] = [
           'Lấy biến đổi Laplace ngược từng hàm.',
         ],
         conclusion: '$x(t) = \\cos t,\\ y(t) = -\\sin t$.',
+      },
+      {
+        title: 'Ví dụ 4 · PTVP có vế phải hàm nhánh Heaviside',
+        problem: "Giải $x'' + x = f(t)$, $x(0) = x'(0) = 0$, với $f(t) = \\begin{cases} 1, & 0 \\le t < 2 \\\\ 0, & t \\ge 2 \\end{cases}$.",
+        steps: [
+          'Biểu diễn vế phải qua Heaviside: $f(t) = 1 - u(t - 2) \\implies F(s) = \\frac{1 - e^{-2s}}{s}$.',
+          'Lấy Laplace hai vế (ĐK đầu $0$): $(s^2 + 1)X(s) = \\frac{1 - e^{-2s}}{s} \\implies X(s) = (1 - e^{-2s})\\cdot\\frac{1}{s(s^2 + 1)}$.',
+          'Đặt $G(s) = \\frac{1}{s(s^2 + 1)} = \\frac{1}{s} - \\frac{s}{s^2 + 1}$, lấy ngược được $g(t) = 1 - \\cos t$.',
+          'Mở $(1 - e^{-2s})$: áp định lý tịnh tiến $t$ cho phần $-e^{-2s}G(s)$ (dịch $t \\to t - 2$).',
+        ],
+        conclusion: '$x(t) = (1 - \\cos t) - u(t - 2)[1 - \\cos(t - 2)]$.',
       },
     ],
     skippedNote: 'Đã bỏ dạng PTVP hệ số chứa $t$ ($\\mathcal{L}\\{tx^{(n)}\\}$ — mức 9–10 điểm).',
